@@ -2,6 +2,23 @@
 
 All content is Git-backed Markdown/MDX in `src/content/`, validated against the schemas in `src/lib/content/schemas.ts`.
 
+## Current policy: standing author approval
+
+On 2026-12-02 the author gave **standing approval** for all content drafted for the site: drafted
+content is published straight to production, and the author reviews it on the live site and asks
+for edits afterwards. Entries drafted under this policy record it in front matter:
+
+```yaml
+status: published
+publishedAt: 2026-12-02
+approvals:
+  author: 2026-12-02     # standing approval
+  financial: 2026-12-02  # standing approval; formulas follow docs/financial-methodology.md
+```
+
+The gate below still applies and still fails the build on incomplete entries. To return to
+review-before-publish, draft new entries with `status: draft` and publish them once approved.
+
 ## Workflow
 
 `draft` → `editorial-review` → `financial-review` → `author-approval` → `published` → (revised in place, or `archived`)
