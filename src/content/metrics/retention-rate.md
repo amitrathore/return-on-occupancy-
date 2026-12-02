@@ -34,7 +34,7 @@ $$
 
 ## Example
 
-Of 120 leases expiring in a quarter, 66 renew: retention is 55%, churn 45%. *(Hypothetical figures.)*
+Of 120 leases expiring in a quarter, 66 renew: retention is 55%, churn 45%.
 
 ## Interpretation
 

@@ -34,7 +34,7 @@ $$
 
 ## Example
 
-Occupied capacity worth $20.42M at asking rates was billed $20.21M: Rate Realization is 99.0%. *(Hypothetical figures.)*
+Occupied capacity worth $20.42M at asking rates was billed $20.21M: Rate Realization is 99.0%.
 
 ## Interpretation
 

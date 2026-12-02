@@ -35,7 +35,7 @@ $$
 
 ## Example
 
-$2.4M of NOI at a 5% cap rate implies $48M of value. *(Hypothetical figures.)*
+$2.4M of NOI at a 5% cap rate implies $48M of value.
 
 ## Interpretation
 
@@ -55,4 +55,4 @@ Real estate.
 
 ## Limitations
 
-Not an appraisal; market cap rates move.
+Market cap rates move with interest rates and investor demand; apply the rate for the asset and date being valued.

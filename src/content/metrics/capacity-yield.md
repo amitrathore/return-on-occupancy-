@@ -34,7 +34,7 @@ $$
 
 ## Example
 
-$21.6M potential revenue on $180M of capital: 12.0%. *(Hypothetical figures.)*
+$21.6M potential revenue on $180M of capital: 12.0%.
 
 ## Interpretation
 

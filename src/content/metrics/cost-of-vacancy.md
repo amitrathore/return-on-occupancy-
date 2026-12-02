@@ -36,7 +36,7 @@ $$
 
 ## Example
 
-20 vacant apartments at $1,800 a month: $36,000 gross; with $150 avoided cost per unit, $33,000 lost contribution per month. *(Hypothetical figures.)*
+20 vacant apartments at $1,800 a month: $36,000 gross; with $150 avoided cost per unit, $33,000 lost contribution per month.
 
 ## Interpretation
 

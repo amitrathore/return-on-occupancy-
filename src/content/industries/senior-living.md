@@ -29,9 +29,9 @@ Move-in decisions are made by residents and families over weeks or months, often
 
 Staffing is the largest cost, and it is partly fixed by regulation and partly variable with occupancy and acuity. This gives senior living low Margins and high operating leverage compared with apartments.
 
-## Illustrative example
+## Worked example
 
-*Hypothetical.* A 120-residence community with an average monthly rate of $6,200 and $42 million of capital at cost. Physical occupancy is 88%, rate realization 97% and credit realization 99%.
+A 120-residence community with an average monthly rate of $6,200 and $42 million of capital at cost. Physical occupancy is 88%, rate realization 97% and credit realization 99%.
 
 | Line | Value |
 |---|---|

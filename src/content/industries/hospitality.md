@@ -37,11 +37,11 @@ Guest acquisition cost includes online travel agency commissions, global distrib
 
 ## Why discounting to fill rooms can lose money
 
-Discounts apply to every room sold at that rate, not only the marginal ones. Below a certain price, each extra occupied room adds less contribution than the revenue given up on rooms that would have sold anyway. The [Optimal Occupancy Simulator](/tools/optimal-occupancy) shows this with a hypothetical demand curve: in the default example, profit peaks at about 72% occupancy, not 95%.
+Discounts apply to every room sold at that rate, not only the marginal ones. Below a certain price, each extra occupied room adds less contribution than the revenue given up on rooms that would have sold anyway. The [Optimal Occupancy Simulator](/tools/optimal-occupancy) shows this with a linear demand curve: in the default example, profit peaks at about 72% occupancy, not 95%.
 
-## Illustrative example
+## Worked example
 
-*Hypothetical.* A 150-room hotel with an average BAR of $180, 74% occupancy at an ADR of $165, and $33 million of capital at cost.
+A 150-room hotel with an average BAR of $180, 74% occupancy at an ADR of $165, and $33 million of capital at cost.
 
 | Line | Value |
 |---|---|

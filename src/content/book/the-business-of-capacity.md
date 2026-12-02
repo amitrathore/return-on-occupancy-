@@ -34,7 +34,7 @@ The three factors of Return on Occupancy correspond to these stages, which is on
 
 Most costs in an occupancy business are incurred whether capacity is occupied or not. Property taxes, insurance, debt service, most staffing, and the maintenance of common areas and systems do not fall much when a unit is empty. Variable costs, those that rise and fall with occupancy, are usually a small share of revenue in real estate and a larger share in service-heavy businesses such as hotels and senior living.
 
-High fixed costs create **operating leverage**: once fixed costs are covered, most additional revenue becomes profit. Consider a hypothetical property with $6.4 million of potential revenue, running at 94% Economic Occupancy, with variable costs of 8% of revenue and $2.3 million of fixed operating costs.
+High fixed costs create **operating leverage**: once fixed costs are covered, most additional revenue becomes profit. Consider a property with $6.4 million of potential revenue, running at 94% Economic Occupancy, with variable costs of 8% of revenue and $2.3 million of fixed operating costs.
 
 | Line | Value |
 |---|---|

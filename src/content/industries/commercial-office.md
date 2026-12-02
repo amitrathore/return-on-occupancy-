@@ -29,9 +29,9 @@ Offices make the difference between occupancy definitions concrete. A floor can 
 
 Office concessions take the form of free-rent periods and tenant improvement allowances. Free rent reduces Rate Realization. Tenant improvements and leasing commissions are usually capitalized, so they raise invested capital and lower Capacity Yield. The occupancy equation captures both, which is why it is a better test of a leasing deal than headline rent.
 
-## Illustrative example
+## Worked example
 
-*Hypothetical.* A 200,000 square-foot building with an asking gross rent of $38 per square foot per year and $78 million of capital at cost, including capitalized tenant improvements. 88% is leased, effective rent after free-rent periods averages 92% of asking, and credit realization is 99.5%.
+A 200,000 square-foot building with an asking gross rent of $38 per square foot per year and $78 million of capital at cost, including capitalized tenant improvements. 88% is leased, effective rent after free-rent periods averages 92% of asking, and credit realization is 99.5%.
 
 | Line | Value |
 |---|---|

@@ -34,7 +34,7 @@ $$
 
 ## Example
 
-$10.8M NOI on $20.3M revenue: 53.2%. *(Hypothetical figures.)*
+$10.8M NOI on $20.3M revenue: 53.2%.
 
 ## Interpretation
 

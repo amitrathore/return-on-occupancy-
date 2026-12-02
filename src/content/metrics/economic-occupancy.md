@@ -35,7 +35,7 @@ $$
 
 ## Example
 
-Potential revenue $21.6M, realized occupancy revenue $20.3M: Economic Occupancy is 94.0%. *(Hypothetical figures.)*
+Potential revenue $21.6M, realized occupancy revenue $20.3M: Economic Occupancy is 94.0%.
 
 ## Interpretation
 

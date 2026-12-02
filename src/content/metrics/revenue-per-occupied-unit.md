@@ -34,7 +34,7 @@ $$
 
 ## Example
 
-$20.3M from 11,460 occupied unit-months: $1,771 per occupied unit-month. *(Hypothetical figures.)*
+$20.3M from 11,460 occupied unit-months: $1,771 per occupied unit-month.
 
 ## Interpretation
 

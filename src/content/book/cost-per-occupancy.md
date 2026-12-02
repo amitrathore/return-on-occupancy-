@@ -31,7 +31,7 @@ Acquisition cost has two layers, and both should be reported.
 - **Direct CPO** counts the cost of generating demand: paid marketing, listing services, agency and channel commissions, and lead-management technology.
 - **Fully loaded CPO** adds the cost of converting it: leasing and sales staff time, tours, incentives and other attributable expenses.
 
-Consider a hypothetical community that spends \$36,000 on paid marketing, \$9,000 on agency and technology fees, \$27,000 on leasing staff time attributable to new leases and \$3,000 on other acquisition costs in a quarter, and signs 60 new leases.
+Consider a community that spends \$36,000 on paid marketing, \$9,000 on agency and technology fees, \$27,000 on leasing staff time attributable to new leases and \$3,000 on other acquisition costs in a quarter, and signs 60 new leases.
 
 | Measure | Calculation | Value |
 |---|---|---|

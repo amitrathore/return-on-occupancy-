@@ -1,7 +1,7 @@
 /**
  * ROO Equation Explorer (homepage interactive demonstration).
  *
- * Adjust the three factors of Return on Occupancy on a hypothetical
+ * Adjust the three factors of Return on Occupancy on a
  * 1,000-unit portfolio and see the result. All arithmetic goes through the
  * finance engine; this component only handles input and display.
  */
@@ -9,7 +9,7 @@ import { useId, useMemo, useState } from "react";
 import { returnOnOccupancy } from "@/lib/finance";
 import { formatCurrency, formatPercent } from "@/lib/formatting";
 
-/** Hypothetical portfolio: 1,000 units × $1,800/month asking rent (methodology §8). */
+/** Portfolio: 1,000 units × $1,800/month asking rent (methodology §8). */
 const POTENTIAL_REVENUE = 1_000 * 12 * 1_800;
 
 interface Factors {
@@ -102,7 +102,7 @@ export default function RooEquationExplorer() {
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div>
           <p className="eyebrow">The occupancy equation</p>
-          <p className="mt-1 text-sm text-muted">Hypothetical 1,000-unit portfolio · Asset ROO</p>
+          <p className="mt-1 text-sm text-muted">1,000-unit portfolio · Asset ROO</p>
         </div>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Scenarios">
           {PRESETS.map((p) => (
@@ -197,8 +197,7 @@ export default function RooEquationExplorer() {
       </div>
 
       <p className="mt-8 text-xs text-muted">
-        Hypothetical figures for illustration. ROO = NOI ÷ invested capital = Margin × Economic Occupancy × Capacity Yield.
-        Not financial advice.
+        ROO = NOI ÷ invested capital = Margin × Economic Occupancy × Capacity Yield.
       </p>
     </div>
   );

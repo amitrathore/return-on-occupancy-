@@ -22,7 +22,7 @@ That means occupancy is not an independent target. It is the *result* of a prici
 
 ## A simple model
 
-To see the trade-off clearly, consider a hypothetical hotel with 100 rooms available every night, a variable cost of \$20 for each occupied room night, and \$180,000 of fixed annual operating costs. Assume demand follows a simple straight line: at \$100 a night the hotel would be 95% occupied, and every \$1 increase in price reduces occupancy by 0.65 percentage points, up to a maximum of 100%.
+To see the trade-off clearly, consider a hotel with 100 rooms available every night, a variable cost of \$20 for each occupied room night, and \$180,000 of fixed annual operating costs. Assume demand follows a simple straight line: at \$100 a night the hotel would be 95% occupied, and every \$1 increase in price reduces occupancy by 0.65 percentage points, up to a maximum of 100%.
 
 Annual profit at any price is:
 

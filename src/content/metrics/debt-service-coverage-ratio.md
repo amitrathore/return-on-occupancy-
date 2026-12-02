@@ -35,7 +35,7 @@ $$
 
 ## Example
 
-$10.2M available for $7.5M of debt service: DSCR of 1.36×. *(Hypothetical figures.)*
+$10.2M available for $7.5M of debt service: DSCR of 1.36×.
 
 ## Interpretation
 

@@ -34,7 +34,7 @@ $$
 
 ## Example
 
-220 controlled units, 10 out of service, 180 occupied all month: 180 ÷ 220 = 81.8%. *(Hypothetical figures.)*
+220 controlled units, 10 out of service, 180 occupied all month: 180 ÷ 220 = 81.8%.
 
 ## Interpretation
 

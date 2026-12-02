@@ -34,7 +34,7 @@ $$
 
 ## Example
 
-$7.2M EBITDA on $24M revenue: 30%. *(Hypothetical figures.)*
+$7.2M EBITDA on $24M revenue: 30%.
 
 ## Interpretation
 

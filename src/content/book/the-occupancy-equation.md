@@ -53,7 +53,7 @@ In plain terms:
 
 ## A worked example
 
-Consider a hypothetical portfolio of 1,000 apartments with an asking rent of $1,800 a month, available all year, with $180 million of capital invested at cost.
+Consider a portfolio of 1,000 apartments with an asking rent of $1,800 a month, available all year, with $180 million of capital invested at cost.
 
 Potential revenue is 1,000 × 12 × $1,800 = **$21.6 million**. In the year in question, the portfolio realized $20.3 million of rental revenue and generated $10.8 million of NOI.
 

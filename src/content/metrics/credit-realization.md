@@ -34,7 +34,7 @@ $$
 
 ## Example
 
-Billed $20.21M, credit loss $0.12M: Credit Realization is 99.4%. *(Hypothetical figures.)*
+Billed $20.21M, credit loss $0.12M: Credit Realization is 99.4%.
 
 ## Interpretation
 

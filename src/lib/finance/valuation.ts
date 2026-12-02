@@ -2,7 +2,7 @@
  * Asset valuation from NOI (brief §13.5).
  *
  * Value = sustainable annual NOI / cap rate. This is a real-estate asset
- * valuation convention, not an enterprise valuation and not an appraisal.
+ * valuation convention; enterprise valuation uses different methods.
  */
 
 import { invalid, ok, undef, type Result } from "./result";
@@ -33,7 +33,7 @@ export function impliedAssetValue(input: ImpliedValueInput): Result {
     );
   }
   return ok(input.annualNoi / input.capRate, "currency", {
-    assumptions: ["Value = sustainable annual NOI / cap rate. Not an appraisal."],
+    assumptions: ["Value = sustainable annual NOI / cap rate."],
   });
 }
 
@@ -90,7 +90,6 @@ export function assetValueSimulator(input: AssetValueSimulatorInput): Result<Ass
       assumptions: [
         "Annual NOI improvement = units × monthly uplift per unit × 12.",
         "Assumes the NOI improvement is sustainable and the cap rate is unchanged.",
-        "Not an appraisal or investment forecast.",
       ],
     },
   );

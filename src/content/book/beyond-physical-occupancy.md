@@ -39,7 +39,7 @@ $$
 
 ## Two properties at 95%
 
-Consider two hypothetical properties, each with $10 million of potential revenue and each reporting 95% physical occupancy.
+Consider two properties, each with $10 million of potential revenue and each reporting 95% physical occupancy.
 
 | | Property A | Property B |
 |---|---|---|

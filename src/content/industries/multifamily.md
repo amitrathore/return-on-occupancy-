@@ -37,9 +37,9 @@ Multifamily already distinguishes physical from economic occupancy. Economic occ
 - **Retention:** each renewal avoids leasing cost, turnover cost (cleaning, paint, repairs) and the vacancy between residents.
 - **Operating costs:** payroll, repairs and maintenance, utilities, insurance, property taxes and a management fee (imputed at market rate for self-managed assets).
 
-## Illustrative example
+## Worked example
 
-*Hypothetical.* A 300-unit community with an average asking rent of $1,650 a month and $72 million of capital at cost.
+A 300-unit community with an average asking rent of $1,650 a month and $72 million of capital at cost.
 
 | Line | Value |
 |---|---|

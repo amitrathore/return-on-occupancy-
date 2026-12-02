@@ -58,12 +58,12 @@ describe("capital productivity", () => {
     expect(value(out.profitPerDollar)).toBeCloseTo(0.0492, 12);
     expect(value(out.capitalPerAvailableUnit)).toBe(250_000);
     expect(value(out.capitalPerOccupiedUnit)).toBeCloseTo(60_000_000 / 228, 6);
-    expect(value(out.illustrativeRoic)).toBeCloseTo(0.0492, 12);
+    expect(value(out.returnOnCapital)).toBeCloseTo(0.0492, 12);
   });
 
   it("applies an operating tax rate to the illustrative return", () => {
     const out = value(capitalProductivity({ ...base, operatingTaxRate: 0.21 }));
-    expect(value(out.illustrativeRoic)).toBeCloseTo(0.0492 * 0.79, 12);
+    expect(value(out.returnOnCapital)).toBeCloseTo(0.0492 * 0.79, 12);
   });
 
   it("treats non-positive capital and zero occupancy as undefined", () => {

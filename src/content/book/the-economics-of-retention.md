@@ -22,7 +22,7 @@ $$
 \text{Replacement cost} = \text{acquisition cost} + \text{turnover cost} + \text{contribution lost during vacancy}
 $$
 
-Take a hypothetical apartment resident paying \$1,800 a month, with a 60% contribution margin, so that each occupied month contributes \$1,080. When the resident leaves, the unit is empty for about a month, turnover costs \$1,500 and acquiring the next resident costs \$1,250.
+Take a apartment resident paying \$1,800 a month, with a 60% contribution margin, so that each occupied month contributes \$1,080. When the resident leaves, the unit is empty for about a month, turnover costs \$1,500 and acquiring the next resident costs \$1,250.
 
 | Component | Cost |
 |---|---|

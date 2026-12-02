@@ -25,7 +25,7 @@ That makes vacancy different from unsold inventory in most other businesses. A r
 
 The simplest measure of what vacancy costs is **gross vacancy loss**: the number of vacant units multiplied by the asking rate for the period.
 
-Take a hypothetical 200-apartment community at 90% physical occupancy, with an asking rent of $1,800 per month.
+Take a 200-apartment community at 90% physical occupancy, with an asking rent of $1,800 per month.
 
 - Vacant units: 200 × (1 − 0.90) = 20
 - Gross vacancy loss: 20 × $1,800 = **$36,000 per month**, or $432,000 a year if vacancy stayed at that level
@@ -63,7 +63,7 @@ Time to occupancy also interacts with retention. Every occupant who stays avoids
 
 The cost of vacancy is usually expressed in lost revenue or lost profit. It can also be expressed in terms of capital. If a portfolio has $180 million of capital invested and runs at 90% physical occupancy, then in a rough sense about $18 million of that capital is, at any moment, producing no revenue at all.
 
-This is a simplification. Not every unit carries the same capital, and some vacancy is unavoidable. But it captures something that revenue-based measures miss: vacancy reduces the return on capital already committed. That is why Return on Occupancy treats vacancy as part of a capital-productivity problem, not just an operating one.
+Units carry different amounts of capital, and some vacancy is unavoidable, but the principle holds: vacancy reduces the return on capital already committed. That is why Return on Occupancy treats vacancy as part of a capital-productivity problem, not just an operating one.
 
 ## When vacancy is the right answer
 

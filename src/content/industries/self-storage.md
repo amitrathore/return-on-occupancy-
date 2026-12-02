@@ -29,9 +29,9 @@ Self-storage is the clearest case of Rate Realization exceeding 100%. New custom
 
 Demand is local and often event-driven: moving, renovation, downsizing, business inventory. Customers are month-to-month, so **churn** and **lifetime value** matter more than lease terms. Promotions acquire customers cheaply but reduce rate realization; aggressive rate increases raise realization but can raise churn.
 
-## Illustrative example
+## Worked example
 
-*Hypothetical.* A self-managed 620-unit facility with an average street rate of $145 a month and $11.5 million of capital at cost. Physical occupancy is 90%, existing-customer rate increases take rate realization to 103%, and credit realization is 98.5%.
+A self-managed 620-unit facility with an average street rate of $145 a month and $11.5 million of capital at cost. Physical occupancy is 90%, existing-customer rate increases take rate realization to 103%, and credit realization is 98.5%.
 
 | Line | Value |
 |---|---|

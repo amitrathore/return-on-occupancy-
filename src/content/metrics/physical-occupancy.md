@@ -34,7 +34,7 @@ $$
 
 ## Example
 
-A 200-unit property with 180 units occupied for the whole month has 180 ÷ 200 = 90% physical occupancy. *(Hypothetical figures.)*
+A 200-unit property with 180 units occupied for the whole month has 180 ÷ 200 = 90% physical occupancy.
 
 ## Interpretation
 

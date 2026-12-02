@@ -35,7 +35,7 @@ $$
 
 ## Example
 
-$20.3M of revenue from 12,000 available unit-months: $1,692 per available unit-month. *(Hypothetical figures.)*
+$20.3M of revenue from 12,000 available unit-months: $1,692 per available unit-month.
 
 ## Interpretation
 

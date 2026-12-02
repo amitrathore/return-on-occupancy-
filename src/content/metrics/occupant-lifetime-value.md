@@ -35,7 +35,7 @@ $$
 
 ## Example
 
-$1,080 monthly contribution over 18 months: $19,440; net of a $1,250 acquisition cost, $18,190. *(Hypothetical figures.)*
+$1,080 monthly contribution over 18 months: $19,440; net of a $1,250 acquisition cost, $18,190.
 
 ## Interpretation
 

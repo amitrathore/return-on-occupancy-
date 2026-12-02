@@ -45,7 +45,7 @@ The intermediate terms cancel, so the product of the three factors always equals
 
 ## Example
 
-A hypothetical 1,000-unit portfolio with $21.6M of potential revenue, $20.3M of realized revenue, $10.8M of NOI and $180M of capital at cost:
+A 1,000-unit portfolio with $21.6M of potential revenue, $20.3M of realized revenue, $10.8M of NOI and $180M of capital at cost:
 
 $$
 53.2\% \times 94.0\% \times 12.0\% = 6.00\%

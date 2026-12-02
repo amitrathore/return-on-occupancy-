@@ -34,7 +34,7 @@ $$
 
 ## Example
 
-$10.8M of NOI from 12,000 available unit-months: $900 per available unit-month. *(Hypothetical figures.)*
+$10.8M of NOI from 12,000 available unit-months: $900 per available unit-month.
 
 ## Interpretation
 

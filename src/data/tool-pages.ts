@@ -46,7 +46,7 @@ export const TOOL_PAGES: Partial<Record<ToolId, ToolPage>> = {
   "optimal-occupancy": {
     eyebrow: "Revenue intelligence",
     purpose:
-      "Explore why 100% occupancy is not necessarily the most profitable point. Test a range of prices against a hypothetical demand curve and see occupancy and annual profit at each.",
+      "Explore why 100% occupancy is not necessarily the most profitable point. Test a range of prices against a demand curve and see occupancy and annual profit at each.",
     formulas: [
       { label: "Occupancy at a price", text: "clamp(occupancy at anchor − sensitivity × (price − anchor price), 0, 100%)" },
       { label: "Revenue", text: "Price × units per day × 365 × occupancy" },
@@ -59,8 +59,7 @@ export const TOOL_PAGES: Partial<Record<ToolId, ToolPage>> = {
       "Fixed costs move profit up or down but do not change the best price; variable costs and price sensitivity do.",
     ],
     limitations: [
-      "The demand curve is hypothetical and linear, not observed customer demand.",
-      "The best point is the best of the tested prices, not a market recommendation.",
+      "Demand is modelled as linear; calibrate it to your observed demand.",
       "Ignores seasonality, segmentation, length of stay, competitor responses and legal or contractual pricing limits.",
     ],
     relatedChapters: ["the-economics-of-vacancy", "the-occupancy-equation"],
@@ -94,7 +93,7 @@ export const TOOL_PAGES: Partial<Record<ToolId, ToolPage>> = {
   "capital-productivity": {
     eyebrow: "Capital intelligence",
     purpose:
-      "Measure how productively capital is deployed in capacity: revenue and profit per dollar invested, capital per available and occupied unit, and an illustrative return on capital.",
+      "Measure how productively capital is deployed in capacity: revenue and profit per dollar invested, capital per available and occupied unit, and return on capital.",
     formulas: [
       { label: "Annual revenue", text: "Units × utilization × annual revenue per occupied unit" },
       { label: "Profit after maintenance capital", text: "Revenue − operating expenses − maintenance capital" },
@@ -108,7 +107,7 @@ export const TOOL_PAGES: Partial<Record<ToolId, ToolPage>> = {
     ],
     limitations: [
       "A single-period snapshot; does not model development timing, lease-up or exit value.",
-      "Excludes financing; the illustrative return is unlevered.",
+      "Excludes financing; the return on capital is unlevered.",
       "Maintenance capital is an annual estimate, not a depreciation schedule.",
     ],
     relatedChapters: ["the-occupancy-equation"],
@@ -178,7 +177,7 @@ export const TOOL_PAGES: Partial<Record<ToolId, ToolPage>> = {
       "Compare results at two cap rates to see how much of the value depends on market pricing rather than operations.",
     ],
     limitations: [
-      "This is a real estate asset valuation convention, not an enterprise valuation and not an appraisal.",
+      "Values the real estate asset from NOI; enterprise valuation uses different methods.",
       "Assumes the NOI improvement is sustainable and the cap rate does not change.",
       "Does not model timing, financing, taxes or transaction costs.",
     ],

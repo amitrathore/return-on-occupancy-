@@ -34,7 +34,7 @@ $$
 
 ## Example
 
-A unit available on 1 March and occupied on 22 March: 21 days. *(Hypothetical figures.)*
+A unit available on 1 March and occupied on 22 March: 21 days.
 
 ## Interpretation
 

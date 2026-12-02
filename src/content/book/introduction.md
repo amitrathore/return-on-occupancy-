@@ -73,8 +73,6 @@ The book is organized in six parts.
 
 Return on Occupancy is published online as it is written, and it is free to read. Chapters will be revised as the framework develops, and every revision is dated. The financial definitions used throughout follow a published, versioned methodology, so that anyone can check the arithmetic.
 
-Examples in this book are hypothetical unless stated otherwise. They are designed to illustrate relationships, not to forecast results for any particular business. Nothing in it is personalized financial, investment, accounting, tax or legal advice.
-
 The question running through every chapter is a simple one, and it is the question I hope every reader will leave with:
 
 > What is our Return on Occupancy, and how can we improve it?

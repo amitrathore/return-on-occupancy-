@@ -35,7 +35,7 @@ $$
 
 ## Example
 
-53.2% × 94.0% × 12.0% = 6.00% Asset ROO on a $180M portfolio earning $10.8M of NOI. *(Hypothetical figures.)*
+53.2% × 94.0% × 12.0% = 6.00% Asset ROO on a $180M portfolio earning $10.8M of NOI.
 
 ## Interpretation
 

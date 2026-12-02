@@ -35,7 +35,7 @@ $$
 
 ## Example
 
-$18,000 of acquisition cost for 30 new contracts: CPO is $600. *(Hypothetical figures.)*
+$18,000 of acquisition cost for 30 new contracts: CPO is $600.
 
 ## Interpretation
 

@@ -72,9 +72,9 @@ export default function CapitalProductivityCalculator() {
         { label: "Capital per available unit", value: out.capitalPerAvailableUnit.status === "ok" ? m(out.capitalPerAvailableUnit.value) : null, note: note(out.capitalPerAvailableUnit) },
         { label: "Capital per occupied unit", value: out.capitalPerOccupiedUnit.status === "ok" ? m(out.capitalPerOccupiedUnit.value) : null, note: note(out.capitalPerOccupiedUnit) },
         {
-          label: "Illustrative return on capital",
-          value: out.illustrativeRoic.status === "ok" ? formatPercent(out.illustrativeRoic.value, { digits: 2 }) : null,
-          note: note(out.illustrativeRoic),
+          label: "Return on capital",
+          value: out.returnOnCapital.status === "ok" ? formatPercent(out.returnOnCapital.value, { digits: 2 }) : null,
+          note: note(out.returnOnCapital),
           help: form.taxRate.trim() === "" ? "Pre-tax, after maintenance capital" : "After tax and maintenance capital",
         },
       ]

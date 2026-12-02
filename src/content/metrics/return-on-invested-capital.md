@@ -35,7 +35,7 @@ $$
 
 ## Example
 
-$500,000 NOPAT on $10M average invested capital: 5%. *(Hypothetical figures.)*
+$500,000 NOPAT on $10M average invested capital: 5%.
 
 ## Interpretation
 

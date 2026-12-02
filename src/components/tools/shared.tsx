@@ -253,7 +253,7 @@ export function Toolbar({
   tool: string;
 }) {
   const [copied, setCopied] = useState(false);
-  const text = [`${tool} (returnonoccupancy.com)`, ...exportRows.map(([k, v]) => `${k}: ${v}`), "Hypothetical illustration; not financial advice."].join("\n");
+  const text = [`${tool} (returnonoccupancy.com)`, ...exportRows.map(([k, v]) => `${k}: ${v}`)].join("\n");
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text);

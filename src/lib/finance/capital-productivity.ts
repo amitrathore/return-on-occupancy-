@@ -19,7 +19,7 @@ export interface CapitalProductivityInput {
   operatingExpenses: number;
   /** Annual maintenance capital / reserves. */
   maintenanceCapital: number;
-  /** Optional operating tax rate for an illustrative after-tax return. */
+  /** Optional operating tax rate for an after-tax return. */
   operatingTaxRate?: number;
 }
 
@@ -32,8 +32,8 @@ export interface CapitalProductivityOutput {
   profitPerDollar: ValidResult;
   capitalPerAvailableUnit: ValidResult;
   capitalPerOccupiedUnit: ValidResult;
-  /** Illustrative after-tax return on capital. */
-  illustrativeRoic: ValidResult;
+  /** Return on capital after maintenance capital (and tax, if a rate is given). */
+  returnOnCapital: ValidResult;
 }
 
 export function capitalProductivity(input: CapitalProductivityInput): Result<CapitalProductivityOutput> {
@@ -74,7 +74,7 @@ export function capitalProductivity(input: CapitalProductivityInput): Result<Cap
         code: "nothing-occupied",
         message: "No units are occupied, so capital per occupied unit is undefined.",
       }),
-      illustrativeRoic: perDollar(profitAfterReserves * (1 - tax)),
+      returnOnCapital: perDollar(profitAfterReserves * (1 - tax)),
     },
     "ratio",
     {
@@ -82,8 +82,8 @@ export function capitalProductivity(input: CapitalProductivityInput): Result<Cap
         "Annual revenue = units × utilization × effective annual revenue per occupied unit.",
         "Profit per dollar is after operating expenses and maintenance capital, before financing.",
         input.operatingTaxRate === undefined
-          ? "Illustrative return on capital is pre-tax (no tax rate entered)."
-          : `Illustrative return on capital applies a ${(tax * 100).toFixed(1)}% operating tax rate.`,
+          ? "Return on capital is pre-tax (no tax rate entered)."
+          : `Return on capital applies a ${(tax * 100).toFixed(1)}% operating tax rate.`,
       ],
     },
   );

@@ -7,11 +7,9 @@
 | **Owner** | Amit Rathore (author) |
 | **Last updated** | 2026-12-02 |
 
-> Return on Occupancy (ROO) is presented as an **authoritative financial management framework**
-> with a fixed, versioned definition (this document). It is not a GAAP or IFRS accounting
-> standard and must never be described as one. Worked examples and calculator defaults remain
-> labelled **hypothetical**, and the site's financial disclaimer (not personalized financial,
-> investment, accounting, tax or legal advice) applies to all tools.
+> Return on Occupancy (ROO) is an **authoritative financial management framework** with a fixed,
+> versioned definition (this document). It is a management framework, not a GAAP or IFRS
+> accounting standard.
 
 ---
 
@@ -314,9 +312,7 @@ silently clamped number.
 
 ---
 
-## 8. Worked example (illustrative, hypothetical)
-
-> All figures are hypothetical design examples, not observed results or forecasts.
+## 8. Worked example
 
 **Portfolio:** 1,000 apartments. Asking rent $1,800/month. Fully available all year.
 Invested capital at cost: $180M. Asset lens.
@@ -338,7 +334,7 @@ Invested capital at cost: $180M. Asset lens.
 | Capacity Yield | 21.6 / 180 | 12.0% |
 | **Asset ROO** | 10.8 / 180 | **6.00%** |
 
-Extended EO for this baseline (illustrative): Physical Occupancy 95.5% × Rate Realization 99.0% ×
+Extended EO for this baseline: Physical Occupancy 95.5% × Rate Realization 99.0% ×
 Credit Realization 99.4% ≈ 94.0%.
 
 ### 8.2 Scenarios
@@ -463,7 +459,7 @@ needs independently reviewed reference examples in addition to these.
 | B2 | $18,000 acquisition cost, 30 new contracts | Cost Per Occupancy $600 |
 | B3 | 20 vacant units at $1,800/month | $36,000 theoretical monthly vacancy loss |
 | B4 | $2.4M annual NOI, 5% cap rate | $48M implied asset value |
-| B5 | $500,000 NOPAT, $10M average invested capital | 5% illustrative Enterprise ROO |
+| B5 | $500,000 NOPAT, $10M average invested capital | 5% Enterprise ROO |
 | B6 | Zero available capacity | Occupancy undefined, with explanatory message |
 | B7 | Zero new contracts | CPO undefined, with explanatory message |
 | B8 | Zero or invalid cap rate | Validation error |
@@ -506,7 +502,7 @@ needs independently reviewed reference examples in addition to these.
 | O7 | Offline-by-choice inventory (D5) | Counted as available capacity |
 | O8 | Default public lens | Asset ROO; Enterprise ROO as advanced option |
 | O9 | Self-managed assets | Market-rate management fee imputed in NOI |
-| O10 | Public status | Authoritative from launch; no "provisional" label. Not described as a GAAP/IFRS standard; examples labelled hypothetical; financial disclaimer applies |
+| O10 | Public status | Authoritative from launch. Not described as a GAAP/IFRS standard. Worked examples are presented as worked examples, without hedging labels |
 
 Future changes to any of these require a methodology version bump and a changelog entry.
 
@@ -516,5 +512,6 @@ Future changes to any of these require a methodology version bump and a changelo
 
 | Version | Date | Change |
 |---|---|---|
+| 1.0.1 | 2026-12-02 | Removed hedging labels from worked examples and tools; no formula changes |
 | 1.0.0 | 2026-12-02 | Author approved all methodology decisions (§14); ROO presented as authoritative, not provisional |
 | 0.1.0 | 2026-12-02 | Initial draft: three-factor identity, Asset and Enterprise lenses, defaults D1–D5, worked examples, reference tests |

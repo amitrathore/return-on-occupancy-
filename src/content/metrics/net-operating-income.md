@@ -35,7 +35,7 @@ $$
 
 ## Example
 
-$20.3M revenue less $9.5M operating expenses: NOI of $10.8M. *(Hypothetical figures.)*
+$20.3M revenue less $9.5M operating expenses: NOI of $10.8M.
 
 ## Interpretation
 

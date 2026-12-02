@@ -1,6 +1,5 @@
 /**
- * Optimal Occupancy Simulator (brief §13.4). Educational model with a
- * hypothetical linear price-demand curve. Profit and occupancy are shown as two
+ * Optimal Occupancy Simulator (brief §13.4). Linear price-demand model. Profit and occupancy are shown as two
  * charts sharing the price axis (never a dual axis).
  */
 import { useMemo, useState } from "react";
@@ -93,7 +92,7 @@ export default function OptimalOccupancySimulator() {
             <NumberField label="Fixed annual operating cost" prefix={currency} value={form.fixedCost} onChange={set("fixedCost")} error={issueFor(issues, "fixedAnnualCost")} slider={{ min: 100000, max: 500000, step: 10000 }} />
           </fieldset>
           <fieldset className="space-y-4">
-            <legend className="eyebrow">Hypothetical demand</legend>
+            <legend className="eyebrow">Demand</legend>
             <div className="grid grid-cols-2 gap-4">
               <NumberField label="At price" prefix={currency} value={form.anchorPrice} onChange={set("anchorPrice")} error={issueFor(issues, "demand.anchorPrice")} />
               <NumberField label="Occupancy is" suffix="%" value={form.occupancyAtAnchor} onChange={set("occupancyAtAnchor")} error={issueFor(issues, "demand.occupancyAtAnchor")} />

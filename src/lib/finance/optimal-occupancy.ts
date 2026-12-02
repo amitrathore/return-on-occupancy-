@@ -1,8 +1,7 @@
 /**
  * Optimal occupancy simulator (brief §13.4).
  *
- * Educational model with a hypothetical linear price-demand curve. The best
- * point is the best of the tested prices, not a market recommendation.
+ * Linear price-demand model. The optimum is the most profitable of the tested prices.
  */
 
 import { invalid, ok, type Result } from "./result";
@@ -98,10 +97,10 @@ export function optimalOccupancy(input: OptimalOccupancyInput): Result<OptimalOc
 
   return ok({ points, best }, "currency/year", {
     assumptions: [
-      "Hypothetical linear price-demand relationship, not observed customer demand.",
+      "Linear price-demand relationship; calibrate it to observed demand.",
       `Occupancy at a price = clamp(${input.demand.occupancyAtAnchor} − ${input.demand.slope} × (price − ${input.demand.anchorPrice}), 0, 1).`,
       `Annual profit = (price − variable cost) × ${days} days × units × occupancy − fixed costs.`,
-      "The best point is the best of the tested prices, not a market recommendation.",
+      "The optimum is the most profitable of the tested prices.",
     ],
   });
 }

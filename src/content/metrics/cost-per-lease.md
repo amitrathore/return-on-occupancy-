@@ -35,7 +35,7 @@ $$
 
 ## Example
 
-$45,000 of leasing cost for 60 new leases: CPL is $750. *(Hypothetical figures.)*
+$45,000 of leasing cost for 60 new leases: CPL is $750.
 
 ## Interpretation
 
