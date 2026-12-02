@@ -6,6 +6,8 @@ export const PAGES = [
   "/book",
   "/book/the-occupancy-equation",
   "/book/the-occupancy-outcome-machine",
+  "/book/financial-formulas-and-methodology",
+  "/book/hospitality",
   "/framework",
   "/framework/return-on-occupancy",
   "/metrics",

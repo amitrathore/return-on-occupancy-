@@ -8,6 +8,15 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-02",
+    title: "The complete first edition draft",
+    items: [
+      "Part V, Applications Across Industries: Residential Real Estate, Hospitality, Commercial Real Estate, Self-Storage, Specialized Residential, Flexible Spaces and Infrastructure.",
+      "Part VI, The Future of the Occupancy Economy: Managing for Outcomes, The Intelligent Asset Owner, Building an Occupancy Outcome Machine, The Future of Occupancy.",
+      "Preface, Conclusion and the Financial Formulas and Methodology appendix. All 36 chapters are now published.",
+    ],
+  },
+  {
+    date: "2026-12-02",
     title: "Part IV: Intelligence and Outcomeering",
     items: [
       "Six new chapters: From Dashboards to Decisions, The Financial Digital Twin, Occupancy Intelligence, The Economics of Decisions, The Agentic Enterprise and The Occupancy Outcome Machine.",
