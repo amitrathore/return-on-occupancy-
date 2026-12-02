@@ -1,0 +1,41 @@
+---
+import "katex/dist/katex.min.css";
+import { render } from "astro:content";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import Related from "@/components/content/Related.astro";
+import { entryIsPublic, getIncluded } from "@/lib/content/collections";
+
+export async function getStaticPaths() {
+  const entries = await getIncluded("industries");
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+
+<SiteLayout title={`${d.name}: Return on Occupancy`} description={d.description} draft={!entryIsPublic("industries", d)}>
+  <article class="mx-auto max-w-(--container-wide) px-5 py-16 sm:px-6" data-pagefind-body data-pagefind-filter="type:Industries">
+    <nav aria-label="Breadcrumb" class="text-sm text-muted" data-pagefind-ignore>
+      <a href="/industries" class="text-muted">Industries</a> <span aria-hidden="true">/</span> <span>{d.name}</span>
+    </nav>
+    <p class="eyebrow mt-6" data-pagefind-ignore>Industry guide</p>
+    <h1 class="mt-3 text-4xl sm:text-5xl">{d.name}</h1>
+    <p class="mt-4 max-w-2xl text-lg text-muted">{d.description}</p>
+    <div class="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_16rem]">
+      <div class="prose-roo"><Content /></div>
+      <aside class="order-first self-start rounded-lg bg-surface-muted p-5 text-sm lg:order-none lg:sticky lg:top-6" data-pagefind-ignore>
+        <dl class="space-y-3">
+          <div><dt class="text-muted">Unit of capacity</dt><dd class="font-semibold text-heading">{d.capacityUnit}</dd></div>
+          <div><dt class="text-muted">Time dimension</dt><dd class="font-semibold text-heading">{d.timeDimension}</dd></div>
+          <div><dt class="text-muted">Primary levers</dt><dd class="font-semibold text-heading">{d.primaryLevers.join(", ")}</dd></div>
+        </dl>
+        <p class="mt-4 text-xs text-muted">Examples on this page are hypothetical.</p>
+      </aside>
+    </div>
+    <div class="max-w-(--container-prose)">
+      <Related chapters={d.relatedChapters} framework={d.relatedFramework} metrics={d.relatedMetrics} glossary={d.relatedGlossary} tools={d.relatedTools} />
+    </div>
+  </article>
+</SiteLayout>

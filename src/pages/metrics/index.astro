@@ -1,0 +1,53 @@
+---
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { getIncluded } from "@/lib/content/collections";
+
+const LAYERS = [
+  ["demand", "Demand"],
+  ["occupancy", "Occupancy"],
+  ["revenue", "Revenue"],
+  ["retention", "Retention"],
+  ["profitability", "Profitability"],
+  ["capital", "Capital"],
+  ["liquidity", "Liquidity"],
+  ["value", "Value"],
+] as const;
+const metrics = await getIncluded("metrics");
+const groups = LAYERS.map(([key, label]) => ({
+  label,
+  items: metrics.filter((m) => m.data.layer === key).sort((a, b) => a.data.name.localeCompare(b.data.name)),
+})).filter((g) => g.items.length > 0);
+---
+
+<SiteLayout title="Metrics library" description="Standardized definitions of financial and operational metrics for occupancy businesses, with formulas, inputs, examples and common mistakes.">
+  <section class="mx-auto max-w-(--container-wide) px-5 py-16 sm:px-6">
+    <p class="eyebrow">Metrics library</p>
+    <h1 class="mt-3 text-4xl sm:text-5xl">Financial and operational metrics</h1>
+    <p class="mt-4 max-w-2xl text-lg text-muted">
+      Standardized definitions for the economics of occupancy, from demand to value. Each metric states its formula,
+      inputs, units, a worked example, how it connects to the financial statements and its common mistakes.
+    </p>
+    <div class="mt-12 space-y-12">
+      {
+        groups.map((g) => (
+          <section>
+            <h2 class="text-2xl">{g.label}</h2>
+            <ul class="mt-4 grid gap-3 md:grid-cols-2">
+              {g.items.map((m) => (
+                <li>
+                  <a href={`/metrics/${m.id}`} class="block h-full rounded-lg border border-rule bg-surface p-5 no-underline hover:border-control">
+                    <span class="block font-serif text-lg text-heading">
+                      {m.data.name}
+                      {m.data.abbreviation && <span class="ml-2 font-sans text-sm text-muted">{m.data.abbreviation}</span>}
+                    </span>
+                    <span class="mt-1 block font-mono text-[0.8rem] text-muted">{m.data.formulaText}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </section>
+</SiteLayout>

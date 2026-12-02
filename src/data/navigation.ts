@@ -13,9 +13,10 @@ export const PRIMARY_NAV: NavItem[] = [
   { label: "Book", href: "/book", live: true },
   { label: "Framework", href: "/framework", live: true },
   { label: "Economy", href: "/economy", live: false },
-  { label: "Industries", href: "/industries", live: false },
+  { label: "Industries", href: "/industries", live: true },
   { label: "Tools", href: "/tools", live: true },
   { label: "Insights", href: "/insights", live: false },
+  { label: "Metrics", href: "/metrics", live: true },
   { label: "Glossary", href: "/glossary", live: true },
   { label: "About", href: "/about", live: true },
 ];
@@ -33,6 +34,7 @@ export const FOOTER_GROUPS: { heading: string; items: NavItem[] }[] = [
     items: [
       { label: "Framework overview", href: "/framework", live: true },
       { label: "Return on Occupancy", href: "/framework/return-on-occupancy", live: true },
+      { label: "Metrics library", href: "/metrics", live: true },
       { label: "Glossary", href: "/glossary", live: true },
       { label: "Tools and calculators", href: "/tools", live: true },
     ],

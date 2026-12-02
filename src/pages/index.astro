@@ -16,9 +16,11 @@ const dimensions = (await getIncluded("framework"))
 const toc = await getBookToc();
 const featured = toc.filter((t) => t.available && t.number !== null).slice(0, 4);
 
-const industries = [
-  "Multifamily", "Hospitality", "Commercial", "Self-storage", "Student housing", "Senior living",
-  "Coworking", "Parking", "Data centers", "Marinas", "Logistics", "Event spaces",
+const industryPages = new Set((await getIncluded("industries")).map((e) => e.id));
+const industries: [string, string][] = [
+  ["Multifamily", "multifamily"], ["Hospitality", "hospitality"], ["Commercial", "commercial-office"], ["Self-storage", "self-storage"],
+  ["Student housing", "student-housing"], ["Senior living", "senior-living"], ["Coworking", "coworking"], ["Parking", "parking"],
+  ["Data centers", "data-centers"], ["Marinas", "marinas"], ["Logistics", "logistics"], ["Event spaces", "event-venues"],
 ];
 const functions = [
   ["Marketing", "minimizes acquisition cost"],
@@ -145,17 +147,27 @@ const centralGrid = transformationGrid({ cols: 12, rows: 4, seed: 42, productive
     <h2 class="mt-3 text-3xl sm:text-4xl">Different industries. Shared economic principles.</h2>
     <ul class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
       {
-        industries.map((name) => (
-          <li class="flex items-center gap-3 rounded-lg border border-rule bg-surface px-4 py-4">
-            <OccupancyGrid grid={MARK_GRID} cell={10} gap={2.5} class="h-7 w-7 shrink-0" />
-            <span class="font-semibold text-heading">{name}</span>
+        industries.map(([name, slug]) => (
+          <li>
+            {industryPages.has(slug) ? (
+              <a href={`/industries/${slug}`} class="flex h-full items-center gap-3 rounded-lg border border-rule bg-surface px-4 py-4 no-underline hover:border-control">
+                <OccupancyGrid grid={MARK_GRID} cell={10} gap={2.5} class="h-7 w-7 shrink-0" />
+                <span class="font-semibold text-heading">{name}</span>
+                <span class="ml-auto text-muted" aria-hidden="true">→</span>
+              </a>
+            ) : (
+              <div class="flex h-full items-center gap-3 rounded-lg border border-rule bg-surface px-4 py-4">
+                <OccupancyGrid grid={MARK_GRID} cell={10} gap={2.5} class="h-7 w-7 shrink-0" />
+                <span class="font-semibold text-heading">{name}</span>
+              </div>
+            )}
           </li>
         ))
       }
     </ul>
     <p class="mt-6 text-muted">
       Each faces the same challenge: finite, perishable capacity, capital committed in advance and revenue that depends on
-      both utilization and price. <a href="/book/the-occupancy-economy">Read Chapter 1: The Occupancy Economy</a>.
+      both utilization and price. <a href="/industries">Explore the industry guides</a> or <a href="/book/the-occupancy-economy">read Chapter 1: The Occupancy Economy</a>.
     </p>
   </section>
 

@@ -1,0 +1,46 @@
+---
+import "katex/dist/katex.min.css";
+import { render } from "astro:content";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import Related from "@/components/content/Related.astro";
+import { entryIsPublic, getIncluded } from "@/lib/content/collections";
+
+export async function getStaticPaths() {
+  const entries = await getIncluded("metrics");
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const revised = d.updatedAt ?? d.publishedAt;
+---
+
+<SiteLayout title={d.abbreviation ? `${d.name} (${d.abbreviation})` : d.name} description={d.description} draft={!entryIsPublic("metrics", d)}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    name: d.name,
+    alternateName: d.abbreviation,
+    description: d.description,
+    inDefinedTermSet: "https://returnonoccupancy.com/metrics",
+  })} />
+  <article class="mx-auto max-w-(--container-wide) px-5 py-16 sm:px-6" data-pagefind-body data-pagefind-filter="type:Metrics">
+    <nav aria-label="Breadcrumb" class="text-sm text-muted" data-pagefind-ignore>
+      <a href="/metrics" class="text-muted">Metrics</a> <span aria-hidden="true">/</span> <span>{d.name}</span>
+    </nav>
+    <p class="eyebrow mt-6" data-pagefind-ignore>Metric · {d.layer}</p>
+    <h1 class="mt-3 text-4xl sm:text-5xl" data-pagefind-weight="10">
+      {d.name}{d.abbreviation && <span class="ml-3 font-sans text-2xl text-muted">{d.abbreviation}</span>}
+    </h1>
+    <dl class="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm" data-pagefind-ignore>
+      <div><dt class="inline text-muted">Unit: </dt><dd class="inline text-heading">{d.unit}</dd></div>
+      <div><dt class="inline text-muted">Methodology: </dt><dd class="inline text-heading">v{d.methodologyVersion}</dd></div>
+      {revised && <div><dt class="inline text-muted">Revised: </dt><dd class="inline text-heading">{revised.toISOString().slice(0, 10)}</dd></div>}
+    </dl>
+    <div class="prose-roo mt-10"><Content /></div>
+    <div class="max-w-(--container-prose)">
+      <Related chapters={d.relatedChapters} framework={d.relatedFramework} metrics={d.relatedMetrics} glossary={d.relatedGlossary} tools={d.relatedTools} exclude={entry.id} />
+    </div>
+  </article>
+</SiteLayout>

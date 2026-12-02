@@ -15,13 +15,15 @@ interface Props {
   chapters?: Ref[];
   framework?: Ref[];
   glossary?: Ref[];
+  metrics?: Ref[];
+  industries?: Ref[];
   tools?: ToolId[];
   exclude?: string;
 }
 
-const { chapters = [], framework = [], glossary = [], tools = [], exclude } = Astro.props;
-const ids = async (c: "book" | "framework" | "glossary") => new Set((await getIncluded(c)).map((e) => e.id));
-const [bookIds, fwIds, glIds] = await Promise.all([ids("book"), ids("framework"), ids("glossary")]);
+const { chapters = [], framework = [], glossary = [], metrics = [], industries = [], tools = [], exclude } = Astro.props;
+const ids = async (c: "book" | "framework" | "glossary" | "metrics" | "industries") => new Set((await getIncluded(c)).map((e) => e.id));
+const [bookIds, fwIds, glIds, mIds, inIds] = await Promise.all([ids("book"), ids("framework"), ids("glossary"), ids("metrics"), ids("industries")]);
 
 const chapterLinks = await Promise.all(
   chapters.filter((r) => bookIds.has(r.id)).map(async (r) => {
@@ -42,10 +44,22 @@ const glLinks = await Promise.all(
     return { href: `/glossary/${r.id}`, label: e!.data.term, meta: "Glossary" };
   }),
 );
+const metricLinks = await Promise.all(
+  metrics.filter((r) => mIds.has(r.id) && r.id !== exclude).map(async (r) => {
+    const e = await getEntry("metrics", r.id);
+    return { href: `/metrics/${r.id}`, label: e!.data.name, meta: "Metric" };
+  }),
+);
+const industryLinks = await Promise.all(
+  industries.filter((r) => inIds.has(r.id) && r.id !== exclude).map(async (r) => {
+    const e = await getEntry("industries", r.id);
+    return { href: `/industries/${r.id}`, label: e!.data.name, meta: "Industry" };
+  }),
+);
 const toolLinks = tools
   .filter((t) => TOOLS[t].status === "available")
   .map((t) => ({ href: toolPath(t), label: TOOLS[t].title, meta: "Tool" }));
-const links = [...chapterLinks, ...fwLinks, ...glLinks, ...toolLinks];
+const links = [...chapterLinks, ...fwLinks, ...metricLinks, ...industryLinks, ...glLinks, ...toolLinks];
 ---
 
 {
