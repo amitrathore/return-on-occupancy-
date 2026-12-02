@@ -16,7 +16,6 @@ import { AUTHOR } from "@/data/author";
     url: "https://returnonoccupancy.com/author",
     homeLocation: { "@type": "Place", name: AUTHOR.location },
     sameAs: AUTHOR.links.map((l) => l.url),
-    worksFor: { "@type": "Organization", name: "Leaser AI", url: AUTHOR.links.find((l) => l.label === "Leaser AI")!.url },
   })} />
 
   <section class="bg-evergreen-900 text-text" data-theme="dark">
@@ -44,10 +43,8 @@ import { AUTHOR } from "@/data/author";
   <article class="mx-auto max-w-(--container-prose) px-5 py-16 sm:px-6" data-pagefind-body data-pagefind-filter="type:About">
     <div class="prose-roo">
       <p>
-        Amit Rathore is the author of <strong>Return on Occupancy</strong> and the originator of the occupancy equation,
-        <strong>Margin × Economic Occupancy × Capacity Yield</strong>, the framework at the centre of this site. He is
-        cofounder and CTO of <strong>Leaser AI</strong>, a stealth startup creating a frontier-level application ecosystem
-        for the occupancy economy.
+        Amit Rathore is the author of <strong>Return on Occupancy</strong> and the creator of the occupancy equation,
+        <strong>Margin × Economic Occupancy × Capacity Yield</strong>, the framework at the centre of this site.
       </p>
       <p>
         For more than 25 years he has built real-time, data-intensive systems in e-commerce, digital media, machine learning
@@ -128,8 +125,7 @@ import { AUTHOR } from "@/data/author";
     </ul>
 
     <p class="mt-14 text-sm text-muted">
-      Return on Occupancy is independent of Leaser AI. Amit's work building Leaser AI informs some of the ideas here; the
-      framework applies regardless of the technology a business uses.
+      Return on Occupancy, including the book, the occupancy equation, the framework and its methodology, is the original work and intellectual property of Amit Rathore.
     </p>
   </article>
 </SiteLayout>

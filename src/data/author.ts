@@ -4,7 +4,7 @@
  */
 export const AUTHOR = {
   name: "Amit Rathore",
-  role: "Author, Return on Occupancy · Cofounder and CTO, Leaser AI",
+  role: "Author and creator, Return on Occupancy",
   location: "San Francisco Bay Area",
   portrait: "/amit-rathore.jpg",
   portraitSmall: "/amit-rathore-400.jpg",
@@ -13,8 +13,8 @@ export const AUTHOR = {
   background: [
     {
       period: "Today",
-      title: "Leaser AI",
-      copy: "Cofounder and CTO of Leaser AI, a stealth startup creating a frontier-level application ecosystem for the occupancy economy.",
+      title: "Return on Occupancy",
+      copy: "Author of the book and creator of the Return on Occupancy framework and methodology for the Occupancy Economy.",
     },
     {
       period: "2019 – 2024",
@@ -47,12 +47,10 @@ export const AUTHOR = {
   work: [
     { kind: "Open initiative", title: "Cost Per Lease", copy: "Metrics, methods, benchmarks and language of profitable occupancy in multifamily." },
     { kind: "Discipline", title: "Outcomeering", copy: "Designing systems that produce measurable outcomes." },
-    { kind: "Company", title: "Leaser AI", copy: "A stealth startup creating a frontier-level application ecosystem for the occupancy economy." },
   ],
   links: [
     { label: "LinkedIn", url: "https://linkedin.com/in/amitrathore" },
     { label: "Personal site", url: "https://amitrathore.com" },
     { label: "Cost Per Lease", url: "https://costperlease.com" },
-    { label: "Leaser AI", url: "https://seekeragency.ai/" },
   ],
 } as const;
