@@ -32,7 +32,7 @@ export const TOOLS: Record<ToolId, Tool> = {
     title: "Return on Occupancy Calculator",
     summary: "Decompose return on capital into Margin, Economic Occupancy and Capacity Yield.",
     phase: 1,
-    status: "planned",
+    status: "available",
   },
   "vacancy-cost": {
     id: "vacancy-cost",
@@ -60,21 +60,21 @@ export const TOOLS: Record<ToolId, Tool> = {
     title: "Optimal Occupancy Simulator",
     summary: "Explore why 100% occupancy is not always the most profitable point.",
     phase: 2,
-    status: "planned",
+    status: "available",
   },
   retention: {
     id: "retention",
     title: "Retention and Lifetime Value Calculator",
     summary: "Estimate occupant lifetime contribution and the value of retention.",
     phase: 2,
-    status: "planned",
+    status: "available",
   },
   "capital-productivity": {
     id: "capital-productivity",
     title: "Capital Productivity Calculator",
     summary: "Revenue and operating profit per dollar of capital deployed.",
     phase: 2,
-    status: "planned",
+    status: "available",
   },
   "financial-simulator": {
     id: "financial-simulator",

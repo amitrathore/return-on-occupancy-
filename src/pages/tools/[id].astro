@@ -4,6 +4,10 @@ import Related from "@/components/content/Related.astro";
 import VacancyCostCalculator from "@/components/tools/VacancyCostCalculator";
 import CostPerOccupancyCalculator from "@/components/tools/CostPerOccupancyCalculator";
 import AssetValueSimulator from "@/components/tools/AssetValueSimulator";
+import RooCalculator from "@/components/tools/RooCalculator";
+import OptimalOccupancySimulator from "@/components/tools/OptimalOccupancySimulator";
+import RetentionCalculator from "@/components/tools/RetentionCalculator";
+import CapitalProductivityCalculator from "@/components/tools/CapitalProductivityCalculator";
 import { TOOLS, type Tool } from "@/data/tools";
 import { TOOL_PAGES, type ToolPage } from "@/data/tool-pages";
 import { METHODOLOGY_VERSION } from "@/lib/finance";
@@ -46,6 +50,10 @@ const refs = (ids: string[]) => ids.map((id) => ({ id }));
       {tool.id === "vacancy-cost" && <VacancyCostCalculator client:load />}
       {tool.id === "cost-per-occupancy" && <CostPerOccupancyCalculator client:load />}
       {tool.id === "asset-value" && <AssetValueSimulator client:load />}
+      {tool.id === "roo-calculator" && <RooCalculator client:load />}
+      {tool.id === "optimal-occupancy" && <OptimalOccupancySimulator client:load />}
+      {tool.id === "retention" && <RetentionCalculator client:load />}
+      {tool.id === "capital-productivity" && <CapitalProductivityCalculator client:load />}
     </div>
 
     <div class="mt-16 grid gap-12 lg:grid-cols-3">

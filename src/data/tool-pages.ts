@@ -16,6 +16,105 @@ export interface ToolPage {
 }
 
 export const TOOL_PAGES: Partial<Record<ToolId, ToolPage>> = {
+  "roo-calculator": {
+    eyebrow: "The occupancy equation",
+    purpose:
+      "Calculate Return on Occupancy and see where it comes from: Margin, Economic Occupancy and Capacity Yield. Use the Asset lens (NOI over cost basis) or the Enterprise lens (NOPAT over invested capital).",
+    formulas: [
+      { label: "Return on Occupancy", text: "Return ÷ average invested capital" },
+      { label: "Decomposition", text: "Margin × Economic Occupancy × (1 + ancillary ratio) × Capacity Yield" },
+      { label: "Margin", text: "Return ÷ realized revenue (occupancy + ancillary)" },
+      { label: "Economic Occupancy", text: "Occupancy revenue ÷ (units × asking rate × 12)" },
+      { label: "Capacity Yield", text: "Potential revenue ÷ average invested capital" },
+      { label: "NOPAT (Enterprise lens)", text: "(NOI − depreciation − corporate overhead) × (1 − operating tax rate)" },
+    ],
+    howToRead: [
+      "The factors multiply exactly to ROO, so a change in ROO can always be traced to the factor that moved.",
+      "Higher physical occupancy bought with concessions shows up as flat Economic Occupancy and lower Margin.",
+      "Capacity Yield above 100% means capital is less than one year of potential revenue; ROO is then dominated by the capital basis.",
+      "If invested capital is zero or negative, ROO is not meaningful and return on revenue potential is shown instead.",
+    ],
+    limitations: [
+      "Potential revenue assumes all units are available all year at a single asking rate; mixed unit types need a weighted rate.",
+      "Use annual figures. For seasonal businesses use the trailing twelve months.",
+      "Asset ROO uses gross undepreciated cost; at market value it simply equals the cap rate.",
+    ],
+    relatedChapters: ["the-occupancy-equation"],
+    relatedFramework: ["return-on-occupancy", "economic-occupancy", "capital-intelligence"],
+    relatedGlossary: ["return-on-occupancy", "margin", "economic-occupancy", "capacity-yield"],
+  },
+  "optimal-occupancy": {
+    eyebrow: "Revenue intelligence",
+    purpose:
+      "Explore why 100% occupancy is not necessarily the most profitable point. Test a range of prices against a hypothetical demand curve and see occupancy and annual profit at each.",
+    formulas: [
+      { label: "Occupancy at a price", text: "clamp(occupancy at anchor − sensitivity × (price − anchor price), 0, 100%)" },
+      { label: "Revenue", text: "Price × units per day × 365 × occupancy" },
+      { label: "Contribution", text: "Revenue − variable cost × occupied unit-days" },
+      { label: "Annual profit", text: "Contribution − fixed annual cost" },
+    ],
+    howToRead: [
+      "The best tested price usually sits below full occupancy: each extra occupied unit is bought with a lower price on every unit.",
+      "In the shaded band, modelled demand exceeds capacity. Capacity is full, so prices there leave money on the table.",
+      "Fixed costs move profit up or down but do not change the best price; variable costs and price sensitivity do.",
+    ],
+    limitations: [
+      "The demand curve is hypothetical and linear, not observed customer demand.",
+      "The best point is the best of the tested prices, not a market recommendation.",
+      "Ignores seasonality, segmentation, length of stay, competitor responses and legal or contractual pricing limits.",
+    ],
+    relatedChapters: ["the-economics-of-vacancy", "the-occupancy-equation"],
+    relatedFramework: ["revenue-intelligence", "occupancy-intelligence"],
+    relatedGlossary: ["physical-occupancy", "rate-realization", "contribution-margin"],
+  },
+  retention: {
+    eyebrow: "Retention intelligence",
+    purpose:
+      "Estimate an occupant's lifetime contribution, what it costs to replace them, and how much longer stays are worth across a portfolio.",
+    formulas: [
+      { label: "Monthly contribution", text: "Revenue per occupant × contribution margin" },
+      { label: "Lifetime contribution", text: "Monthly contribution × expected duration" },
+      { label: "Replacement cost", text: "Acquisition cost + turnover cost + monthly contribution × vacancy months" },
+      { label: "Turnovers per unit per year", text: "12 ÷ (duration + vacancy between occupants)" },
+    ],
+    howToRead: [
+      "Every renewal avoids a full replacement cost: acquisition, turnover and the contribution lost while the unit is empty.",
+      "The sensitivity table shows how strongly lifetime value and annual replacement cost depend on duration.",
+      "Compare the annual saving from longer stays with the cost of the retention programme that would deliver it.",
+    ],
+    limitations: [
+      "Assumes a steady state with constant duration, margin and vacancy.",
+      "Future contribution is not discounted.",
+      "Averages hide differences between occupant segments.",
+    ],
+    relatedChapters: ["the-economics-of-vacancy"],
+    relatedFramework: ["retention-intelligence", "demand-intelligence"],
+    relatedGlossary: ["occupant-lifetime-value", "retention-rate", "acquisition-cost", "time-to-occupancy"],
+  },
+  "capital-productivity": {
+    eyebrow: "Capital intelligence",
+    purpose:
+      "Measure how productively capital is deployed in capacity: revenue and profit per dollar invested, capital per available and occupied unit, and an illustrative return on capital.",
+    formulas: [
+      { label: "Annual revenue", text: "Units × utilization × annual revenue per occupied unit" },
+      { label: "Profit after maintenance capital", text: "Revenue − operating expenses − maintenance capital" },
+      { label: "Per dollar of capital", text: "Revenue (or profit) ÷ capital invested" },
+      { label: "Capital per occupied unit", text: "Capital invested ÷ (units × utilization)" },
+    ],
+    howToRead: [
+      "Capital per occupied unit rises as utilization falls: vacancy makes every occupied unit carry more capital.",
+      "Profit per dollar after maintenance capital is a pre-financing return comparable to Asset ROO net of reserves.",
+      "Comparing capital per unit across assets shows where capital buys the most earning capacity.",
+    ],
+    limitations: [
+      "A single-period snapshot; does not model development timing, lease-up or exit value.",
+      "Excludes financing; the illustrative return is unlevered.",
+      "Maintenance capital is an annual estimate, not a depreciation schedule.",
+    ],
+    relatedChapters: ["the-occupancy-equation"],
+    relatedFramework: ["capital-intelligence", "return-on-occupancy"],
+    relatedGlossary: ["invested-capital", "capacity-yield", "asset-productivity"],
+  },
   "vacancy-cost": {
     eyebrow: "Occupancy intelligence",
     purpose:
