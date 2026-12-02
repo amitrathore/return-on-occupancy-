@@ -4,7 +4,7 @@
  */
 export const AUTHOR = {
   name: "Amit Rathore",
-  role: "Cofounder and CTO, Leaser AI · Founder, Cost Per Lease",
+  role: "Cofounder and CTO, Leaser AI",
   location: "San Francisco Bay Area",
   portrait: "/amit-rathore.jpg",
   portraitSmall: "/amit-rathore-400.jpg",
@@ -13,8 +13,8 @@ export const AUTHOR = {
   background: [
     {
       period: "Today",
-      title: "Leaser AI and Cost Per Lease",
-      copy: "Building Occupancy Intelligence for occupancy-driven businesses as cofounder and CTO of Leaser AI, while developing an open economic framework for the industry through Cost Per Lease.",
+      title: "Leaser AI",
+      copy: "Cofounder and CTO of Leaser AI, a stealth startup creating a frontier-level application ecosystem for the occupancy economy.",
     },
     {
       period: "Media",
@@ -35,7 +35,7 @@ export const AUTHOR = {
   work: [
     { kind: "Open initiative", title: "Cost Per Lease", copy: "Metrics, methods, benchmarks and language of profitable occupancy in multifamily." },
     { kind: "Discipline", title: "Outcomeering", copy: "Designing systems that produce measurable outcomes." },
-    { kind: "Commercial platform", title: "Leaser AI", copy: "Occupancy Intelligence that helps businesses observe, predict, decide, act and learn." },
+    { kind: "Company", title: "Leaser AI", copy: "A stealth startup creating a frontier-level application ecosystem for the occupancy economy." },
   ],
   links: [
     { label: "LinkedIn", url: "https://linkedin.com/in/amitrathore" },

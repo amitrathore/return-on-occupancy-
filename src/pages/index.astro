@@ -6,7 +6,6 @@ import SiteLayout from "@/layouts/SiteLayout.astro";
 import BookCover from "@/components/book/BookCover.astro";
 import OccupancyGrid from "@/components/brand/OccupancyGrid.astro";
 import RooEquationExplorer from "@/components/tools/RooEquationExplorer";
-import NewsletterSection from "@/components/NewsletterSection.astro";
 import { getIncluded } from "@/lib/content/collections";
 import { getBookToc } from "@/lib/content/book";
 import { PARTS, BOOK } from "@/data/book";
@@ -336,10 +335,9 @@ const centralGrid = transformationGrid({ cols: 12, rows: 4, seed: 42, productive
         <h2 class="mt-3 text-3xl">{AUTHOR.name}</h2>
         <div class="prose-roo mt-5">
           <p>
-            Amit Rathore is the cofounder and CTO of Leaser AI, an Occupancy Intelligence platform, and the founder of Cost Per
-            Lease, an open initiative developing the metrics and language of profitable occupancy. Across more than 25 years he
-            has built real-time, data-intensive products in e-commerce, digital media, machine learning and AI, including Runa,
-            acquired by Staples, and Quintype. He is the author of <em>Clojure in Action</em>.
+            Amit Rathore is the cofounder and CTO of Leaser AI, a stealth startup creating a frontier-level application ecosystem for the occupancy economy. Across more than 25 years he has built real-time,
+            data-intensive products in e-commerce, digital media, machine learning and AI, including Runa, acquired by Staples,
+            and Quintype. He is the author of <em>Clojure in Action</em>.
           </p>
         </div>
         <a href="/author" class="mt-5 inline-block font-semibold">More about Amit →</a>
@@ -347,5 +345,4 @@ const centralGrid = transformationGrid({ cols: 12, rows: 4, seed: 42, productive
     </div>
   </section>
 
-  <NewsletterSection source="homepage" />
 </SiteLayout>
