@@ -8,6 +8,14 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-02",
+    title: "ROO Maturity Assessment and new essays",
+    items: [
+      "ROO Maturity Assessment: eighteen questions across nine dimensions, with a published scoring method and three priorities.",
+      "Insights: What Is Economic Occupancy?, How to Calculate the Cost of Vacancy, What Is the Optimal Occupancy Rate? and How Occupancy Affects Asset Value.",
+    ],
+  },
+  {
+    date: "2026-12-02",
     title: "Book edition 0.1: PDF and EPUB",
     items: [
       "The complete book is available to download as a 6 × 9 in PDF and an EPUB 3 e-book, generated from the online text.",

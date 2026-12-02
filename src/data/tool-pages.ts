@@ -16,6 +16,31 @@ export interface ToolPage {
 }
 
 export const TOOL_PAGES: Partial<Record<ToolId, ToolPage>> = {
+  assessment: {
+    eyebrow: "Self-assessment",
+    purpose:
+      "Assess how your organization manages the economics of occupancy across nine dimensions, from data visibility to governance, and get three priorities with the chapters and tools to start with. Eighteen questions, about ten minutes.",
+    formulas: [
+      { label: "Answers", text: "Each answer is one of five statements, scored 1 (Reactive) to 5 (Outcome-driven)" },
+      { label: "Dimension score", text: "Mean of the dimension's two answers" },
+      { label: "Overall score", text: "Mean of the nine dimension scores" },
+      { label: "Level", text: "Nearest level: below 1.5 Reactive, 1.5–2.49 Measured, 2.5–3.49 Connected, 3.5–4.49 Predictive, 4.5+ Outcome-driven" },
+      { label: "Priorities", text: "The three lowest-scoring dimensions; ties in the order listed" },
+    ],
+    howToRead: [
+      "The overall level summarizes; the dimension scores are where the value is. Most organizations are at different levels in different areas.",
+      "Start with the priorities: the weakest dimensions usually limit Return on Occupancy most.",
+      "Repeat the assessment after six to twelve months to see progress.",
+    ],
+    limitations: [
+      "A self-assessment of management practice, not an accreditation, audit or industry benchmark.",
+      "Answers reflect the respondent's view; compare answers across a team for a fuller picture.",
+      "Nothing you enter is stored or sent anywhere.",
+    ],
+    relatedChapters: ["building-an-occupancy-outcome-machine", "the-occupancy-outcome-machine", "managing-for-outcomes"],
+    relatedFramework: ["return-on-occupancy"],
+    relatedGlossary: ["occupancy-intelligence"],
+  },
   "roo-calculator": {
     eyebrow: "The occupancy equation",
     purpose:

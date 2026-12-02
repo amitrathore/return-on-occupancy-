@@ -88,7 +88,7 @@ export const TOOLS: Record<ToolId, Tool> = {
     title: "ROO Maturity Assessment",
     summary: "Assess how your organization manages the economics of occupancy.",
     phase: 3,
-    status: "planned",
+    status: "available",
   },
 };
 

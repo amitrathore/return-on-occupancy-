@@ -8,6 +8,7 @@ import RooCalculator from "@/components/tools/RooCalculator";
 import OptimalOccupancySimulator from "@/components/tools/OptimalOccupancySimulator";
 import RetentionCalculator from "@/components/tools/RetentionCalculator";
 import CapitalProductivityCalculator from "@/components/tools/CapitalProductivityCalculator";
+import MaturityAssessment from "@/components/tools/MaturityAssessment";
 import { TOOLS, type Tool } from "@/data/tools";
 import { TOOL_PAGES, type ToolPage } from "@/data/tool-pages";
 import { METHODOLOGY_VERSION } from "@/lib/finance";
@@ -54,11 +55,12 @@ const refs = (ids: string[]) => ids.map((id) => ({ id }));
       {tool.id === "optimal-occupancy" && <OptimalOccupancySimulator client:load />}
       {tool.id === "retention" && <RetentionCalculator client:load />}
       {tool.id === "capital-productivity" && <CapitalProductivityCalculator client:load />}
+      {tool.id === "assessment" && <MaturityAssessment client:load />}
     </div>
 
     <div class="mt-16 grid gap-12 lg:grid-cols-3">
       <section>
-        <h2 class="text-2xl">Formulas</h2>
+        <h2 class="text-2xl">{tool.id === "assessment" ? "Scoring method" : "Formulas"}</h2>
         <dl class="mt-4 space-y-4 text-sm">
           {page.formulas.map((f) => (
             <div>

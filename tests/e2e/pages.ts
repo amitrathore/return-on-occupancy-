@@ -17,6 +17,7 @@ export const PAGES = [
   "/tools",
   "/tools/roo-calculator",
   "/tools/optimal-occupancy",
+  "/tools/assessment",
   "/insights",
   "/insights/every-vacant-unit-has-a-clock",
   "/glossary",

@@ -47,8 +47,8 @@ export const SITE_DESCRIPTIONS: Record<string, SitePage> = {
     eyebrow: "Tools and calculators",
     title: "Put the occupancy equation to work",
     description:
-      "Free calculators for ROO, optimal occupancy, cost of vacancy, cost per occupancy, retention, asset value and capital productivity. No sign-up.",
-    og: "Seven free calculators. No sign-up. Nothing leaves your browser.",
+      "Free calculators for ROO, optimal occupancy, vacancy, acquisition, retention, asset value and capital productivity, plus a ROO maturity assessment.",
+    og: "Free calculators and a maturity assessment. Nothing leaves your browser.",
   },
   glossary: {
     eyebrow: "Glossary",
