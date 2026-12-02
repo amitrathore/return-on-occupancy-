@@ -75,8 +75,8 @@ export const SITE_DESCRIPTIONS: Record<string, SitePage> = {
     eyebrow: "The author",
     title: "Amit Rathore",
     description:
-      "Amit Rathore, author of Return on Occupancy, is cofounder and CTO of Leaser AI and has spent 25 years building systems that turn data into decisions.",
-    og: "Author of Return on Occupancy · Cofounder and CTO of Leaser AI"
+      "Amit Rathore is the author of Return on Occupancy and originator of the occupancy equation, and cofounder and CTO of Leaser AI.",
+    og: "Author of Return on Occupancy · Originator of the occupancy equation"
   },
   changelog: {
     eyebrow: "Changelog",

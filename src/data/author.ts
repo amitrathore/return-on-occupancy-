@@ -4,12 +4,12 @@
  */
 export const AUTHOR = {
   name: "Amit Rathore",
-  role: "Cofounder and CTO, Leaser AI",
+  role: "Author, Return on Occupancy · Cofounder and CTO, Leaser AI",
   location: "San Francisco Bay Area",
   portrait: "/amit-rathore.jpg",
   portraitSmall: "/amit-rathore-400.jpg",
   short:
-    "Technologist and entrepreneur who has spent 25 years building systems that turn data into decisions, now focused on the economics of the Occupancy Economy.",
+    "Author of Return on Occupancy and originator of the occupancy equation. Twenty-five years building AI and data systems, now devoted to the financial science of occupiable capacity.",
   background: [
     {
       period: "Today",
