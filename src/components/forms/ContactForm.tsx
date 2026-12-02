@@ -1,5 +1,5 @@
 /** Contact form (brief §37.2). Stored in the site's own database; no unnecessary personal data. */
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, type FormEvent } from "react";
 import { CONTACT_CATEGORIES } from "@/data/forms";
 import { inputClass, submitForm } from "./submit";
 import { useTurnstile } from "./useTurnstile";
@@ -7,6 +7,13 @@ import { useTurnstile } from "./useTurnstile";
 export default function ContactForm() {
   const id = useId();
   const ts = useTurnstile();
+
+  // Preselect a category from ?category=, e.g. links from the media page.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("category");
+    const select = document.getElementById(`${id}-cat`) as HTMLSelectElement | null;
+    if (wanted && select && (CONTACT_CATEGORIES as readonly string[]).includes(wanted)) select.value = wanted;
+  }, [id]);
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [error, setError] = useState("");
   const [fe, setFe] = useState<Record<string, string>>({});

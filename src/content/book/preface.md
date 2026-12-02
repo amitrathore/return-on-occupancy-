@@ -45,6 +45,6 @@ The financial definitions throughout follow a published, versioned methodology, 
 
 ## A living book
 
-This book is published online as it is written and revised as the framework develops. Every revision is dated. I welcome corrections, questions and examples from practitioners, researchers and readers in every part of the Occupancy Economy.
+This book is published online in full and revised as the framework develops. Every revision is dated. I welcome corrections, questions and examples from practitioners, researchers and readers in every part of the Occupancy Economy.
 
 Amit Rathore

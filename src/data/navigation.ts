@@ -12,7 +12,7 @@ export interface NavItem {
 export const PRIMARY_NAV: NavItem[] = [
   { label: "Book", href: "/book", live: true },
   { label: "Framework", href: "/framework", live: true },
-  { label: "Economy", href: "/economy", live: false },
+  { label: "Economy", href: "/economy", live: true },
   { label: "Industries", href: "/industries", live: true },
   { label: "Tools", href: "/tools", live: true },
   { label: "Insights", href: "/insights", live: true },
@@ -32,6 +32,7 @@ export const FOOTER_GROUPS: { heading: string; items: NavItem[] }[] = [
     heading: "Framework",
     items: [
       { label: "Framework overview", href: "/framework", live: true },
+      { label: "The Occupancy Economy", href: "/economy", live: true },
       { label: "Return on Occupancy", href: "/framework/return-on-occupancy", live: true },
       { label: "Metrics library", href: "/metrics", live: true },
       { label: "Glossary", href: "/glossary", live: true },
@@ -44,6 +45,7 @@ export const FOOTER_GROUPS: { heading: string; items: NavItem[] }[] = [
     items: [
       { label: "About the project", href: "/about", live: true },
       { label: "Author", href: "/author", live: true },
+      { label: "Media and speaking", href: "/media", live: true },
       { label: "Contact", href: "/contact", live: true },
       { label: "Changelog", href: "/changelog", live: true },
       { label: "RSS", href: "/rss.xml", live: true },

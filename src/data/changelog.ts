@@ -8,6 +8,15 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-02",
+    title: "The Occupancy Economy, seven new industry guides and a press kit",
+    items: [
+      "The Occupancy Economy: the economy of businesses that sell time on capacity, with sourced U.S. figures and a map of every industry.",
+      "Industry guides for marinas, parking, cold storage, flex industrial, manufactured housing, healthcare facilities and event venues, each with a worked example and a starting point in the Integrated ROO Simulator.",
+      "Media and speaking: bios, portrait, book facts and talk topics.",
+    ],
+  },
+  {
+    date: "2026-12-02",
     title: "Integrated ROO Simulator",
     items: [
       "Integrated ROO Simulator: move pricing, vacancy, retention, time to re-occupy, concessions, collections, ancillary revenue, cost and capital levers and follow them through the income statement, cash flow and balance sheet to Return on Occupancy and asset value.",

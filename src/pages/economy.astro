@@ -1,0 +1,172 @@
+---
+import { SITE_DESCRIPTIONS } from "@/data/site";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { getIncluded } from "@/lib/content/collections";
+import { INDUSTRY_TAXONOMY } from "@/data/industries";
+
+const d = SITE_DESCRIPTIONS["economy"]!;
+const guides = (await getIncluded("industries")).sort((a, b) => a.data.order - b.data.order);
+const published = new Set(guides.map((g) => g.id));
+
+interface Figure {
+  value: string;
+  label: string;
+  context: string;
+  sources: number[];
+}
+
+const SOURCES = [
+  { n: 1, text: "Nareit, Estimating the Size of the Commercial Real Estate Market in the U.S. (Q2 2021 estimate)", url: "https://www.reit.com/data-research/research/nareit-research/estimating-size-commercial-real-estate-market-us-2021" },
+  { n: 2, text: "U.S. Census Bureau, Housing Vacancies and Homeownership, via FRED series ERNTOCCUSQ176N (Q3 2025)", url: "https://fred.stlouisfed.org/series/ERNTOCCUSQ176N" },
+  { n: 3, text: "U.S. Census Bureau, Housing Vacancies and Homeownership, fourth quarter 2025 release", url: "https://www.census.gov/housing/hvs/files/qtr425/Q425press.pdf" },
+  { n: 4, text: "CoStar (STR), U.S. hotel profits grew in 2024 but were limited by inflation and labor costs", url: "https://www.costar.com/products/str-benchmark/resources/press-releases/us-hotel-profits-grew-2024-were-limited-inflation-and-labor-costs" },
+  { n: 5, text: "Self-Storage Almanac 2024 industry data, as summarized by SpareFoot", url: "https://www.sparefoot.com/blog/self-storage-industry-statistics" },
+  { n: 6, text: "NIC MAP, Senior Housing 4Q25 Key Takeaways", url: "https://www.nic.org/blog/senior-housing-4q25-key-takeaways/" },
+  { n: 7, text: "CBRE, North America Data Center Trends H2 2025", url: "https://www.cbre.com/press-releases/fast-growing-north-american-data-center-market-set-records-in-2025" },
+];
+
+const FIGURES: Figure[] = [
+  { value: "$20.7 trillion", label: "U.S. commercial real estate", context: "Nareit's estimate of the value of U.S. commercial real estate, from apartments and offices to hotels, industrial and retail. Almost all of it earns its return by selling time on capacity.", sources: [1] },
+  { value: "46.2 million", label: "Renter-occupied homes in the U.S.", context: "Each is a unit of capacity rented by the month. At a rental vacancy rate of 7.2%, one point of vacancy is roughly 460,000 homes earning nothing.", sources: [2, 3] },
+  { value: "63.0%", label: "U.S. hotel occupancy, 2024", context: "More than a third of available room-nights went unsold, at an average daily rate of $158.67 and RevPAR of $99.94. An unsold night cannot be sold tomorrow.", sources: [4] },
+  { value: "2.1 billion sq ft", label: "U.S. self-storage space", context: "Across 52,301 facilities: a business of near-pure occupancy, with low operating costs and month-to-month customers.", sources: [5] },
+  { value: "89.1%", label: "Senior housing occupancy", context: "Occupancy in NIC MAP's 31 primary markets at the end of 2025, after four years of gains, as new supply reached record lows.", sources: [6] },
+  { value: "9,432 MW", label: "Data center capacity", context: "Capacity in North America's primary data center markets at the end of 2025, with vacancy at a record low of 1.4% and asking rents of $196.25 per kW per month.", sources: [7] },
+];
+---
+
+<SiteLayout title="The Occupancy Economy" description={d.description}>
+  <section class="mx-auto max-w-(--container-wide) px-5 py-16 sm:px-6">
+    <p class="eyebrow">{d.eyebrow}</p>
+    <h1 class="mt-3 max-w-4xl text-4xl sm:text-5xl">{d.title}</h1>
+    <p class="mt-6 max-w-3xl text-lg text-muted">
+      Apartments, hotel rooms, storage units, office suites, hospital beds, parking spaces, boat slips, desks and data center
+      racks look like different industries. Economically they are one. Each business owns or controls capacity, sells
+      the right to occupy it for a period of time, and earns its return from how much of that time it sells, at what
+      price, at what cost, on how much capital. Together they form the <strong>Occupancy Economy</strong>.
+    </p>
+
+    <h2 class="mt-16 text-3xl">One equation</h2>
+    <div class="mt-6 grid gap-8 lg:grid-cols-[3fr_2fr]">
+      <div class="space-y-4 text-lg">
+        <p>
+          Every occupancy business has the same three variables: a <strong>unit</strong> of capacity, a <strong>time</strong>
+          over which it is sold, and a <strong>rate</strong>. Its return on capital is the product of three factors:
+        </p>
+        <p class="rounded-lg bg-inverse p-6 font-serif text-2xl text-on-inverse">
+          Return on Occupancy = Margin × Economic Occupancy × Capacity Yield
+        </p>
+        <p>
+          Margin is how much of the revenue is kept. Economic Occupancy is how much of the potential revenue is earned.
+          Capacity Yield is how much revenue potential each dollar of capital creates. The same equation explains a hotel, a
+          storage facility and a data center, and shows where each one's return is won or lost.
+        </p>
+      </div>
+      <div class="rounded-lg border border-rule p-6 text-sm">
+        <p class="eyebrow">Why it matters</p>
+        <ul class="mt-3 list-disc space-y-2 pl-5">
+          <li>Unused capacity is perishable: an empty night, month or megawatt-hour is lost for good.</li>
+          <li>Most costs are fixed, so each point of occupancy falls largely to profit.</li>
+          <li>Capital is heavy, so small changes in occupancy move return on capital and asset value sharply.</li>
+        </ul>
+        <p class="mt-4"><a href="/framework/return-on-occupancy">The definition of Return on Occupancy</a></p>
+      </div>
+    </div>
+
+    <h2 class="mt-16 text-3xl">The Occupancy Economy in numbers</h2>
+    <p class="mt-2 max-w-3xl text-muted">United States, latest published figures from the sources named.</p>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        FIGURES.map((f) => (
+          <li class="rounded-lg border border-rule bg-surface p-6">
+            <p class="num font-serif text-4xl text-heading">{f.value}</p>
+            <p class="mt-2 font-semibold text-heading">{f.label}</p>
+            <p class="mt-2 text-sm text-muted">
+              {f.context}{" "}
+              {f.sources.map((n) => (
+                <a href={`#source-${n}`} aria-label={`Source ${n}`}>[{n}]</a>
+              ))}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2 class="mt-16 text-3xl">Industry guides</h2>
+    <p class="mt-2 max-w-3xl text-muted">
+      How the framework applies in each industry, with a worked example and a starting point in the
+      <a href="/tools/financial-simulator">Integrated ROO Simulator</a>.
+    </p>
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        guides.map((g) => (
+          <li>
+            <a href={`/industries/${g.id}`} class="block h-full rounded-lg border border-rule p-4 no-underline hover:border-control">
+              <span class="block font-semibold text-heading">{g.data.name}</span>
+              <span class="mt-1 block text-sm text-muted">{g.data.capacityUnit} · {g.data.timeDimension}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2 class="mt-16 text-3xl">The map of the economy</h2>
+    <p class="mt-2 max-w-3xl text-muted">Each industry's unit of capacity, the time over which it is sold, and the levers that move its return.</p>
+    <div class="mt-6 overflow-x-auto" tabindex="0" role="region" aria-label="Industry map">
+      <table class="w-full text-sm">
+        <thead class="text-left text-muted">
+          <tr class="border-b border-rule">
+            <th class="py-2 pr-4">Industry</th>
+            <th class="py-2 pr-4">Unit of capacity</th>
+            <th class="py-2 pr-4">Time</th>
+            <th class="py-2">Primary levers</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            INDUSTRY_TAXONOMY.map((r) => (
+              <tr class="border-b border-rule">
+                <td class="py-2 pr-4 font-semibold text-heading">
+                  {published.has(r.slug) ? <a href={`/industries/${r.slug}`}>{r.name}</a> : r.name}
+                </td>
+                <td class="py-2 pr-4">{r.unit}</td>
+                <td class="py-2 pr-4">{r.time}</td>
+                <td class="py-2">{r.levers}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-16 grid gap-6 sm:grid-cols-3">
+      <a href="/book/the-occupancy-economy" class="block rounded-lg border border-rule p-6 no-underline hover:border-control">
+        <span class="eyebrow">Read</span>
+        <span class="mt-2 block font-serif text-xl text-heading">Chapter 1: The Occupancy Economy</span>
+      </a>
+      <a href="/tools/financial-simulator" class="block rounded-lg border border-rule p-6 no-underline hover:border-control">
+        <span class="eyebrow">Model</span>
+        <span class="mt-2 block font-serif text-xl text-heading">Integrated ROO Simulator</span>
+      </a>
+      <a href="/tools/roo-calculator" class="block rounded-lg border border-rule p-6 no-underline hover:border-control">
+        <span class="eyebrow">Measure</span>
+        <span class="mt-2 block font-serif text-xl text-heading">Return on Occupancy Calculator</span>
+      </a>
+    </div>
+
+    <h2 class="mt-16 text-2xl">Sources</h2>
+    <ol class="mt-4 space-y-2 text-sm text-muted">
+      {
+        SOURCES.map((s) => (
+          <li id={`source-${s.n}`}>
+            [{s.n}] <a href={s.url} rel="noopener">{s.text}</a>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="mt-4 text-sm text-muted">
+      The vacancy illustration multiplies the Census renter-occupied count by one percentage point. Figures are as published
+      by each source for the period stated and are updated as new editions are released.
+    </p>
+  </section>
+</SiteLayout>

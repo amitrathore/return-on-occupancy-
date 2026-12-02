@@ -78,6 +78,20 @@ export const SITE_DESCRIPTIONS: Record<string, SitePage> = {
       "Amit Rathore is the author of Return on Occupancy and creator of the occupancy equation, with 25 years building systems that turn data into decisions.",
     og: "Author of Return on Occupancy · Originator of the occupancy equation"
   },
+  economy: {
+    eyebrow: "The Occupancy Economy",
+    title: "Every business that sells time on capacity",
+    description:
+      "The Occupancy Economy: housing, hotels, offices, storage, senior living, data centers and more, sized with sourced figures and joined by one equation.",
+    og: "Housing, hotels, offices, storage, data centers and more",
+  },
+  media: {
+    eyebrow: "Media and speaking",
+    title: "Press kit and talks",
+    description:
+      "Press kit for Return on Occupancy and Amit Rathore: short and long bios, portrait, book facts, talk topics and how to arrange an interview or keynote.",
+    og: "Bios, portrait, book facts and talk topics",
+  },
   changelog: {
     eyebrow: "Changelog",
     title: "What's new in Return on Occupancy",

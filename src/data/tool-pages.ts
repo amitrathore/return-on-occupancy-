@@ -44,7 +44,7 @@ export const TOOL_PAGES: Partial<Record<ToolId, ToolPage>> = {
   "financial-simulator": {
     eyebrow: "Integrated simulator",
     purpose:
-      "Start from a typical asset in one of eight industries, or your own numbers, and move the levers that management controls: price, vacancy, retention, time to re-occupy, concessions, collections, ancillary revenue, costs and capital. Every change flows through the income statement, cash flow and balance sheet to Return on Occupancy, NOI and asset value.",
+      "Start from a typical asset in one of fifteen industries, or your own numbers, and move the levers that management controls: price, vacancy, retention, time to re-occupy, concessions, collections, ancillary revenue, costs and capital. Every change flows through the income statement, cash flow and balance sheet to Return on Occupancy, NOI and asset value.",
     formulas: [
       { label: "Physical occupancy", text: "PO = (1 − other vacancy) ÷ (1 + move-outs per occupied unit-year × days to re-occupy ÷ 365)" },
       { label: "Occupancy revenue", text: "Units × asking rate × 12 × PO × rate realization × (1 − credit loss)" },

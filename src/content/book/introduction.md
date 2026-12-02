@@ -71,7 +71,7 @@ The book is organized in six parts.
 
 ## A living book
 
-Return on Occupancy is published online as it is written, and it is free to read. Chapters will be revised as the framework develops, and every revision is dated. The financial definitions used throughout follow a published, versioned methodology, so that anyone can check the arithmetic.
+Return on Occupancy is published online in full, and it is free to read. Chapters are revised as the framework develops, and every revision is dated. The financial definitions used throughout follow a published, versioned methodology, so that anyone can check the arithmetic.
 
 The question running through every chapter is a simple one, and it is the question I hope every reader will leave with:
 

@@ -1,0 +1,124 @@
+---
+import { SITE_DESCRIPTIONS } from "@/data/site";
+import DocumentLayout from "@/layouts/DocumentLayout.astro";
+import { AUTHOR } from "@/data/author";
+import { BOOK, CHAPTERS } from "@/data/book";
+
+const d = SITE_DESCRIPTIONS["media"]!;
+const contact = "/contact?category=Speaking%20and%20media";
+
+const shortBio =
+  "Amit Rathore is the author of Return on Occupancy and the creator of the occupancy equation, Margin × Economic Occupancy × Capacity Yield. He has spent 25 years building systems that turn data into decisions.";
+
+const talks = [
+  {
+    title: "Return on Occupancy: the number your business is missing",
+    copy: "Why occupancy rate, RevPAR and NOI margin each tell part of the story, and how one equation connects pricing, vacancy and capital to return on capital. For owners, investors and boards.",
+  },
+  {
+    title: "Every vacant unit has a clock",
+    copy: "The economics of time to occupancy, retention and turnover: what an empty day really costs, and why the fastest lever is often the most overlooked. For operators and asset managers.",
+  },
+  {
+    title: "The optimal occupancy curve",
+    copy: "Why 100% occupancy is rarely the most profitable point, and how to find the price and occupancy that maximize return. For revenue, pricing and finance teams.",
+  },
+  {
+    title: "From dashboards to decisions",
+    copy: "Building the occupancy outcome machine: a financial digital twin, decision economics and AI agents working with people to improve ROO every week. For technology and operating leaders.",
+  },
+  {
+    title: "The Occupancy Economy",
+    copy: "Apartments, hotels, storage, offices, data centers, senior living, parking and more share one economic model. What changes when you manage them that way. For conferences and industry associations.",
+  },
+];
+
+const facts: [string, string][] = [
+  ["Title", BOOK.title],
+  ["Subtitle", BOOK.subtitle],
+  ["Author", BOOK.author],
+  ["Format", "Free to read online; PDF and EPUB editions free to download"],
+  ["Length", `${CHAPTERS.length} chapters in six parts, plus a methodology appendix`],
+  ["Framework", "Return on Occupancy = Margin × Economic Occupancy × Capacity Yield"],
+  ["Website", "returnonoccupancy.com"],
+];
+---
+
+<DocumentLayout title={d.title} eyebrow={d.eyebrow} description={d.description} searchType="About">
+  <p>
+    Resources for journalists, podcast hosts and event organizers covering <em>{BOOK.title}</em> and the economics of
+    occupancy. Everything here may be used in coverage of the book and the framework. For interviews, keynotes and
+    workshops, <a href={contact}>get in touch</a>.
+  </p>
+
+  <h2>About the book</h2>
+  <p>{BOOK.description}</p>
+  <table>
+    <tbody>
+      {facts.map(([k, v]) => (
+        <tr>
+          <th scope="row">{k}</th>
+          <td>{v}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>Short bio</h2>
+  <p>{shortBio}</p>
+
+  <h2>Long bio</h2>
+  <p>
+    Amit Rathore is the author of <em>Return on Occupancy</em> and the creator of the occupancy equation, the framework
+    that connects demand, pricing, vacancy, retention and capital to the return a business earns on the capacity it
+    owns. He has spent more than 25 years building real-time, data-intensive systems in e-commerce, digital media,
+    machine learning and AI.
+  </p>
+  <p>
+    He cofounded Runa, an AI-driven commerce optimization company acquired by Staples, where he served as VP of Global
+    e-Commerce; founded the digital media platform Quintype; and founded the venture studio AwakeVC. He is the author of
+    <em>Clojure in Action</em>, a named inventor on US patents in commerce attribution, and has written on people and AI
+    agents working together in <em>Mind of Agents</em> and <em>Book of Agents</em>. He lives in the {AUTHOR.location}.
+  </p>
+
+  <h2>Portrait</h2>
+  <figure>
+    <img src={AUTHOR.portraitSmall} alt="Portrait of Amit Rathore" width="240" height="240" loading="lazy" class="rounded-lg" />
+    <figcaption>Credit: courtesy of Amit Rathore.</figcaption>
+  </figure>
+  <p>
+    Download: <a href={AUTHOR.portrait} download="amit-rathore.jpg">800 × 800 px</a> ·
+    <a href={AUTHOR.portraitSmall} download="amit-rathore-400.jpg">400 × 400 px</a>. Higher-resolution images are
+    available on request.
+  </p>
+
+  <h2>Talk topics</h2>
+  <p>Talks run from a 20-minute keynote to a half-day workshop and are adapted to the audience's industry.</p>
+  {talks.map((t) => (
+    <>
+      <h3>{t.title}</h3>
+      <p>{t.copy}</p>
+    </>
+  ))}
+
+  <h2>Interview angles</h2>
+  <ul>
+    <li>Why occupancy rate is the most quoted and least understood number in real estate and hospitality.</li>
+    <li>What a vacant day costs, and why faster turns can be worth more than higher rents.</li>
+    <li>How AI agents change the way capacity businesses price, lease and retain occupants.</li>
+    <li>Why the same equation applies to apartments, hotels, storage units, office space and data centers.</li>
+  </ul>
+
+  <h2>Using the framework in coverage</h2>
+  <p>
+    Formulas, definitions and figures may be quoted with attribution to <em>{BOOK.title}</em> by {BOOK.author}, with a
+    link to returnonoccupancy.com where possible. The <a href="/framework/return-on-occupancy">definition of Return on
+    Occupancy</a> and the <a href="/book/financial-formulas-and-methodology">methodology</a> are the reference versions.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    For interviews, speaking and review copies, use the <a href={contact}>contact form</a> and choose
+    "Speaking and media".
+  </p>
+</DocumentLayout>
