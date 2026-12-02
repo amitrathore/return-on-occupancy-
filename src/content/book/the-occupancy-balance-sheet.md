@@ -9,7 +9,7 @@ approvals: { author: 2026-12-02, financial: 2026-12-02 }
 edition: "0.1"
 relatedFramework: ["capital-intelligence", "return-on-occupancy"]
 relatedMetrics: ["capacity-yield", "return-on-invested-capital", "return-on-occupancy"]
-relatedTools: ["capital-productivity", "roo-calculator"]
+relatedTools: ["financial-simulator", "capital-productivity", "roo-calculator"]
 ---
 
 The income statement shows what capacity earned. The balance sheet shows what it cost. Every apartment, room, storage unit and rack sits on the balance sheet as capital that was committed before the first occupant arrived and that must earn a return for as long as it is held.

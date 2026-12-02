@@ -12,7 +12,7 @@ approvals: { author: 2026-12-02, financial: 2026-12-02 }
 relatedFramework: ["capital-intelligence", "occupancy-intelligence", "economic-occupancy"]
 relatedGlossary: ["contractual-occupancy", "capacity-yield", "unit-time"]
 relatedMetrics: ["capacity-yield", "economic-occupancy", "return-on-occupancy", "return-on-invested-capital"]
-relatedTools: ["roo-calculator", "capital-productivity"]
+relatedTools: ["financial-simulator", "roo-calculator", "capital-productivity"]
 relatedChapters: ["capital-productivity", "the-occupancy-balance-sheet"]
 ---
 

@@ -12,7 +12,7 @@ approvals: { author: 2026-12-02, financial: 2026-12-02 }
 relatedFramework: ["revenue-intelligence", "retention-intelligence", "capital-intelligence"]
 relatedGlossary: ["contractual-occupancy", "physical-occupancy", "capacity-yield"]
 relatedMetrics: ["economic-occupancy", "rate-realization", "capacity-yield", "return-on-occupancy"]
-relatedTools: ["roo-calculator", "retention", "optimal-occupancy"]
+relatedTools: ["financial-simulator", "roo-calculator", "retention", "optimal-occupancy"]
 relatedChapters: ["pricing-and-yield", "the-occupancy-balance-sheet"]
 ---
 

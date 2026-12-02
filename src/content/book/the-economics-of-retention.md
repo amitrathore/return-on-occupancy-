@@ -9,7 +9,7 @@ approvals: { author: 2026-12-02, financial: 2026-12-02 }
 edition: "0.1"
 relatedFramework: [retention-intelligence, occupancy-intelligence]
 relatedMetrics: [retention-rate, occupant-lifetime-value, time-to-occupancy]
-relatedTools: [retention, vacancy-cost]
+relatedTools: ["financial-simulator", retention, vacancy-cost]
 ---
 
 Every occupant eventually leaves. When they do, the business pays three times: once to prepare the unit for the next occupant, once in the revenue lost while it stands empty, and once to find and sign the replacement. Retention is the discipline of reducing how often that happens, and it is one of the most valuable and least measured levers in an occupancy business.

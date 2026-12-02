@@ -41,6 +41,36 @@ export const TOOL_PAGES: Partial<Record<ToolId, ToolPage>> = {
     relatedFramework: ["return-on-occupancy"],
     relatedGlossary: ["occupancy-intelligence"],
   },
+  "financial-simulator": {
+    eyebrow: "Integrated simulator",
+    purpose:
+      "Start from a typical asset in one of eight industries, or your own numbers, and move the levers that management controls: price, vacancy, retention, time to re-occupy, concessions, collections, ancillary revenue, costs and capital. Every change flows through the income statement, cash flow and balance sheet to Return on Occupancy, NOI and asset value.",
+    formulas: [
+      { label: "Physical occupancy", text: "PO = (1 − other vacancy) ÷ (1 + move-outs per occupied unit-year × days to re-occupy ÷ 365)" },
+      { label: "Occupancy revenue", text: "Units × asking rate × 12 × PO × rate realization × (1 − credit loss)" },
+      { label: "NOI", text: "Occupancy + ancillary revenue − fixed − variable − turnover costs − management fee" },
+      { label: "Asset ROO", text: "NOI ÷ average gross cost basis = Margin × Economic Occupancy × (1 + a) × Capacity Yield" },
+      { label: "What moved ROO", text: "ΔROO split across factors in proportion to Δln(factor) ÷ Δln(ROO)" },
+      { label: "What moved NOI", text: "Levers applied one at a time in a fixed order; steps sum to the total change" },
+      { label: "Asset value", text: "NOI ÷ cap rate" },
+    ],
+    howToRead: [
+      "Each industry starting point is a typical stabilized asset. Replace it with your own figures under Starting position.",
+      "What moved ROO shows which of the factors changed. Retention and faster turns raise Economic Occupancy and often Margin; a capital project lowers Capacity Yield unless it earns its way back.",
+      "What moved NOI ranks the levers by their effect in currency. The order of application affects how shared effects are split, not the total.",
+      "When a project investment is entered, compare incremental NOI on the new capital with the baseline ROO: a project is accretive when it earns more than the asset already does.",
+      "Copy the link to share a scenario. The link holds the inputs; nothing is stored on a server.",
+    ],
+    limitations: [
+      "One stabilized year. Lease-up, seasonality within the year and multi-year growth are not modelled.",
+      "Physical occupancy is a steady-state formula; it assumes move-outs are spread evenly through the year.",
+      "Debt is interest-only and the balance sheet starts from a newly acquired asset with no distributions.",
+      "Asset value assumes the year's NOI is sustainable and the cap rate does not change.",
+    ],
+    relatedChapters: ["the-financial-digital-twin", "the-occupancy-equation", "the-occupancy-pnl", "the-occupancy-balance-sheet", "occupancy-and-cash-flow"],
+    relatedFramework: ["return-on-occupancy", "economic-occupancy", "financial-intelligence"],
+    relatedGlossary: ["return-on-occupancy", "physical-occupancy", "rate-realization", "credit-realization", "capacity-yield", "time-to-occupancy"],
+  },
   "roo-calculator": {
     eyebrow: "The occupancy equation",
     purpose:

@@ -78,10 +78,10 @@ export const TOOLS: Record<ToolId, Tool> = {
   },
   "financial-simulator": {
     id: "financial-simulator",
-    title: "Integrated Financial Simulator",
-    summary: "Model an occupancy business across the P&L, balance sheet and cash flow.",
+    title: "Integrated ROO Simulator",
+    summary: "Move pricing, retention, cost and capital levers and follow them through the three statements to ROO and asset value.",
     phase: 3,
-    status: "planned",
+    status: "available",
   },
   assessment: {
     id: "assessment",

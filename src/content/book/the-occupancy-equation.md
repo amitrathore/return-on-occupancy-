@@ -8,7 +8,7 @@ publishedAt: 2026-12-02
 approvals: { author: 2026-12-02, financial: 2026-12-02 }
 edition: "0.1"
 relatedFramework: [return-on-occupancy, economic-occupancy, capital-intelligence]
-relatedTools: [roo-calculator]
+relatedTools: ["financial-simulator", roo-calculator]
 ---
 
 The first five chapters described the parts of an occupancy business: capacity measured in unit-time, the cost of vacancy, and the difference between filling capacity and earning from it. This chapter puts the parts together into a single equation that links occupancy to the return on the capital committed to it.

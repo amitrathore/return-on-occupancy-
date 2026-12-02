@@ -16,3 +16,4 @@ export * from "./valuation";
 export * from "./optimal-occupancy";
 export * from "./retention";
 export * from "./capital-productivity";
+export * from "./simulator";

@@ -9,7 +9,7 @@ approvals: { author: 2026-12-02, financial: 2026-12-02 }
 edition: "0.1"
 relatedFramework: ["financial-intelligence", "economic-occupancy"]
 relatedMetrics: ["economic-occupancy", "net-operating-income", "noi-margin", "rate-realization"]
-relatedTools: ["roo-calculator"]
+relatedTools: ["financial-simulator", "roo-calculator"]
 ---
 
 Part III turns from the economics of occupancy to its financial architecture: how occupancy flows through the income statement, the balance sheet and cash flow, and how those statements combine into Return on Occupancy and enterprise value. It begins with the statement managers read most often and understand least well in occupancy terms: the profit and loss statement.

@@ -9,7 +9,7 @@ approvals: { author: 2026-12-02, financial: 2026-12-02 }
 edition: "0.1"
 relatedFramework: ["financial-intelligence", "occupiable-unit"]
 relatedMetrics: ["return-on-occupancy", "economic-occupancy", "capacity-yield"]
-relatedTools: ["roo-calculator"]
+relatedTools: ["financial-simulator", "roo-calculator"]
 ---
 
 A digital twin is a model of a physical system that is kept continuously in step with the system it represents. Engineers use them to monitor and optimize aircraft engines, factories and power grids. A **financial digital twin** applies the same idea to an occupancy business: a living model in which every unit of capacity, every occupant, every dollar of revenue and cost, and every dollar of capital is represented and kept current.

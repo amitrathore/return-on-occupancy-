@@ -8,6 +8,15 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-02",
+    title: "Integrated ROO Simulator",
+    items: [
+      "Integrated ROO Simulator: move pricing, vacancy, retention, time to re-occupy, concessions, collections, ancillary revenue, cost and capital levers and follow them through the income statement, cash flow and balance sheet to Return on Occupancy and asset value.",
+      "Starting points for all eight industry guides, factor attribution for ROO, a lever-by-lever NOI bridge and shareable scenario links.",
+      "Methodology 1.1.0 adds the simulator (§14) with no changes to existing formulas.",
+    ],
+  },
+  {
+    date: "2026-12-02",
     title: "ROO Maturity Assessment and new essays",
     items: [
       "ROO Maturity Assessment: eighteen questions across nine dimensions, with a published scoring method and three priorities.",

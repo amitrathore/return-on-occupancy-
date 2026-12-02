@@ -12,7 +12,7 @@ approvals: { author: 2026-12-02, financial: 2026-12-02 }
 relatedFramework: ["economic-occupancy", "capital-intelligence"]
 relatedGlossary: ["contractual-occupancy", "economic-occupancy", "invested-capital"]
 relatedMetrics: ["economic-occupancy", "rate-realization", "capacity-yield", "return-on-occupancy"]
-relatedTools: ["roo-calculator", "asset-value", "capital-productivity"]
+relatedTools: ["financial-simulator", "roo-calculator", "asset-value", "capital-productivity"]
 relatedChapters: ["the-occupiable-unit", "the-occupancy-equation"]
 ---
 Office buildings sell long-duration occupancy: leases often run five to fifteen years, vacancies can last many months, and winning a tenant usually requires capital in the form of tenant improvements and leasing commissions.

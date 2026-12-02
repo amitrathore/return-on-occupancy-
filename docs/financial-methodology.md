@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Document status** | Approved by author |
-| **Methodology version** | 1.0.0 |
+| **Methodology version** | 1.1.0 |
 | **Owner** | Amit Rathore (author) |
 | **Last updated** | 2026-12-02 |
 
@@ -24,7 +24,7 @@ handled. It is the single source of truth for:
 - Chapter 6 of the book, *The Occupancy Equation*.
 
 If code and this document disagree, this document wins and the code is a bug. Any change to a
-formula requires a methodology version bump and a changelog entry (§15).
+formula requires a methodology version bump and a changelog entry (§16).
 
 ---
 
@@ -212,7 +212,7 @@ free-floating `R` and `IC`.
 ## 6. Methodology defaults
 
 These decisions make ROO well defined. All were approved by the author for version 1.0.0
-(§14).
+(§15).
 
 ### D1 — Reference rate for Potential Revenue
 
@@ -489,7 +489,61 @@ needs independently reviewed reference examples in addition to these.
 
 ---
 
-## 14. Decision record
+## 14. Integrated simulator
+
+The integrated simulator (`/tools/financial-simulator`) models one stabilized asset for one year and carries
+operating drivers through the income statement, cash flow and balance sheet to Asset ROO and value. It adds no new
+definition of ROO: ROO is computed by §4 from the simulator's NOI, potential revenue, occupancy and ancillary revenue
+and average gross cost basis.
+
+### 14.1 Inputs
+
+Units, own asking rate per unit-month (D1), other vacancy, move-outs per occupied unit-year, days to re-occupy, rate
+realization, credit loss, ancillary revenue per occupied unit-month, fixed operating expenses, variable cost per
+occupied unit-month, cost per turn, management fee rate (imputed at market when self-managed, O9), recurring capex per
+unit-year, gross cost basis, project investment, loan-to-cost, interest rate, depreciable share, useful life, entity
+tax rate and cap rate.
+
+### 14.2 Occupancy
+
+Each occupied unit-year produces `t` move-outs, each leaving the unit empty for `d` days. In steady state the share of
+units empty because of turnover is `PO × t × d / 365`, so
+
+```
+PO = (1 − v) / (1 + t × d / 365)
+```
+
+where `v` is other vacancy. For nightly businesses a stay is a turn and `d` is usually zero.
+
+### 14.3 Statements
+
+- Potential revenue `PR = units × asking rate × 12`; vacancy loss `PR × (1 − PO)`; concessions
+  `PR × PO × (1 − rate realization)`; credit loss on billed revenue.
+- `NOI = occupancy revenue + ancillary − fixed − variable − move-ins × cost per turn − fee × total revenue`.
+- Project investment is made at the start of the year; recurring capex evenly through it. Average invested capital
+  is the mean of opening and closing gross cost.
+- Depreciation is straight-line on the depreciable share of average cost. Debt is `loan-to-cost × opening cost`,
+  interest-only. Tax applies to positive pre-tax income.
+- The balance sheet starts from a newly acquired asset funded by debt and equity, with no cash and no distributions.
+  It balances by construction: cash equals the year's net cash flow.
+- Asset value is `NOI / cap rate`, not meaningful when NOI ≤ 0.
+
+### 14.4 Scenarios
+
+A scenario applies levers to the baseline (percent changes to asking rate, move-outs, ancillary revenue and costs;
+point changes to vacancy, rate realization and credit loss; days to re-occupy; project investment). Out-of-range
+results are invalid, never clamped.
+
+- **What moved ROO**: `ΔROO` is split across Margin, Economic Occupancy, the ancillary factor and Capacity Yield in
+  proportion to each factor's `Δ ln`. Defined only when ROO and all factors are positive in both cases.
+- **What moved NOI**: levers are applied cumulatively in a fixed order; the steps sum to the total change.
+- **Incremental ROO** (§9) is reported when the scenario adds capital.
+
+Reference cases S1–S11 are in `tests/financial/simulator.test.ts`.
+
+---
+
+## 15. Decision record
 
 | # | Decision | Outcome (v1.0.0) |
 |---|---|---|
@@ -508,10 +562,11 @@ Future changes to any of these require a methodology version bump and a changelo
 
 ---
 
-## 15. Changelog
+## 16. Changelog
 
 | Version | Date | Change |
 |---|---|---|
+| 1.1.0 | 2026-12-02 | Added the integrated simulator (§14); no changes to existing formulas |
 | 1.0.1 | 2026-12-02 | Removed hedging labels from worked examples and tools; no formula changes |
-| 1.0.0 | 2026-12-02 | Author approved all methodology decisions (§14); ROO presented as authoritative, not provisional |
+| 1.0.0 | 2026-12-02 | Author approved all methodology decisions (§15); ROO presented as authoritative, not provisional |
 | 0.1.0 | 2026-12-02 | Initial draft: three-factor identity, Asset and Enterprise lenses, defaults D1–D5, worked examples, reference tests |

@@ -12,7 +12,7 @@ approvals: { author: 2026-12-02, financial: 2026-12-02 }
 relatedFramework: ["revenue-intelligence", "demand-intelligence", "economic-occupancy"]
 relatedGlossary: ["average-daily-rate", "revenue-per-available-unit", "economic-occupancy"]
 relatedMetrics: ["revenue-per-available-unit", "revenue-per-occupied-unit", "economic-occupancy", "cost-per-occupancy", "return-on-occupancy"]
-relatedTools: ["roo-calculator", "optimal-occupancy", "cost-per-occupancy"]
+relatedTools: ["financial-simulator", "roo-calculator", "optimal-occupancy", "cost-per-occupancy"]
 relatedChapters: ["the-economics-of-vacancy", "the-occupancy-equation"]
 ---
 Hotels sell the most perishable capacity of any occupancy business: a room night that is not sold tonight is gone by morning. That is why hospitality developed revenue management, and why it is the clearest illustration of the trade-off between price and utilization.

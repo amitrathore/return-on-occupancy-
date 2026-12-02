@@ -12,7 +12,7 @@ approvals: { author: 2026-12-02, financial: 2026-12-02 }
 relatedFramework: ["revenue-intelligence", "retention-intelligence", "economic-occupancy"]
 relatedGlossary: ["economic-occupancy", "rate-realization", "retention-rate"]
 relatedMetrics: ["economic-occupancy", "rate-realization", "retention-rate", "occupant-lifetime-value", "return-on-occupancy"]
-relatedTools: ["roo-calculator", "retention", "vacancy-cost"]
+relatedTools: ["financial-simulator", "roo-calculator", "retention", "vacancy-cost"]
 relatedChapters: ["the-occupiable-unit", "the-occupancy-equation"]
 ---
 Self-storage combines very low operating costs with a large, fragmented customer base and month-to-month agreements. It is a business of operating leverage: once fixed costs are covered, most additional revenue becomes profit.

@@ -12,7 +12,7 @@ approvals: { author: 2026-12-02, financial: 2026-12-02 }
 relatedFramework: ["economic-occupancy", "demand-intelligence", "retention-intelligence"]
 relatedGlossary: ["economic-occupancy", "cost-per-lease", "net-operating-income"]
 relatedMetrics: ["economic-occupancy", "cost-per-lease", "retention-rate", "net-operating-income", "return-on-occupancy"]
-relatedTools: ["roo-calculator", "vacancy-cost", "cost-per-occupancy", "retention"]
+relatedTools: ["financial-simulator", "roo-calculator", "vacancy-cost", "cost-per-occupancy", "retention"]
 relatedChapters: ["the-occupancy-economy", "the-economics-of-vacancy", "the-occupancy-equation"]
 ---
 Multifamily housing is the most familiar occupancy business: a fixed stock of apartments, leased for months or years at a time, financed with long-term capital and valued as a multiple of net operating income.

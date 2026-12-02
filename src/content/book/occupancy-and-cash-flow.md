@@ -9,7 +9,7 @@ approvals: { author: 2026-12-02, financial: 2026-12-02 }
 edition: "0.1"
 relatedFramework: ["financial-intelligence"]
 relatedMetrics: ["credit-realization", "debt-service-coverage-ratio", "net-operating-income"]
-relatedTools: ["roo-calculator"]
+relatedTools: ["financial-simulator", "roo-calculator"]
 ---
 
 Profit is an opinion; cash is a fact. An occupancy business can report healthy NOI while its cash position deteriorates, because the timing of collections, concessions, capital spending and debt payments differs from the timing of revenue and expense recognition. This chapter traces how occupancy becomes cash.

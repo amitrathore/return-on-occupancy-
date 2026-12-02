@@ -12,6 +12,7 @@ const BUDGETS: [string, number][] = [
   ["/", 150],
   ["/tools/roo-calculator", 150],
   ["/tools/optimal-occupancy", 150],
+  ["/tools/financial-simulator", 150],
 ];
 
 for (const [path, budgetKb] of BUDGETS) {

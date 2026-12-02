@@ -9,7 +9,7 @@ approvals: { author: 2026-12-02, financial: 2026-12-02 }
 edition: "0.1"
 relatedFramework: ["occupancy-intelligence", "demand-intelligence"]
 relatedMetrics: ["time-to-occupancy", "cost-of-vacancy"]
-relatedTools: ["vacancy-cost"]
+relatedTools: ["financial-simulator", "vacancy-cost"]
 ---
 Capacity is perishable, and time is the measure of its perishing. **Time to occupancy**, the interval between a unit becoming available and a new occupant arriving, determines how much capacity is consumed between one occupancy and the next. It is one of the few levers that improves results without touching price or capital.
 

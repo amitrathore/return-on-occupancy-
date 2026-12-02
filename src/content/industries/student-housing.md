@@ -12,7 +12,7 @@ approvals: { author: 2026-12-02, financial: 2026-12-02 }
 relatedFramework: ["demand-intelligence", "occupancy-intelligence", "economic-occupancy"]
 relatedGlossary: ["time-to-occupancy", "economic-occupancy", "retention-rate"]
 relatedMetrics: ["economic-occupancy", "time-to-occupancy", "retention-rate", "return-on-occupancy"]
-relatedTools: ["roo-calculator", "vacancy-cost", "retention"]
+relatedTools: ["financial-simulator", "roo-calculator", "vacancy-cost", "retention"]
 relatedChapters: ["time-to-occupancy", "the-economics-of-demand"]
 ---
 

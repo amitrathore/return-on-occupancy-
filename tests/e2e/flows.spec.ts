@@ -21,6 +21,18 @@ test("Optimal occupancy finds the $135 price", async ({ page }) => {
   await expect(page.locator("[aria-live=polite]").first()).toContainText("$135");
 });
 
+test("Simulator: levers flow to ROO and a shared link restores the scenario", async ({ page }) => {
+  await page.goto("/tools/financial-simulator?p=hospitality&l=askingRateChange:5");
+  const results = page.getByRole("region", { name: "Scenario results" });
+  await expect(page.getByRole("button", { name: "Hotel" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByLabel("Asking rate", { exact: true })).toHaveValue("5");
+  await expect(results).toContainText("6.29% → to  7.18%");
+  await page.getByRole("button", { name: "Clear levers" }).click();
+  await expect(page.getByText("Move a lever to see its effect on NOI.")).toBeVisible();
+  await page.getByRole("tab", { name: "Balance sheet" }).click();
+  await expect(page.getByRole("tabpanel")).toContainText("Total liabilities and equity");
+});
+
 test("Search finds NOI in the metrics library", async ({ page }) => {
   await page.goto("/search?q=NOI");
   await expect(page.locator("#search-results")).toContainText("Net Operating Income");

@@ -12,7 +12,7 @@ approvals: { author: 2026-12-02, financial: 2026-12-02 }
 relatedFramework: ["occupancy-intelligence", "financial-intelligence", "retention-intelligence"]
 relatedGlossary: ["physical-occupancy", "occupant-lifetime-value", "contribution-margin"]
 relatedMetrics: ["physical-occupancy", "economic-occupancy", "occupant-lifetime-value", "return-on-occupancy"]
-relatedTools: ["roo-calculator", "retention"]
+relatedTools: ["financial-simulator", "roo-calculator", "retention"]
 relatedChapters: ["the-occupancy-economy", "the-occupancy-equation"]
 ---
 Senior living combines real estate with care. Revenue depends on occupancy and on the level of care each resident needs, and costs are dominated by staffing. More than in any other occupancy business, financial optimization here is constrained by obligations to residents.

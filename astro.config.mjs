@@ -14,6 +14,8 @@ export default defineConfig({
   // Edition builds (scripts/build-editions.mjs) use a separate output directory.
   outDir: process.env.ROO_OUT_DIR || "dist",
   trailingSlash: "never",
+  // Keep source whitespace: compression joins words to adjacent inline elements across line breaks.
+  compressHTML: false,
   build: { format: "file" },
   markdown: {
     // Display math only ($$ … $$), so dollar amounts in prose are never parsed as math.
