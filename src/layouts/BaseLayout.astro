@@ -1,0 +1,61 @@
+---
+/**
+ * Root document layout: metadata, theme, fonts, skip link, draft banner.
+ */
+import "@/styles/global.css";
+import { PREVIEW } from "@/lib/content/collections";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Force noindex (e.g. internal pages). Preview builds are always noindex. */
+  noindex?: boolean;
+  /** Render the draft banner: this page is visible only on protected previews. */
+  draft?: boolean;
+}
+
+const { title, description, noindex = false, draft = false } = Astro.props;
+const fullTitle = title === "Return on Occupancy" ? title : `${title} | Return on Occupancy`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const robots = PREVIEW || noindex || draft ? "noindex, nofollow" : "index, follow";
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#102b2b" />
+    <script is:inline>
+      // Apply the saved or system theme before first paint to avoid a flash.
+      (() => {
+        try {
+          const saved = localStorage.getItem("roo:theme");
+          const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch {}
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body class="bg-bg text-text antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-surface focus:px-4 focus:py-2"
+      >Skip to content</a
+    >
+    {
+      (draft || PREVIEW) && (
+        <div role="note" class="bg-warn px-4 py-2 text-center text-sm font-semibold text-white dark:text-evergreen-950" data-print="hide">
+          {draft ? "Draft: not published. Visible only on protected previews." : "Preview build: includes unpublished drafts."}
+        </div>
+      )
+    }
+    <slot />
+  </body>
+</html>

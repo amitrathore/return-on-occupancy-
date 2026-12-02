@@ -44,3 +44,5 @@ It never returns `NaN` or `Infinity` and never silently clamps. If the code and 
 ## Documentation
 
 - [Financial methodology](docs/financial-methodology.md): definition of ROO, the three-factor identity, conventions and reference tests (v1.0.0, approved)
+- [Design system](docs/design-system.md): tokens, typography, occupancy grid, logo
+- [Content workflow](docs/content-workflow.md): review stages, publishing gate, preview builds

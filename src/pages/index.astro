@@ -1,19 +1,11 @@
 ---
-// Scaffold page. Replaced by the homepage in step 4; never deployed publicly as-is.
-import "@/styles/global.css";
+// Scaffold page. Replaced by the homepage in step 4.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Logo from "@/components/brand/Logo.astro";
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>Return on Occupancy</title>
-  </head>
-  <body>
-    <main>
-      <h1>Return on Occupancy</h1>
-    </main>
-  </body>
-</html>
+<BaseLayout title="Return on Occupancy" description="Engineering Financial Outcomes in the Occupancy Economy." noindex>
+  <main id="main" class="mx-auto max-w-(--container-prose) px-6 py-24 text-2xl">
+    <Logo />
+  </main>
+</BaseLayout>

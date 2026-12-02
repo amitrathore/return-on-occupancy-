@@ -1,0 +1,45 @@
+# Content Workflow and Publishing Gate
+
+All content is Git-backed Markdown/MDX in `src/content/`, validated against the schemas in `src/lib/content/schemas.ts`.
+
+## Workflow
+
+`draft` → `editorial-review` → `financial-review` → `author-approval` → `published` → (revised in place, or `archived`)
+
+Each entry records its approvals as dates in front matter:
+
+```yaml
+status: published
+publishedAt: 2026-12-15
+approvals:
+  editorial: 2026-12-10
+  financial: 2026-12-12   # required for book, framework, metrics, industries, insights, research, case studies, resources
+  author: 2026-12-14      # always required
+revisions:
+  - date: 2027-01-20
+    summary: Clarified the reference-rate definition.
+```
+
+## The gate
+
+An entry is public only when **all** of these hold (`src/lib/content/publishing.ts`):
+
+1. `status: published`
+2. `approvals.author` is set
+3. `approvals.financial` is set, for content types that require it (all except glossary terms)
+4. `publishedAt` is set and not in the future (scheduled entries appear on the first build after the date)
+
+Marking an entry `published` without the required approvals **fails the build** (schema validation). Pages must load content through `getIncluded()` in `src/lib/content/collections.ts`, never `getCollection()` directly. Relations to entries that are not public are filtered out, so published pages never link to drafts.
+
+## Preview builds
+
+Drafts are reviewed on Cloudflare Pages **preview deployments**:
+
+- Set `ROO_PREVIEW=true` as an environment variable for the **Preview** environment only in Cloudflare Pages.
+- Protect preview URLs with **Cloudflare Access** (authentication, not just robots.txt; brief §38).
+- Preview builds include drafts, show a "Preview build" banner, and are `noindex, nofollow`.
+- If `ROO_PREVIEW` is set while building the production branch (`main`), the build fails on purpose.
+
+## Book chapters
+
+The 36-chapter structure lives in `src/data/book.ts`. A chapter's content file is `src/content/book/<slug>.mdx`. Chapters without a public content file appear in the table of contents as "forthcoming", without a link or an indexable page.

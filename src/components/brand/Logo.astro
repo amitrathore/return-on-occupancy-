@@ -1,0 +1,29 @@
+---
+/**
+ * Return on Occupancy logo.
+ *   variant="full":  mark + "Return on Occupancy" wordmark (default)
+ *   variant="mark":  3×3 grid monogram only
+ *   variant="short": mark + "ROO"
+ * Colors follow the current theme via CSS variables.
+ */
+import OccupancyGrid from "./OccupancyGrid.astro";
+import { MARK_GRID } from "@/lib/brand/grid";
+
+interface Props {
+  variant?: "full" | "mark" | "short";
+  class?: string;
+}
+
+const { variant = "full", class: className } = Astro.props;
+---
+
+<span class:list={["inline-flex items-center gap-2.5 text-heading", className]}>
+  <OccupancyGrid grid={MARK_GRID} cell={10} gap={2.5} radius={1.6} class="h-[1.4em] w-auto shrink-0" />
+  {
+    variant === "full" && (
+      <span class="font-serif text-[1.15em] font-semibold leading-none tracking-[-0.01em]">Return on Occupancy</span>
+    )
+  }
+  {variant === "short" && <span class="font-sans text-[1em] font-bold leading-none tracking-[0.08em]">ROO</span>}
+  {variant !== "full" && <span class="sr-only">Return on Occupancy</span>}
+</span>

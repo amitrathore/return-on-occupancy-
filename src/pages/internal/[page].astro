@@ -1,0 +1,131 @@
+---
+/**
+ * Internal pages, built only for protected preview deployments.
+ * Never generated in production builds.
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import OccupancyGrid from "@/components/brand/OccupancyGrid.astro";
+import Logo from "@/components/brand/Logo.astro";
+import { PREVIEW } from "@/lib/content/collections";
+import { occupancyGrid, transformationGrid } from "@/lib/brand/grid";
+
+export function getStaticPaths() {
+  return PREVIEW ? [{ params: { page: "design-system" } }] : [];
+}
+
+const swatches = [
+  ["Deep evergreen", "#102B2B", "Primary", "bg-evergreen-900"],
+  ["Warm ivory", "#F5F2E9", "Reading", "bg-ivory"],
+  ["Charcoal", "#1D2423", "Text", "bg-charcoal"],
+  ["Muted sage", "#B5D8C6", "Support", "bg-sage"],
+  ["Muted gold", "#B08A50", "Accent (decorative)", "bg-gold"],
+  ["White", "#FFFFFF", "Panels", "bg-white"],
+];
+// Full class names so Tailwind can detect them.
+const scale = [
+  "bg-evergreen-50", "bg-evergreen-100", "bg-evergreen-200", "bg-evergreen-300", "bg-evergreen-400", "bg-evergreen-500",
+  "bg-evergreen-600", "bg-evergreen-700", "bg-evergreen-800", "bg-evergreen-900", "bg-evergreen-950",
+];
+const hero = transformationGrid({ cols: 22, rows: 5, seed: 7 });
+const data94 = occupancyGrid({ cols: 25, rows: 4, occupancy: 0.94, seed: 3 });
+---
+
+<BaseLayout title="Design system" description="Internal design system reference." noindex>
+  <main id="main" class="mx-auto max-w-(--container-wide) space-y-16 px-6 py-12">
+    <header class="flex flex-wrap items-center justify-between gap-6">
+      <div>
+        <p class="eyebrow">Internal · Design system</p>
+        <h1 class="mt-2 text-4xl">Return on Occupancy</h1>
+      </div>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="rounded border border-control px-4 py-2 text-sm font-medium text-heading hover:bg-surface-muted"
+        >Toggle theme</button
+      >
+    </header>
+
+    <section class="space-y-6">
+      <h2 class="text-2xl">Logo</h2>
+      <div class="flex flex-wrap items-center gap-10 text-2xl">
+        <Logo />
+        <Logo variant="short" />
+        <Logo variant="mark" class="text-4xl" />
+      </div>
+      <div class="flex items-center gap-8 rounded-lg bg-evergreen-900 p-8 text-2xl" data-theme="dark">
+        <Logo />
+        <img src="/favicon.svg" alt="Favicon" width="48" height="48" />
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <h2 class="text-2xl">Colour</h2>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
+        {
+          swatches.map(([name, hex, role, cls]) => (
+            <div>
+              <div class={`h-16 rounded border border-rule ${cls}`} />
+              <p class="mt-2 text-sm font-semibold text-heading">{name}</p>
+              <p class="num text-xs text-muted">{hex} · {role}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="flex overflow-hidden rounded">
+        {scale.map((cls) => <div class={`h-10 flex-1 ${cls}`} title={cls.replace("bg-", "")} />)}
+      </div>
+      <p class="text-sm">
+        <span class="font-semibold text-up">▲ +0.56 pts</span> ·
+        <span class="font-semibold text-down">▼ −0.17 pts</span> ·
+        <span class="font-semibold text-warn">⚠ Capital-light</span>
+        <span class="text-muted">: semantic colours always paired with a symbol and text.</span>
+      </p>
+    </section>
+
+    <section class="space-y-6">
+      <h2 class="text-2xl">Typography</h2>
+      <p class="eyebrow">A new framework for the occupancy economy</p>
+      <h1 class="text-5xl">Return on Occupancy</h1>
+      <p class="font-sans text-xl text-muted">Engineering Financial Outcomes in the Occupancy Economy</p>
+      <div class="prose-roo">
+        <p>
+          Every business that monetizes physical capacity over time is an occupancy business. Its success depends not
+          simply on how much capacity it fills, but on how intelligently it transforms that capacity into sustainable
+          financial returns.
+        </p>
+        <blockquote>Occupancy is the bridge between operational performance and financial value creation.</blockquote>
+        <p><code>ROO = Margin × Economic Occupancy × Capacity Yield</code></p>
+      </div>
+      <table class="num w-full max-w-xl text-sm">
+        <thead class="text-left text-muted">
+          <tr><th class="py-1">Factor</th><th class="py-1 text-right">Baseline</th><th class="py-1 text-right">Optimized</th></tr>
+        </thead>
+        <tbody class="border-t border-rule">
+          <tr><td class="py-1">Margin</td><td class="text-right">53.2%</td><td class="text-right">55.9%</td></tr>
+          <tr><td class="py-1">Economic Occupancy</td><td class="text-right">94.0%</td><td class="text-right">97.7%</td></tr>
+          <tr><td class="py-1">Capacity Yield</td><td class="text-right">12.0%</td><td class="text-right">12.0%</td></tr>
+          <tr class="font-semibold text-heading"><td class="py-1">Return on Occupancy</td><td class="text-right">6.00%</td><td class="text-right">6.56%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="space-y-6">
+      <h2 class="text-2xl">Occupancy grid</h2>
+      <div class="rounded-lg bg-evergreen-900 p-8" data-theme="dark">
+        <OccupancyGrid grid={hero} class="w-full" />
+      </div>
+      <figure>
+        <OccupancyGrid grid={data94} class="w-full max-w-xl" label="94 of 100 units occupied, 6 vacant." />
+        <figcaption class="mt-2 text-sm text-muted">Data-accurate grid: exactly 94% occupied.</figcaption>
+      </figure>
+    </section>
+  </main>
+  <script>
+    document.getElementById("theme-toggle")?.addEventListener("click", () => {
+      const root = document.documentElement;
+      const next = root.dataset["theme"] === "dark" ? "light" : "dark";
+      root.dataset["theme"] = next;
+      localStorage.setItem("roo:theme", next);
+    });
+  </script>
+</BaseLayout>

@@ -1,1 +1,261 @@
+/*
+ * Return on Occupancy design tokens (brief §7; docs/design-system.md).
+ *
+ * Three layers:
+ *   1. Brand palette: fixed hex values from the brief.
+ *   2. Semantic tokens: CSS variables that change between light and dark themes.
+ *   3. Tailwind utilities: generated from both (e.g. bg-surface, text-muted, bg-evergreen-900).
+ *
+ * Contrast ratios (WCAG 2.2) are listed next to each text token, measured against its background.
+ */
+
 @import "tailwindcss";
+@import "@fontsource-variable/source-serif-4/opsz.css";
+@import "@fontsource-variable/source-serif-4/opsz-italic.css";
+@import "@fontsource-variable/inter/opsz.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------------------------------------------------------------------------
+ * 1. Brand palette and type
+ * ------------------------------------------------------------------------- */
+@theme {
+  /* Deep evergreen scale. 900 is the brand primary #102B2B. */
+  --color-evergreen-50: #eef3f1;
+  --color-evergreen-100: #dbe5e1;
+  --color-evergreen-200: #b9cbc5;
+  --color-evergreen-300: #8fada5;
+  --color-evergreen-400: #6b8f86; /* 3.18:1 on ivory: control borders */
+  --color-evergreen-500: #4f7f75; /* grid "occupied" cell */
+  --color-evergreen-600: #3b6b61;
+  --color-evergreen-700: #2f6b5e; /* 5.54:1 on ivory: links */
+  --color-evergreen-800: #1b3d3b;
+  --color-evergreen-900: #102b2b; /* brand primary */
+  --color-evergreen-950: #0b1f1f; /* dark-theme background */
+
+  --color-ivory: #f5f2e9; /* reading background */
+  --color-ivory-dark: #ebe6d8;
+  --color-charcoal: #1d2423; /* 14.12:1 on ivory: body text */
+  --color-sage: #b5d8c6; /* support; 9.7:1 on evergreen-900 */
+  --color-sage-light: #d6e9df;
+  --color-gold: #b08a50; /* accent: decorative only on light backgrounds (2.84:1) */
+  --color-gold-text: #7d5f2e; /* 5.29:1 on ivory: gold for text */
+  --color-white: #ffffff;
+  --color-slate: #5e6b68; /* 4.96:1 on ivory: muted text */
+
+  /* Semantic financial colors: always pair with text or a symbol. */
+  --color-positive: #1e7a4c; /* 4.76:1 on ivory */
+  --color-negative: #b3261e; /* 5.84:1 on ivory */
+  --color-caution: #8a5a00; /* 5.29:1 on ivory */
+
+  --font-serif: "Source Serif 4 Variable", "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Reading measure: about 65–75 characters (brief §7.4). */
+  --container-prose: 40rem;
+  --container-wide: 72rem;
+
+  --radius-cell: 0.2rem;
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. Semantic tokens
+ * ------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --bg: var(--color-ivory);
+  --surface: var(--color-white);
+  --surface-muted: var(--color-evergreen-50);
+  --text: var(--color-charcoal); /* 14.12:1 */
+  --text-muted: var(--color-slate); /* 4.96:1 */
+  --heading: var(--color-evergreen-900); /* 13.38:1 */
+  --link: var(--color-evergreen-700); /* 5.54:1 */
+  --link-hover: var(--color-evergreen-900);
+  --accent: var(--color-gold);
+  --accent-text: var(--color-gold-text);
+  --rule: #d5ded9; /* decorative divider */
+  --control-border: var(--color-evergreen-400); /* 3.18:1 non-text contrast */
+  --focus: var(--color-evergreen-700);
+  --inverse-bg: var(--color-evergreen-900);
+  --inverse-text: var(--color-ivory);
+  --positive: var(--color-positive);
+  --negative: var(--color-negative);
+  --caution: var(--color-caution);
+
+  /* Occupancy grid cell states */
+  --grid-occupied: var(--color-evergreen-500);
+  --grid-productive: var(--color-sage);
+  --grid-vacant: transparent;
+  --grid-vacant-stroke: var(--color-evergreen-400);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--color-evergreen-950);
+  --surface: #132e2e;
+  --surface-muted: #16302f;
+  --text: #e8efea; /* 14.61:1 */
+  --text-muted: #a8bdb6; /* 7.28:1 on surface */
+  --heading: #f5f2e9;
+  --link: var(--color-sage); /* 11.06:1 */
+  --link-hover: var(--color-white);
+  --accent: #d2b07a;
+  --accent-text: #d2b07a; /* 8.32:1 */
+  --rule: #24403e;
+  --control-border: #4c6e68; /* 3.04:1 */
+  --focus: var(--color-sage);
+  --inverse-bg: var(--color-ivory);
+  --inverse-text: var(--color-evergreen-900);
+  --positive: #7fd1a3;
+  --negative: #f2938c;
+  --caution: #e6b85c;
+
+  --grid-occupied: var(--color-evergreen-500);
+  --grid-productive: var(--color-sage);
+  --grid-vacant-stroke: #4c6e68;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-heading: var(--heading);
+  --color-link: var(--link);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-rule: var(--rule);
+  --color-control: var(--control-border);
+  --color-inverse: var(--inverse-bg);
+  --color-on-inverse: var(--inverse-text);
+  --color-up: var(--positive);
+  --color-down: var(--negative);
+  --color-warn: var(--caution);
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. Base styles
+ * ------------------------------------------------------------------------- */
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--heading);
+    font-family: var(--font-serif);
+    font-weight: 650;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  a {
+    color: var(--link);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  a:hover {
+    color: var(--link-hover);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-sage);
+    color: var(--color-evergreen-900);
+  }
+
+  /* Financial figures: tabular numerals so columns align (brief §7.4). */
+  .num {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "tnum", "lnum";
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Long-form reading typography (book chapters, articles). */
+@layer components {
+  .prose-roo {
+    max-width: var(--container-prose);
+    font-family: var(--font-serif);
+    font-size: 1.125rem; /* 18px */
+    line-height: 1.7;
+    text-align: start; /* never justified */
+    hyphens: manual;
+  }
+  @media (min-width: 64rem) {
+    .prose-roo {
+      font-size: 1.1875rem; /* 19px */
+    }
+  }
+  .prose-roo > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-roo h2 {
+    font-size: 1.6em;
+    margin-top: 2em;
+  }
+  .prose-roo h3 {
+    font-size: 1.25em;
+    margin-top: 1.6em;
+  }
+  .prose-roo blockquote {
+    border-inline-start: 3px solid var(--accent);
+    padding-inline-start: 1em;
+    color: var(--heading);
+  }
+  .prose-roo code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+}
+
+@media print {
+  [data-print="hide"] {
+    display: none !important;
+  }
+  html {
+    background: white;
+    color: black;
+  }
+}
