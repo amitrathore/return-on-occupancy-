@@ -11,6 +11,8 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 export default defineConfig({
   site: "https://returnonoccupancy.com",
   output: "static",
+  // Edition builds (scripts/build-editions.mjs) use a separate output directory.
+  outDir: process.env.ROO_OUT_DIR || "dist",
   trailingSlash: "never",
   build: { format: "file" },
   markdown: {

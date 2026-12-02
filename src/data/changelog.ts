@@ -8,6 +8,11 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-02",
+    title: "Book edition 0.1: PDF and EPUB",
+    items: ["The complete book is available to download as a 6 × 9 in PDF and an EPUB 3 e-book, generated from the online text."],
+  },
+  {
+    date: "2026-12-02",
     title: "The complete first edition draft",
     items: [
       "Part V, Applications Across Industries: Residential Real Estate, Hospitality, Commercial Real Estate, Self-Storage, Specialized Residential, Flexible Spaces and Infrastructure.",
