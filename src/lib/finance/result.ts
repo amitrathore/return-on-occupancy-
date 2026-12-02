@@ -8,7 +8,7 @@
  */
 
 /** Version of docs/financial-methodology.md that these formulas implement. */
-export const METHODOLOGY_VERSION = "1.0.0";
+export const METHODOLOGY_VERSION = "1.0.1";
 
 export type Unit =
   | "ratio"

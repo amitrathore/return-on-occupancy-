@@ -1,4 +1,5 @@
 ---
+import { SITE_DESCRIPTIONS } from "@/data/site";
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import BookCover from "@/components/book/BookCover.astro";
 import BookToc from "@/components/book/BookToc.astro";
@@ -15,7 +16,7 @@ const first = available[0];
 
 <SiteLayout
   title="The Book"
-  description="Return on Occupancy: Engineering Financial Outcomes in the Occupancy Economy, by Amit Rathore. A living book, free to read online."
+  description={SITE_DESCRIPTIONS["book"]!.description}
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify({
     "@context": "https://schema.org",

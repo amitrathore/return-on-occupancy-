@@ -9,6 +9,8 @@ interface Props {
   description: string;
   noindex?: boolean;
   draft?: boolean;
+  ogType?: "website" | "article" | "book";
+  publishedTime?: string | undefined;
 }
 
 const props = Astro.props;

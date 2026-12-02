@@ -1,4 +1,5 @@
 ---
+import { SITE_DESCRIPTIONS } from "@/data/site";
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import { getIncluded } from "@/lib/content/collections";
 
@@ -9,7 +10,7 @@ const dimensions = entries.filter((e) => e.data.kind === "dimension");
 
 <SiteLayout
   title="The Framework"
-  description="The Return on Occupancy framework: the occupancy equation, the occupiable unit, economic occupancy and six dimensions of occupancy intelligence."
+  description={SITE_DESCRIPTIONS["framework"]!.description}
 >
   <section class="mx-auto max-w-(--container-wide) px-5 py-16 sm:px-6">
     <p class="eyebrow">The framework</p>

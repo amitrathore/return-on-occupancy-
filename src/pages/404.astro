@@ -1,0 +1,21 @@
+---
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import OccupancyGrid from "@/components/brand/OccupancyGrid.astro";
+import { occupancyGrid } from "@/lib/brand/grid";
+
+const grid = occupancyGrid({ cols: 12, rows: 3, occupancy: 0.92, seed: 404 });
+---
+
+<SiteLayout title="Page not found" description="This page does not exist." noindex>
+  <section class="mx-auto max-w-(--container-prose) px-5 py-24 text-center sm:px-6">
+    <OccupancyGrid grid={grid} class="mx-auto w-full max-w-sm" />
+    <p class="eyebrow mt-10">404</p>
+    <h1 class="mt-3 text-4xl">This unit is vacant.</h1>
+    <p class="mt-4 text-lg text-muted">The page you were looking for does not exist or has moved.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/" class="rounded-md bg-inverse px-5 py-3 font-semibold text-on-inverse no-underline">Home</a>
+      <a href="/book" class="rounded-md border border-control px-5 py-3 font-semibold text-heading no-underline">The book</a>
+      <a href="/search" class="rounded-md border border-control px-5 py-3 font-semibold text-heading no-underline">Search</a>
+    </div>
+  </section>
+</SiteLayout>

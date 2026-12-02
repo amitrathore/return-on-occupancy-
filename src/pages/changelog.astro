@@ -1,0 +1,28 @@
+---
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { CHANGELOG } from "@/data/changelog";
+import { SITE_DESCRIPTIONS } from "@/data/site";
+import { METHODOLOGY_VERSION } from "@/lib/finance";
+---
+
+<SiteLayout title="Changelog" description={SITE_DESCRIPTIONS["changelog"]!.description}>
+  <section class="mx-auto max-w-(--container-prose) px-5 py-16 sm:px-6">
+    <p class="eyebrow">Changelog</p>
+    <h1 class="mt-3 text-4xl">What's new</h1>
+    <p class="mt-4 text-muted">
+      Return on Occupancy is a living book and framework. Current methodology version: {METHODOLOGY_VERSION}. Subscribe via <a href="/rss.xml">RSS</a>.
+    </p>
+    <ol class="mt-12 space-y-12 border-l border-rule pl-6">
+      {
+        CHANGELOG.map((e) => (
+          <li class="relative">
+            <span class="absolute top-2 -left-[1.95rem] h-3 w-3 rounded-sm bg-evergreen-500" aria-hidden="true" />
+            <time datetime={e.date} class="text-sm text-muted">{new Date(e.date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time>
+            <h2 class="mt-1 text-2xl">{e.title}</h2>
+            <ul class="mt-3 list-disc space-y-1.5 pl-5">{e.items.map((i) => <li>{i}</li>)}</ul>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</SiteLayout>

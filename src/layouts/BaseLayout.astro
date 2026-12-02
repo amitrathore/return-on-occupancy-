@@ -4,6 +4,7 @@
  */
 import "@/styles/global.css";
 import { PREVIEW } from "@/lib/content/collections";
+import { ogRegistry } from "@/lib/og/registry";
 
 interface Props {
   title: string;
@@ -12,12 +13,23 @@ interface Props {
   noindex?: boolean;
   /** Render the draft banner: this page is visible only on protected previews. */
   draft?: boolean;
+  /** Open Graph type: "article" for chapters and essays. */
+  ogType?: "website" | "article" | "book";
+  /** ISO date for articles. */
+  publishedTime?: string | undefined;
 }
 
-const { title, description, noindex = false, draft = false } = Astro.props;
+const { title, description, noindex = false, draft = false, ogType = "website", publishedTime } = Astro.props;
 const fullTitle = title === "Return on Occupancy" ? title : `${title} | Return on Occupancy`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// Pages are built as /path.html but served at /path (Cloudflare Pages); canonical URLs omit the extension.
+const cleanPath = Astro.url.pathname.replace(/(?:\/index)?\.html$/, "") || "/";
+const canonical = new URL(cleanPath, Astro.site);
 const robots = PREVIEW || noindex || draft ? "noindex, nofollow" : "index, follow";
+const pageKey = cleanPath.replace(/^\/|\/$/g, "") || "index";
+const registry = await ogRegistry();
+const ogKey = registry.has(pageKey) ? pageKey : "default";
+const ogImage = new URL(`/og/${ogKey}.png`, Astro.site).href;
+const ogAlt = `${registry.get(ogKey)!.title}: Return on Occupancy`;
 ---
 
 <!doctype html>
@@ -29,8 +41,30 @@ const robots = PREVIEW || noindex || draft ? "noindex, nofollow" : "index, follo
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="Return on Occupancy" href="/rss.xml" />
     <meta name="theme-color" content="#102b2b" />
+    <meta name="author" content="Amit Rathore" />
+    <meta property="og:site_name" content="Return on Occupancy" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title === "Return on Occupancy" ? "Return on Occupancy: Engineering Financial Outcomes in the Occupancy Economy" : title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta property="og:locale" content="en_US" />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {ogType === "article" && <meta property="article:author" content="Amit Rathore" />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
     <script is:inline>
       // Apply the saved or system theme before first paint to avoid a flash.
       (() => {

@@ -1,4 +1,5 @@
 ---
+import { SITE_DESCRIPTIONS } from "@/data/site";
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import { getIncluded } from "@/lib/content/collections";
 
@@ -10,7 +11,7 @@ for (const t of terms) {
 }
 ---
 
-<SiteLayout title="Glossary" description="Definitions of the terms used in the Return on Occupancy framework and the economics of occupancy.">
+<SiteLayout title="Glossary" description={SITE_DESCRIPTIONS["glossary"]!.description}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "DefinedTermSet",

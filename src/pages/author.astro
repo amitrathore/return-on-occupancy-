@@ -1,9 +1,10 @@
 ---
+import { SITE_DESCRIPTIONS } from "@/data/site";
 import DocumentLayout from "@/layouts/DocumentLayout.astro";
 ---
 
 <DocumentLayout title="Amit Rathore" eyebrow="The author" searchType="About"
-  description="Amit Rathore is an entrepreneur, technologist and author working at the intersection of artificial intelligence, economic systems and business outcomes.">
+  description={SITE_DESCRIPTIONS["author"]!.description}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Person",

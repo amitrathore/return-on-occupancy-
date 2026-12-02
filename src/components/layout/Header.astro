@@ -15,7 +15,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
       <span class="sm:hidden"><Logo variant="short" /></span>
     </a>
 
-    <nav aria-label="Primary" class="ml-auto hidden lg:block">
+    <nav aria-label="Primary" class="ml-auto hidden xl:block">
       <ul class="flex items-center gap-1 text-[0.95rem]">
         {
           items.map((item) => (
@@ -33,7 +33,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
       </ul>
     </nav>
 
-    <div class="ml-auto flex items-center gap-2 lg:ml-0">
+    <div class="ml-auto flex items-center gap-2 xl:ml-0">
       <a
         href="/search"
         class="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted hover:bg-surface-muted hover:text-heading"
@@ -52,7 +52,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
       >
       <button
         type="button"
-        class="inline-flex h-9 w-9 items-center justify-center rounded-md text-heading hover:bg-surface-muted lg:hidden"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-md text-heading hover:bg-surface-muted xl:hidden"
         aria-expanded="false"
         aria-controls="mobile-nav"
         data-menu-toggle
@@ -65,7 +65,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
     </div>
   </div>
 
-  <nav id="mobile-nav" aria-label="Primary" class="hidden border-t border-rule lg:hidden">
+  <nav id="mobile-nav" aria-label="Primary" class="hidden border-t border-rule xl:hidden">
     <ul class="mx-auto max-w-(--container-wide) px-5 py-3">
       {
         items.map((item) => (

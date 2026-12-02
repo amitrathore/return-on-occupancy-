@@ -39,7 +39,7 @@ const updated = entry.data.updatedAt ?? entry.data.publishedAt;
 const grid = transformationGrid({ cols: 18, rows: 2, seed: (item.number ?? 0) + 3, productiveRows: 1 });
 ---
 
-<BaseLayout title={entry.data.title} description={entry.data.description} draft={item.draft}>
+<BaseLayout title={entry.data.title} description={entry.data.description} draft={item.draft} ogType="article" publishedTime={entry.data.publishedAt?.toISOString()}>
   <div class="fixed inset-x-0 top-0 z-40 h-0.5 bg-transparent" data-print="hide">
     <div id="reading-progress" class="h-full w-0 bg-evergreen-700 dark:bg-sage" role="presentation"></div>
   </div>

@@ -15,9 +15,8 @@ export const PRIMARY_NAV: NavItem[] = [
   { label: "Economy", href: "/economy", live: false },
   { label: "Industries", href: "/industries", live: true },
   { label: "Tools", href: "/tools", live: true },
-  { label: "Insights", href: "/insights", live: false },
+  { label: "Insights", href: "/insights", live: true },
   { label: "Metrics", href: "/metrics", live: true },
-  { label: "Glossary", href: "/glossary", live: true },
   { label: "About", href: "/about", live: true },
 ];
 
@@ -45,6 +44,8 @@ export const FOOTER_GROUPS: { heading: string; items: NavItem[] }[] = [
       { label: "About the project", href: "/about", live: true },
       { label: "Author", href: "/author", live: true },
       { label: "Contact", href: "/contact", live: false },
+      { label: "Changelog", href: "/changelog", live: true },
+      { label: "RSS", href: "/rss.xml", live: true },
     ],
   },
   {

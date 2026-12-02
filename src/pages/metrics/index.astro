@@ -1,4 +1,5 @@
 ---
+import { SITE_DESCRIPTIONS } from "@/data/site";
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import { getIncluded } from "@/lib/content/collections";
 
@@ -19,7 +20,7 @@ const groups = LAYERS.map(([key, label]) => ({
 })).filter((g) => g.items.length > 0);
 ---
 
-<SiteLayout title="Metrics library" description="Standardized definitions of financial and operational metrics for occupancy businesses, with formulas, inputs, examples and common mistakes.">
+<SiteLayout title="Metrics library" description={SITE_DESCRIPTIONS["metrics"]!.description}>
   <section class="mx-auto max-w-(--container-wide) px-5 py-16 sm:px-6">
     <p class="eyebrow">Metrics library</p>
     <h1 class="mt-3 text-4xl sm:text-5xl">Financial and operational metrics</h1>

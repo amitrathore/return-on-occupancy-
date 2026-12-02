@@ -1,0 +1,46 @@
+/** Public changelog (brief §6 /changelog). Newest first. */
+export interface ChangelogEntry {
+  date: string;
+  title: string;
+  items: string[];
+}
+
+export const CHANGELOG: ChangelogEntry[] = [
+  {
+    date: "2026-12-02",
+    title: "Insights, Part II chapters and discoverability",
+    items: [
+      "New chapters: The Economics of Demand, Time to Occupancy, Pricing and Yield, Occupant Lifetime Value. Part II is complete.",
+      "Insights launched with the first essays.",
+      "Share images for every page, new favicons and app icons.",
+      "RSS feed, llms.txt, llms-full.txt and JSON exports of the framework, metrics and glossary.",
+    ],
+  },
+  {
+    date: "2026-12-02",
+    title: "Metrics library, industry guides and Part I",
+    items: [
+      "Metrics library: 22 metrics with formulas, examples and common mistakes.",
+      "Industry guides: multifamily, hospitality, self-storage, commercial office and senior living.",
+      "New chapters: The Business of Capacity, Beyond Physical Occupancy, Cost Per Occupancy, The Economics of Retention, The Optimal Occupancy Curve.",
+    ],
+  },
+  {
+    date: "2026-12-02",
+    title: "Tools",
+    items: [
+      "Return on Occupancy calculator with Asset and Enterprise lenses.",
+      "Optimal Occupancy Simulator, Retention and Lifetime Value, Capital Productivity, Cost of Vacancy, Cost Per Occupancy and Asset Value calculators.",
+      "Site search.",
+    ],
+  },
+  {
+    date: "2026-12-02",
+    title: "Launch",
+    items: [
+      "Return on Occupancy methodology 1.0: ROO = Margin × Economic Occupancy × Capacity Yield.",
+      "The book goes live with the Introduction and the first chapters.",
+      "Framework pages for the six dimensions of occupancy intelligence, and the glossary.",
+    ],
+  },
+];

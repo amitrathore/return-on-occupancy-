@@ -1,9 +1,10 @@
 ---
+import { SITE_DESCRIPTIONS } from "@/data/site";
 import DocumentLayout from "@/layouts/DocumentLayout.astro";
 ---
 
 <DocumentLayout title="About Return on Occupancy" eyebrow="About" searchType="About"
-  description="The mission and editorial principles of Return on Occupancy, an independent book and financial management framework for the Occupancy Economy.">
+  description={SITE_DESCRIPTIONS["about"]!.description}>
   <p>
     Return on Occupancy is a book and financial management framework for businesses that monetize occupiable capacity
     over time: residential real estate, hospitality, commercial real estate, self-storage, senior living, student housing,

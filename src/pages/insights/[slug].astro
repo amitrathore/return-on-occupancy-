@@ -1,0 +1,48 @@
+---
+import "katex/dist/katex.min.css";
+import { getEntry, render } from "astro:content";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import Related from "@/components/content/Related.astro";
+import { entryIsPublic, getIncluded } from "@/lib/content/collections";
+import { readingMinutes } from "@/lib/content/book";
+
+export async function getStaticPaths() {
+  const entries = await getIncluded("insights");
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const authors = await Promise.all(d.authors.map(async (a) => (await getEntry("authors", a.id))!.data.name));
+const published = d.publishedAt?.toISOString();
+---
+
+<SiteLayout title={d.title} description={d.description} draft={!entryIsPublic("insights", d)} ogType="article" publishedTime={published}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: d.title,
+    description: d.description,
+    author: authors.map((name) => ({ "@type": "Person", name })),
+    datePublished: published,
+    dateModified: (d.updatedAt ?? d.publishedAt)?.toISOString(),
+    image: `https://returnonoccupancy.com/og/insights/${entry.id}.png`,
+    mainEntityOfPage: `https://returnonoccupancy.com/insights/${entry.id}`,
+    publisher: { "@type": "Organization", name: "Return on Occupancy" },
+  })} />
+  <article class="mx-auto max-w-(--container-prose) px-5 py-16 sm:px-6" data-pagefind-body data-pagefind-filter="type:Insights">
+    <nav aria-label="Breadcrumb" class="text-sm text-muted" data-pagefind-ignore>
+      <a href="/insights" class="text-muted">Insights</a>
+    </nav>
+    <h1 class="mt-6 text-4xl sm:text-5xl">{d.title}</h1>
+    <p class="mt-4 text-lg text-muted">{d.description}</p>
+    <p class="mt-6 text-sm text-muted" data-pagefind-ignore>
+      {authors.join(", ")}
+      {published && <> · <time datetime={published}>{d.publishedAt!.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time></>}
+      {" "}· {readingMinutes(entry.body)} min read
+    </p>
+    <div class="prose-roo mt-10"><Content /></div>
+    <Related chapters={d.relatedChapters} framework={d.relatedFramework} metrics={d.relatedMetrics} industries={d.relatedIndustries} glossary={d.relatedGlossary} tools={d.relatedTools} />
+  </article>
+</SiteLayout>

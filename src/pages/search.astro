@@ -1,8 +1,9 @@
 ---
+import { SITE_DESCRIPTIONS } from "@/data/site";
 import SiteLayout from "@/layouts/SiteLayout.astro";
 ---
 
-<SiteLayout title="Search" description="Search the Return on Occupancy book, framework, glossary and tools.">
+<SiteLayout title="Search" description={SITE_DESCRIPTIONS["search"]!.description}>
   <section class="mx-auto max-w-(--container-prose) px-5 py-16 sm:px-6">
     <h1 class="text-4xl">Search</h1>
     <form role="search" class="mt-8" onsubmit="return false">
