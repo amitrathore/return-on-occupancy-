@@ -69,8 +69,8 @@ const grid = transformationGrid({ cols: 18, rows: 2, seed: (item.number ?? 0) + 
             <span>Edition {entry.data.edition}</span>
             {updated && <span>Updated <time datetime={updated.toISOString()}>{updated.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</time></span>}
             <span class="ml-auto flex items-center gap-1" role="group" aria-label="Text size">
-              <button type="button" data-font="-1" class="rounded px-2 py-1 hover:bg-surface-muted" aria-label="Decrease text size">A−</button>
-              <button type="button" data-font="1" class="rounded px-2 py-1 text-base hover:bg-surface-muted" aria-label="Increase text size">A+</button>
+              <button type="button" data-font="-1" class="rounded px-2 py-1 hover:bg-surface-muted">A−<span class="sr-only"> decrease text size</span></button>
+              <button type="button" data-font="1" class="rounded px-2 py-1 text-base hover:bg-surface-muted">A+<span class="sr-only"> increase text size</span></button>
             </span>
           </div>
           <OccupancyGrid grid={grid} cell={10} gap={3} class="mt-8 w-full max-w-xs" />

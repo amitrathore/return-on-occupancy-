@@ -17,7 +17,8 @@ npm test                 # all tests
 npm run test:financial   # financial reference tests only
 npm run check            # type check
 npm run build            # static build to dist/
-npm run verify           # check + test + build (what CI runs)
+npm run verify           # check + test + build
+npm run test:e2e         # accessibility (axe, WCAG 2.2 AA), layout, JS budgets, key flows (after build)
 ```
 
 ## Layout

@@ -8,6 +8,14 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-02",
+    title: "Part III: The Financial Architecture",
+    items: [
+      "Seven new chapters: The Occupancy P&L, The Occupancy Balance Sheet, Occupancy and Cash Flow, Net Operating Income, Return on Occupancy, Capital Productivity and Enterprise Value.",
+      "Industry guides for student housing, coworking and data centers.",
+    ],
+  },
+  {
+    date: "2026-12-02",
     title: "Insights, Part II chapters and discoverability",
     items: [
       "New chapters: The Economics of Demand, Time to Occupancy, Pricing and Yield, Occupant Lifetime Value. Part II is complete.",

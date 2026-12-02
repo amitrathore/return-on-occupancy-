@@ -91,5 +91,18 @@ const ogAlt = `${registry.get(ogKey)!.title}: Return on Occupancy`;
       )
     }
     <slot />
+    <script>
+      // Wide formulas scroll horizontally; make them reachable by keyboard (WCAG 2.1.1).
+      const markScrollable = () =>
+        document.querySelectorAll<HTMLElement>(".katex-display").forEach((el) => {
+          if (el.scrollWidth > el.clientWidth + 1) {
+            el.tabIndex = 0;
+            el.setAttribute("role", "region");
+            el.setAttribute("aria-label", "Formula, scrollable");
+          }
+        });
+      markScrollable();
+      addEventListener("resize", markScrollable);
+    </script>
   </body>
 </html>
