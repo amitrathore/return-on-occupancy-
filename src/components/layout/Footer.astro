@@ -1,0 +1,42 @@
+---
+import Logo from "@/components/brand/Logo.astro";
+import { FOOTER_GROUPS, live } from "@/data/navigation";
+
+const groups = FOOTER_GROUPS.map((g) => ({ ...g, items: live(g.items) })).filter((g) => g.items.length > 0);
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 bg-evergreen-900 text-evergreen-100" data-theme="dark" data-print="hide">
+  <div class="mx-auto max-w-(--container-wide) px-5 py-14 sm:px-6">
+    <div class="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+      <div class="max-w-sm">
+        <a href="/" class="text-lg no-underline"><Logo /></a>
+        <p class="mt-4 text-sm leading-relaxed text-muted">
+          Return on Occupancy is an independent exploration of the economics, intelligence and financial optimization of
+          occupiable capacity.
+        </p>
+        <p class="mt-4 font-serif text-base text-heading">From vacant capacity to compounding enterprise value.</p>
+      </div>
+      {
+        groups.map((group) => (
+          <nav aria-label={group.heading}>
+            <h2 class="font-sans text-xs font-semibold tracking-[0.14em] text-muted uppercase">{group.heading}</h2>
+            <ul class="mt-4 space-y-2 text-sm">
+              {group.items.map((item) => (
+                <li>
+                  <a href={item.href} class="text-text no-underline hover:text-link hover:underline">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+    <div class="mt-12 flex flex-col gap-2 border-t border-rule pt-6 text-xs text-muted sm:flex-row sm:justify-between">
+      <p>© {year} Amit Rathore. All rights reserved.</p>
+      <p>Educational content. Not financial, investment, accounting, tax or legal advice.</p>
+    </div>
+  </div>
+</footer>

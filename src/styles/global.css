@@ -240,6 +240,56 @@
     font-size: 0.85em;
   }
 
+  .prose-roo table {
+    width: 100%;
+    font-family: var(--font-sans);
+    font-size: 0.85em;
+    font-variant-numeric: tabular-nums;
+    border-collapse: collapse;
+  }
+  .prose-roo th,
+  .prose-roo td {
+    border-bottom: 1px solid var(--rule);
+    padding: 0.45em 0.6em;
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose-roo th {
+    color: var(--heading);
+  }
+  .prose-roo ul {
+    list-style: disc;
+    padding-left: 1.3em;
+  }
+  .prose-roo ol {
+    list-style: decimal;
+    padding-left: 1.3em;
+  }
+  .prose-roo li + li {
+    margin-top: 0.4em;
+  }
+  .prose-roo strong {
+    color: var(--heading);
+  }
+  .prose-roo .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.5em 0;
+  }
+  .prose-roo .heading-anchor {
+    margin-left: 0.4em;
+    color: var(--text-muted);
+    text-decoration: none;
+    opacity: 0;
+    font-family: var(--font-sans);
+    font-weight: 400;
+  }
+  .prose-roo h2:hover .heading-anchor,
+  .prose-roo h3:hover .heading-anchor,
+  .prose-roo .heading-anchor:focus {
+    opacity: 1;
+  }
+
   .eyebrow {
     font-family: var(--font-sans);
     font-size: 0.75rem;

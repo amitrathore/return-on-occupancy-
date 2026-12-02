@@ -1,0 +1,32 @@
+---
+import type { TocItem } from "@/lib/content/book";
+
+interface Props {
+  t: TocItem;
+  current?: string | undefined;
+  full?: boolean;
+}
+
+const { t, current, full = false } = Astro.props;
+---
+
+{
+  t.available ? (
+    <a
+      href={`/book/${t.slug}`}
+      aria-current={t.slug === current ? "page" : undefined}
+      class="flex items-baseline gap-3 rounded-md px-2 py-1.5 text-heading no-underline hover:bg-surface-muted aria-[current=page]:bg-surface-muted aria-[current=page]:font-semibold"
+    >
+      {t.number !== null && <span class="num w-6 shrink-0 text-right text-xs text-muted">{t.number}</span>}
+      <span class="flex-1">{t.title}</span>
+      {full && t.minutes !== null && <span class="num text-xs text-muted">{t.minutes} min</span>}
+      {t.draft && <span class="text-xs font-semibold text-warn">Draft</span>}
+    </a>
+  ) : (
+    <span class="flex items-baseline gap-3 px-2 py-1.5 text-muted">
+      {t.number !== null && <span class="num w-6 shrink-0 text-right text-xs">{t.number}</span>}
+      <span class="flex-1">{t.title}</span>
+      {full && <span class="text-xs italic">Forthcoming</span>}
+    </span>
+  )
+}

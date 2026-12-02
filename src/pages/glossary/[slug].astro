@@ -1,0 +1,33 @@
+---
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import Related from "@/components/content/Related.astro";
+import { entryIsPublic, getIncluded } from "@/lib/content/collections";
+
+export async function getStaticPaths() {
+  const entries = await getIncluded("glossary");
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+---
+
+<SiteLayout title={`${d.term}: definition`} description={d.description} draft={!entryIsPublic("glossary", d)}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    name: d.term,
+    alternateName: d.aliases,
+    description: d.definition,
+    inDefinedTermSet: "https://returnonoccupancy.com/glossary",
+  })} />
+  <article class="mx-auto max-w-(--container-prose) px-5 py-16 sm:px-6">
+    <nav aria-label="Breadcrumb" class="text-sm text-muted">
+      <a href="/glossary" class="text-muted">Glossary</a> <span aria-hidden="true">/</span> <span>{d.term}</span>
+    </nav>
+    <h1 class="mt-6 text-4xl">{d.term}</h1>
+    {d.aliases.length > 0 && <p class="mt-2 text-muted">Also: {d.aliases.join(", ")}</p>}
+    <p class="mt-8 font-serif text-xl leading-relaxed">{d.definition}</p>
+    <Related chapters={d.relatedChapters} framework={d.relatedFramework} glossary={d.relatedGlossary} tools={d.relatedTools} exclude={entry.id} />
+  </article>
+</SiteLayout>

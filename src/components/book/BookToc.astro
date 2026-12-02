@@ -1,0 +1,52 @@
+---
+/** Book table of contents. Forthcoming chapters are listed without links. */
+import TocRow from "./TocRow.astro";
+import { PARTS, type TocItem } from "@/lib/content/book";
+
+interface Props {
+  toc: TocItem[];
+  current?: string;
+  /** "compact" for the reader sidebar, "full" for the book landing page. */
+  variant?: "compact" | "full";
+}
+
+const { toc, current, variant = "compact" } = Astro.props;
+const FRONT = ["preface", "introduction"];
+const front = toc.filter((t) => t.number === null && FRONT.includes(t.slug) && (t.available || variant === "full"));
+const back = toc.filter((t) => t.number === null && !FRONT.includes(t.slug) && t.available);
+const byPart = PARTS.map((p) => ({ ...p, items: toc.filter((t) => t.part === p.number) }));
+const full = variant === "full";
+---
+
+<nav aria-label="Book contents" class:list={[full ? "text-base" : "text-sm"]}>
+  <ul class="space-y-0.5">
+    {front.map((t) => <li><TocRow t={t} current={current} full={full} /></li>)}
+  </ul>
+  {
+    byPart.map((part) => (
+      <section class="mt-6">
+        <h3 class="eyebrow px-2">
+          Part {part.number} · {part.title}
+        </h3>
+        <ul class="mt-2 space-y-0.5">
+          {part.items.map((t) => (
+            <li>
+              <TocRow t={t} current={current} full={full} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+  {
+    back.length > 0 && (
+      <ul class="mt-6 space-y-0.5">
+        {back.map((t) => (
+          <li>
+            <TocRow t={t} current={current} full={full} />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</nav>

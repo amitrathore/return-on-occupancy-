@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { z } from "astro/zod";
 import { makeSchemas } from "@/lib/content/schemas";
 
-const s = makeSchemas(() => z.string());
+const s = makeSchemas((collection) => z.string().transform((id) => ({ id, collection })));
 
 const chapter = {
   title: "The Occupiable Unit",

@@ -1,0 +1,39 @@
+---
+/** Light/dark theme switch. Preference is stored locally; no account needed. */
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  class="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted hover:bg-surface-muted hover:text-heading"
+  aria-label="Switch to dark theme"
+>
+  <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+    <path class="dark:hidden" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+    <g class="hidden dark:inline">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+    </g>
+  </svg>
+</button>
+
+<script>
+  function sync() {
+    const dark = document.documentElement.dataset["theme"] === "dark";
+    document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]").forEach((b) => {
+      b.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+    });
+  }
+  document.querySelectorAll("[data-theme-toggle]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const root = document.documentElement;
+      const next = root.dataset["theme"] === "dark" ? "light" : "dark";
+      root.dataset["theme"] = next;
+      try {
+        localStorage.setItem("roo:theme", next);
+      } catch {}
+      sync();
+    }),
+  );
+  sync();
+</script>

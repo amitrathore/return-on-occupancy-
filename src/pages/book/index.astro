@@ -1,0 +1,104 @@
+---
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import BookCover from "@/components/book/BookCover.astro";
+import BookToc from "@/components/book/BookToc.astro";
+import { getBookToc } from "@/lib/content/book";
+import { BOOK } from "@/data/book";
+
+const toc = await getBookToc();
+const available = toc.filter((t) => t.available);
+const chaptersPublished = available.filter((t) => t.number !== null).length;
+const minutes = available.reduce((sum, t) => sum + (t.minutes ?? 0), 0);
+const first = available[0];
+---
+
+<SiteLayout
+  title="The Book"
+  description="Return on Occupancy: Engineering Financial Outcomes in the Occupancy Economy, by Amit Rathore. A living book, free to read online."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Book",
+    name: BOOK.title,
+    alternativeHeadline: BOOK.subtitle,
+    author: { "@type": "Person", name: BOOK.author },
+    description: BOOK.description,
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    url: "https://returnonoccupancy.com/book",
+  })} />
+
+  <section class="border-b border-rule">
+    <div class="mx-auto grid max-w-(--container-wide) items-center gap-12 px-5 py-16 sm:px-6 md:grid-cols-[minmax(0,1fr)_18rem] lg:py-20">
+      <div>
+        <p class="eyebrow">The book · A living edition</p>
+        <h1 class="mt-3 text-4xl sm:text-5xl">{BOOK.title}</h1>
+        <p class="mt-3 font-sans text-xl text-muted">{BOOK.subtitle}</p>
+        <p class="mt-2 text-heading">by {BOOK.author}</p>
+        <div class="prose-roo mt-8">
+          <p>
+            Return on Occupancy introduces a financial management framework for businesses that monetize physical
+            capacity over time. From residential real estate and hospitality to self-storage, commercial spaces and
+            emerging capacity-driven industries, these businesses share a fundamental economic challenge: how to
+            transform available capacity into sustainable financial returns.
+          </p>
+          <p>
+            The book connects demand, occupancy, pricing, retention, operating costs and capital productivity directly
+            to the P&amp;L, balance sheet, cash flow and enterprise value, and examines how AI enables management systems
+            that continuously observe, model, predict and optimize financial outcomes.
+          </p>
+        </div>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          {
+            first && (
+              <a href={`/book/${first.slug}`} data-start class="rounded-md bg-inverse px-5 py-3 font-semibold text-on-inverse no-underline hover:opacity-90">
+                Start reading
+              </a>
+            )
+          }
+          <a href="#contents" class="rounded-md border border-control px-5 py-3 font-semibold text-heading no-underline hover:bg-surface-muted">
+            Table of contents
+          </a>
+          <a href="" data-continue hidden class="px-2 py-3 font-semibold">Continue reading →</a>
+        </div>
+        <dl class="num mt-8 flex flex-wrap gap-x-8 gap-y-2 text-sm">
+          <div><dt class="inline text-muted">Published: </dt><dd class="inline text-heading">{chaptersPublished} of 36 chapters</dd></div>
+          <div><dt class="inline text-muted">Reading time so far: </dt><dd class="inline text-heading">about {minutes} minutes</dd></div>
+          <div><dt class="inline text-muted">Access: </dt><dd class="inline text-heading">Free, no account needed</dd></div>
+        </dl>
+      </div>
+      <BookCover class="mx-auto max-w-[18rem] text-[1.25rem]" />
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-(--container-wide) gap-12 px-5 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+    <div id="contents">
+      <h2 class="text-3xl">Contents</h2>
+      <p class="mt-2 text-muted">Six parts, 36 chapters. Chapters are published as they are completed.</p>
+      <div class="mt-8 max-w-2xl"><BookToc toc={toc} variant="full" /></div>
+    </div>
+    <aside class="space-y-6 self-start rounded-lg bg-surface-muted p-6 text-sm leading-relaxed">
+      <h2 class="font-sans text-base font-semibold">A living book</h2>
+      <p>
+        Return on Occupancy is published online as it is written. Chapters are revised as the framework develops, and
+        every revision is dated. Formal editions are fixed, dated snapshots; downloadable editions will be offered once
+        they exist.
+      </p>
+      <p>
+        The financial definitions used throughout follow the published <a href="/framework/return-on-occupancy">Return on
+        Occupancy methodology</a>.
+      </p>
+    </aside>
+  </section>
+</SiteLayout>
+
+<script>
+  try {
+    const last = JSON.parse(localStorage.getItem("roo:lastRead") ?? "null");
+    const link = document.querySelector<HTMLAnchorElement>("[data-continue]");
+    if (last?.slug && link && last.progress < 0.98) {
+      link.href = `/book/${last.slug}`;
+      link.hidden = false;
+    }
+  } catch {}
+</script>

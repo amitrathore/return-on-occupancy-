@@ -1,0 +1,97 @@
+---
+import Logo from "@/components/brand/Logo.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import { PRIMARY_NAV, live } from "@/data/navigation";
+
+const path = Astro.url.pathname;
+const items = live(PRIMARY_NAV);
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="border-b border-rule bg-bg/95 backdrop-blur supports-[backdrop-filter]:bg-bg/80" data-print="hide">
+  <div class="mx-auto flex h-16 max-w-(--container-wide) items-center gap-6 px-5 sm:px-6">
+    <a href="/" class="shrink-0 text-lg no-underline" aria-label="Return on Occupancy home">
+      <span class="hidden sm:block"><Logo /></span>
+      <span class="sm:hidden"><Logo variant="short" /></span>
+    </a>
+
+    <nav aria-label="Primary" class="ml-auto hidden lg:block">
+      <ul class="flex items-center gap-1 text-[0.95rem]">
+        {
+          items.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isCurrent(item.href) ? "page" : undefined}
+                class="rounded-md px-3 py-2 text-text no-underline hover:bg-surface-muted hover:text-heading aria-[current=page]:font-semibold aria-[current=page]:text-heading"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="ml-auto flex items-center gap-2 lg:ml-0">
+      <ThemeToggle />
+      <a
+        href="/book/introduction"
+        class="hidden rounded-md bg-inverse px-4 py-2 text-sm font-semibold text-on-inverse no-underline hover:opacity-90 sm:inline-block"
+        >Read the Book</a
+      >
+      <button
+        type="button"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-md text-heading hover:bg-surface-muted lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-menu-toggle
+      >
+        <span class="sr-only">Menu</span>
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" aria-label="Primary" class="hidden border-t border-rule lg:hidden">
+    <ul class="mx-auto max-w-(--container-wide) px-5 py-3">
+      {
+        items.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={isCurrent(item.href) ? "page" : undefined}
+              class="block rounded-md px-3 py-3 text-text no-underline hover:bg-surface-muted aria-[current=page]:font-semibold aria-[current=page]:text-heading"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="pt-2 sm:hidden">
+        <a href="/book/introduction" class="block rounded-md bg-inverse px-3 py-3 text-center font-semibold text-on-inverse no-underline"
+          >Read the Book</a
+        >
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const menu = document.getElementById("mobile-nav");
+  toggle?.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    menu?.classList.toggle("hidden", open);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") {
+      toggle.setAttribute("aria-expanded", "false");
+      menu?.classList.add("hidden");
+      toggle.focus();
+    }
+  });
+</script>

@@ -1,0 +1,69 @@
+---
+/**
+ * Related content links (knowledge graph, brief §25). Only entries included in
+ * this build are linked, so published pages never link to drafts.
+ */
+import { getEntry } from "astro:content";
+import { getIncluded } from "@/lib/content/collections";
+import { TOOLS, toolPath, type ToolId } from "@/data/tools";
+import { CHAPTERS } from "@/data/book";
+
+interface Ref {
+  id: string;
+}
+interface Props {
+  chapters?: Ref[];
+  framework?: Ref[];
+  glossary?: Ref[];
+  tools?: ToolId[];
+  exclude?: string;
+}
+
+const { chapters = [], framework = [], glossary = [], tools = [], exclude } = Astro.props;
+const ids = async (c: "book" | "framework" | "glossary") => new Set((await getIncluded(c)).map((e) => e.id));
+const [bookIds, fwIds, glIds] = await Promise.all([ids("book"), ids("framework"), ids("glossary")]);
+
+const chapterLinks = await Promise.all(
+  chapters.filter((r) => bookIds.has(r.id)).map(async (r) => {
+    const e = await getEntry("book", r.id);
+    const n = CHAPTERS.find((c) => c.slug === r.id)?.number;
+    return { href: `/book/${r.id}`, label: e!.data.title, meta: n ? `Chapter ${n}` : "The Book" };
+  }),
+);
+const fwLinks = await Promise.all(
+  framework.filter((r) => fwIds.has(r.id) && r.id !== exclude).map(async (r) => {
+    const e = await getEntry("framework", r.id);
+    return { href: `/framework/${r.id}`, label: e!.data.title, meta: "Framework" };
+  }),
+);
+const glLinks = await Promise.all(
+  glossary.filter((r) => glIds.has(r.id) && r.id !== exclude).map(async (r) => {
+    const e = await getEntry("glossary", r.id);
+    return { href: `/glossary/${r.id}`, label: e!.data.term, meta: "Glossary" };
+  }),
+);
+const toolLinks = tools
+  .filter((t) => TOOLS[t].status === "available")
+  .map((t) => ({ href: toolPath(t), label: TOOLS[t].title, meta: "Tool" }));
+const links = [...chapterLinks, ...fwLinks, ...glLinks, ...toolLinks];
+---
+
+{
+  links.length > 0 && (
+    <section class="mt-16 border-t border-rule pt-8" aria-labelledby="related-heading">
+      <h2 id="related-heading" class="font-sans text-sm font-semibold tracking-[0.14em] text-muted uppercase">
+        Related
+      </h2>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+        {links.map((l) => (
+          <li>
+            <a href={l.href} class="block rounded-lg border border-rule bg-surface p-4 no-underline hover:border-control">
+              <span class="block text-xs text-muted">{l.meta}</span>
+              <span class="mt-1 block font-serif text-lg text-heading">{l.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

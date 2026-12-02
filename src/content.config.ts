@@ -4,9 +4,9 @@
  */
 import { defineCollection, reference } from "astro:content";
 import { glob } from "astro/loaders";
-import { makeSchemas, type CollectionName } from "@/lib/content/schemas";
+import { makeSchemas, type CollectionName, type RefFactory } from "@/lib/content/schemas";
 
-const s = makeSchemas((name: CollectionName) => reference(name));
+const s = makeSchemas(((name: CollectionName) => reference(name)) as unknown as RefFactory);
 
 const docs = (dir: string) => glob({ pattern: "**/[^_]*.{md,mdx}", base: `./src/content/${dir}` });
 const data = (dir: string) => glob({ pattern: "**/[^_]*.{yaml,yml,json}", base: `./src/content/${dir}` });

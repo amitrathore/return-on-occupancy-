@@ -23,8 +23,14 @@ export type CollectionName =
   | "authors"
   | "references";
 
+/** A resolved relation: the shape Astro's `reference()` produces. */
+export interface EntryRef {
+  id: string;
+  collection: string;
+}
+
 /** Factory for a relation to another collection (Astro's `reference`). */
-export type RefFactory = (collection: CollectionName) => z.ZodType;
+export type RefFactory = (collection: CollectionName) => z.ZodType<EntryRef>;
 
 /** Content types whose publication requires a recorded financial review. */
 export const REQUIRES_FINANCIAL_REVIEW: Record<string, boolean> = {

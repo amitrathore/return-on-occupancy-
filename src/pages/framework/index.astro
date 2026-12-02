@@ -1,0 +1,59 @@
+---
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { getIncluded } from "@/lib/content/collections";
+
+const entries = (await getIncluded("framework")).sort((a, b) => a.data.order - b.data.order);
+const concepts = entries.filter((e) => e.data.kind === "concept");
+const dimensions = entries.filter((e) => e.data.kind === "dimension");
+---
+
+<SiteLayout
+  title="The Framework"
+  description="The Return on Occupancy framework: the occupancy equation, the occupiable unit, economic occupancy and six dimensions of occupancy intelligence."
+>
+  <section class="mx-auto max-w-(--container-wide) px-5 py-16 sm:px-6">
+    <p class="eyebrow">The framework</p>
+    <h1 class="mt-3 max-w-3xl text-4xl sm:text-5xl">A financial framework for the economics of occupancy</h1>
+    <p class="mt-6 max-w-2xl text-lg text-muted">
+      Return on Occupancy connects the productivity of occupiable capacity to the capital required to create and maintain
+      it. These pages define its core concepts and the six dimensions of occupancy intelligence that move it.
+    </p>
+
+    <div class="mt-12 rounded-xl bg-inverse p-8 text-on-inverse sm:p-10">
+      <p class="text-sm opacity-80">The occupancy equation</p>
+      <p class="mt-3 font-serif text-2xl sm:text-3xl">
+        Return on Occupancy = Margin × Economic Occupancy × Capacity Yield
+      </p>
+      <a href="/framework/return-on-occupancy" class="mt-6 inline-block font-semibold text-on-inverse underline">Read the definition →</a>
+    </div>
+
+    <h2 class="mt-16 text-2xl">Core concepts</h2>
+    <ul class="mt-6 grid gap-4 md:grid-cols-3">
+      {
+        concepts.map((e) => (
+          <li>
+            <a href={`/framework/${e.id}`} class="block h-full rounded-lg border border-rule bg-surface p-6 no-underline hover:border-control">
+              <span class="block font-serif text-xl text-heading">{e.data.title}</span>
+              <span class="mt-2 block text-sm text-muted">{e.data.objective}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2 class="mt-16 text-2xl">Six dimensions of occupancy intelligence</h2>
+    <p class="mt-2 max-w-2xl text-muted">Six interconnected dimensions operate against a single financial objective.</p>
+    <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        dimensions.map((e) => (
+          <li>
+            <a href={`/framework/${e.id}`} class="block h-full rounded-lg border border-rule bg-surface p-6 no-underline hover:border-control">
+              <span class="block font-serif text-xl text-heading">{e.data.title}</span>
+              <span class="mt-2 block text-sm text-muted">{e.data.objective}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</SiteLayout>

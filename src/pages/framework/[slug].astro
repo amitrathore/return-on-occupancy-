@@ -1,0 +1,32 @@
+---
+import "katex/dist/katex.min.css";
+import { render } from "astro:content";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import Related from "@/components/content/Related.astro";
+import { entryIsPublic, getIncluded } from "@/lib/content/collections";
+
+export async function getStaticPaths() {
+  const entries = await getIncluded("framework");
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+
+<SiteLayout title={d.title} description={d.description} draft={!entryIsPublic("framework", d)}>
+  <article class="mx-auto max-w-(--container-wide) px-5 py-16 sm:px-6">
+    <nav aria-label="Breadcrumb" class="text-sm text-muted">
+      <a href="/framework" class="text-muted">Framework</a> <span aria-hidden="true">/</span> <span>{d.title}</span>
+    </nav>
+    <p class="eyebrow mt-6">{d.kind === "dimension" ? "Dimension of occupancy intelligence" : "Core concept"}</p>
+    <h1 class="mt-3 text-4xl sm:text-5xl">{d.title}</h1>
+    <p class="mt-4 max-w-2xl text-lg text-muted">{d.objective}</p>
+    <div class="prose-roo mt-10"><Content /></div>
+    <div class="max-w-(--container-prose)">
+      <Related chapters={d.relatedChapters} framework={d.relatedFramework} glossary={d.relatedGlossary} tools={d.relatedTools} exclude={entry.id} />
+    </div>
+  </article>
+</SiteLayout>
+

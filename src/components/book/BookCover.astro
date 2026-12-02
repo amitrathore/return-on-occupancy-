@@ -1,0 +1,26 @@
+---
+/** Book cover concept (brief §7.6): universal capacity grid, no asset-specific imagery. */
+import OccupancyGrid from "@/components/brand/OccupancyGrid.astro";
+import { transformationGrid } from "@/lib/brand/grid";
+import { BOOK } from "@/data/book";
+
+interface Props {
+  class?: string;
+}
+const grid = transformationGrid({ cols: 7, rows: 6, seed: 21, vacancy: 0.1, productiveRows: 2 });
+---
+
+<div
+  class:list={["relative flex aspect-[2/3] w-full flex-col rounded-sm bg-evergreen-900 p-[8%] shadow-[0_24px_48px_-16px_rgba(16,43,43,0.45)] ring-1 ring-black/10", Astro.props.class]}
+  data-theme="dark"
+  role="img"
+  aria-label={`Book cover: ${BOOK.title}, ${BOOK.subtitle}, by ${BOOK.author}`}
+>
+  <p class="font-sans text-[0.75em] font-semibold tracking-[0.18em] text-sage uppercase">Return on</p>
+  <p class="font-sans text-[1.9em] leading-none font-bold tracking-[0.02em] text-ivory uppercase">Occupancy</p>
+  <OccupancyGrid grid={grid} cell={10} gap={3} class="mt-[10%] w-full" />
+  <p class="mt-auto font-sans text-[0.6em] leading-snug font-semibold tracking-[0.1em] text-sage uppercase">
+    Engineering financial outcomes in the occupancy economy
+  </p>
+  <p class="mt-[6%] font-sans text-[0.7em] font-bold tracking-[0.14em] text-ivory uppercase">{BOOK.author}</p>
+</div>
