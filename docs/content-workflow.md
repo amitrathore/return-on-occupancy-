@@ -50,10 +50,14 @@ Marking an entry `published` without the required approvals **fails the build** 
 
 ## Preview builds
 
-Drafts are reviewed on Cloudflare Pages **preview deployments**:
+Drafts can be reviewed on Cloudflare Pages **preview deployments**:
 
-- Set `ROO_PREVIEW=true` as an environment variable for the **Preview** environment only in Cloudflare Pages.
-- Protect preview URLs with **Cloudflare Access** (authentication, not just robots.txt; brief §38).
+- **Current setting (2026-12-02): off.** Cloudflare Access is not enabled on the account, so preview
+  URLs are public. `ROO_PREVIEW` is therefore *not* set for previews, and preview builds contain only
+  published content, exactly like production. To review drafts privately, enable Cloudflare Zero Trust,
+  put an Access application in front of `*.return-on-occupancy.pages.dev`, then set `ROO_PREVIEW=true`
+  for the Preview environment only.
+- Locally: `ROO_PREVIEW=true npm run build && npm run preview`.
 - Preview builds include drafts, show a "Preview build" banner, and are `noindex, nofollow`.
 - If `ROO_PREVIEW` is set while building the production branch (`main`), the build fails on purpose.
 
