@@ -8,6 +8,13 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-02",
+    title: "Part IV: Intelligence and Outcomeering",
+    items: [
+      "Six new chapters: From Dashboards to Decisions, The Financial Digital Twin, Occupancy Intelligence, The Economics of Decisions, The Agentic Enterprise and The Occupancy Outcome Machine.",
+    ],
+  },
+  {
+    date: "2026-12-02",
     title: "Part III: The Financial Architecture",
     items: [
       "Seven new chapters: The Occupancy P&L, The Occupancy Balance Sheet, Occupancy and Cash Flow, Net Operating Income, Return on Occupancy, Capital Productivity and Enterprise Value.",

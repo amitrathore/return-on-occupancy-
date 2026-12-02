@@ -5,6 +5,7 @@ export const PAGES = [
   "/",
   "/book",
   "/book/the-occupancy-equation",
+  "/book/the-occupancy-outcome-machine",
   "/framework",
   "/framework/return-on-occupancy",
   "/metrics",
