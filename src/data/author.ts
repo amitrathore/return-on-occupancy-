@@ -17,21 +17,33 @@ export const AUTHOR = {
       copy: "Cofounder and CTO of Leaser AI, a stealth startup creating a frontier-level application ecosystem for the occupancy economy.",
     },
     {
-      period: "Media",
+      period: "2019 – 2024",
+      title: "AwakeVC, Awake Market and Shoptype",
+      copy: "Founded the venture studio AwakeVC in 2019. Awake Market (2020) and its spin-out Shoptype (2024) tackled commerce attribution: recognizing the contributions behind an outcome and letting value reach those who helped create it.",
+    },
+    {
+      period: "2014",
       title: "Quintype",
-      copy: "Founded a digital media platform spanning content management, distribution, engagement and monetization.",
+      copy: "Founded a software platform for digital media spanning content management, distribution, engagement and monetization.",
     },
     {
-      period: "Commerce",
-      title: "Runa and Staples",
-      copy: "Cofounded Runa, an AI-driven commerce optimization company later acquired by Staples, then served as VP of Global e-Commerce.",
+      period: "2013",
+      title: "Staples",
+      copy: "VP of Global e-Commerce after the acquisition of Runa, helping grow a $30 billion business across online and offline, B2B and B2C channels.",
     },
     {
-      period: "Writing",
-      title: "Clojure in Action",
-      copy: "Authored one of the earliest books on Clojure, grounded in experience building large-scale production systems.",
+      period: "2008",
+      title: "Runa",
+      copy: "Cofounded Runa, a large-scale ensemble AI system that optimized personalized pricing, merchandising and conversion for e-commerce. Acquired by Staples in 2013.",
     },
   ],
+  books: [
+    { title: "Clojure in Action", detail: "2011. Second edition with Francis Avila, 2015; Chinese edition, 2018. One of the earliest books on Clojure, based on the first large-scale production system built in the language." },
+    { title: "Mind of Agents", detail: "On people and AI agents sharing context and working together." },
+    { title: "Book of Agents", detail: "On the systems that let people and AI agents build together." },
+  ],
+  patents:
+    "Named inventor on US patents in commerce attribution, including influencer-driven commerce attribution (granted 2024), and in automated, data-driven targeting of information to customers.",
   work: [
     { kind: "Open initiative", title: "Cost Per Lease", copy: "Metrics, methods, benchmarks and language of profitable occupancy in multifamily." },
     { kind: "Discipline", title: "Outcomeering", copy: "Designing systems that produce measurable outcomes." },
