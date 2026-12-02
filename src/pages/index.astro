@@ -1,6 +1,7 @@
 ---
 import { HOME_DESCRIPTION } from "@/data/site";
 import { AUTHOR } from "@/data/author";
+import UpdatesSection from "@/components/forms/UpdatesSection.astro";
 /** Homepage (brief §8). Sections without real content (insights, newsletter) are omitted until they exist. */
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import BookCover from "@/components/book/BookCover.astro";
@@ -335,9 +336,10 @@ const centralGrid = transformationGrid({ cols: 12, rows: 4, seed: 42, productive
         <h2 class="mt-3 text-3xl">{AUTHOR.name}</h2>
         <div class="prose-roo mt-5">
           <p>
-            Amit Rathore is the cofounder and CTO of Leaser AI, a stealth startup creating a frontier-level application ecosystem for the occupancy economy. Across more than 25 years he has built real-time,
-            data-intensive products in e-commerce, digital media, machine learning and AI, including Runa, acquired by Staples,
-            and Quintype. He is the author of <em>Clojure in Action</em>.
+            Amit Rathore is the cofounder and CTO of Leaser AI, a stealth startup creating a frontier-level application
+            ecosystem for the occupancy economy. For more than 25 years he has built systems that turn data into decisions, as
+            cofounder of Runa (acquired by Staples), founder of Quintype and author of <em>Clojure in Action</em>. Return on
+            Occupancy brings that systems view to the economics of capacity.
           </p>
         </div>
         <a href="/author" class="mt-5 inline-block font-semibold">More about Amit →</a>
@@ -345,4 +347,5 @@ const centralGrid = transformationGrid({ cols: 12, rows: 4, seed: 42, productive
     </div>
   </section>
 
+  <UpdatesSection source="homepage" />
 </SiteLayout>

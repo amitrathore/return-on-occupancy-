@@ -1,0 +1,25 @@
+---
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import ContactForm from "@/components/forms/ContactForm";
+import UpdatesForm from "@/components/forms/UpdatesForm";
+import { SITE_DESCRIPTIONS } from "@/data/site";
+---
+
+<SiteLayout title="Contact" description={SITE_DESCRIPTIONS["contact"]!.description}>
+  <section class="mx-auto grid max-w-(--container-wide) gap-12 px-5 py-16 sm:px-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h1 class="mt-3 text-4xl sm:text-5xl">Get in touch</h1>
+      <p class="mt-4 max-w-xl text-lg text-muted">
+        Questions about the book or methodology, research collaboration, industry contributions, speaking and media, or a
+        correction. Every message is read.
+      </p>
+      <div class="mt-10"><ContactForm client:load /></div>
+    </div>
+    <aside class="self-start rounded-xl border border-rule bg-surface p-6 sm:p-8" id="updates">
+      <h2 class="font-serif text-2xl">Get updates</h2>
+      <p class="mt-2 text-sm text-muted">New chapters, tools and research when they are published.</p>
+      <div class="mt-6"><UpdatesForm client:load source="contact" compact /></div>
+    </aside>
+  </section>
+</SiteLayout>

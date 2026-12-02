@@ -43,7 +43,7 @@ export const FOOTER_GROUPS: { heading: string; items: NavItem[] }[] = [
     items: [
       { label: "About the project", href: "/about", live: true },
       { label: "Author", href: "/author", live: true },
-      { label: "Contact", href: "/contact", live: false },
+      { label: "Contact", href: "/contact", live: true },
       { label: "Changelog", href: "/changelog", live: true },
       { label: "RSS", href: "/rss.xml", live: true },
     ],

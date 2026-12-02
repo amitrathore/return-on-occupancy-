@@ -15,6 +15,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       "Share images for every page, new favicons and app icons.",
       "RSS feed, llms.txt, llms-full.txt and JSON exports of the framework, metrics and glossary.",
       "Author page with portrait, background and links.",
+      "Contact page and email updates sign-up.",
     ],
   },
   {

@@ -24,10 +24,7 @@ import { AUTHOR } from "@/data/author";
       <div data-pagefind-body data-pagefind-filter="type:About">
         <p class="eyebrow text-sage">The author</p>
         <h1 class="mt-3 text-5xl sm:text-6xl">{AUTHOR.name}</h1>
-        <p class="mt-5 max-w-xl text-xl leading-relaxed">
-          Engineer, entrepreneur and category builder working at the intersection of artificial intelligence, economic systems
-          and occupied assets.
-        </p>
+        <p class="mt-5 max-w-xl text-xl leading-relaxed">{AUTHOR.short}</p>
         <p class="mt-4 text-muted">{AUTHOR.role} · {AUTHOR.location}</p>
       </div>
       <figure class="mx-auto w-full max-w-[20rem]">
@@ -47,23 +44,29 @@ import { AUTHOR } from "@/data/author";
   <article class="mx-auto max-w-(--container-prose) px-5 py-16 sm:px-6" data-pagefind-body data-pagefind-filter="type:About">
     <div class="prose-roo">
       <p>
-        Amit Rathore is the cofounder and CTO of <strong>Leaser AI</strong>, a stealth startup creating a frontier-level application ecosystem for the occupancy economy. His work focuses on the intersection
-        of AI, demand economics, occupancy and asset performance.
+        Amit Rathore is the cofounder and CTO of <strong>Leaser AI</strong>, a stealth startup creating a frontier-level
+        application ecosystem for the occupancy economy.
       </p>
       <p>
-        Across more than 25 years, he has built real-time, data-intensive products spanning e-commerce, digital media,
-        machine learning and AI. The thread through that work is a fascination with systems: what they measure, what they
-        miss, and how intelligence changes the decisions people can make.
+        For more than 25 years he has built real-time, data-intensive systems in e-commerce, digital media, machine learning
+        and AI. He cofounded Runa, an AI-driven commerce optimization company acquired by Staples, where he went on to serve
+        as VP of Global e-Commerce; founded the digital media platform Quintype; and wrote <em>Clojure in Action</em>, one of
+        the earliest books on the Clojure language. The thread through that work is a fascination with systems: what they
+        measure, what they miss, and how intelligence changes the decisions people can make.
       </p>
 
       <h2>Why Return on Occupancy</h2>
-      <blockquote>Occupancy businesses measure occupancy. They rarely measure the full economic system required to produce it.</blockquote>
+      <blockquote>Occupancy businesses measure occupancy carefully. They rarely measure the economic system that produces it.</blockquote>
       <p>
-        Leads, tours, leases, occupancy, concessions, labour, NOI and capital are managed as separate metrics, even though
-        they belong to one connected economic system. The Cost Per Lease initiative made the economics of acquisition visible
-        for multifamily. Return on Occupancy, together with the broader discipline of <em>Outcomeering</em>, extends that work
-        into a complete financial framework for every business that monetizes capacity: one equation that connects
-        operations to return on capital.
+        Apartments, hotels, storage facilities, offices and data centers all turn capacity into revenue over time. Yet in
+        most of them, demand, pricing, retention, operating cost and capital are managed by different teams against
+        different metrics, and occupancy is reported as an operating number rather than a financial one.
+      </p>
+      <p>
+        Return on Occupancy brings a systems view to that problem. Its central idea fits in one line,
+        <strong>Margin × Economic Occupancy × Capacity Yield</strong>, and connects every operating decision to the return
+        on the capital behind it. The book, the framework and the tools on this site are built to make that discipline
+        practical for owners, investors and operators in every part of the Occupancy Economy.
       </p>
     </div>
 

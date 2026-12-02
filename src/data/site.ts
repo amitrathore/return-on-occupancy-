@@ -75,7 +75,7 @@ export const SITE_DESCRIPTIONS: Record<string, SitePage> = {
     eyebrow: "The author",
     title: "Amit Rathore",
     description:
-      "Amit Rathore, author of Return on Occupancy, is cofounder and CTO of Leaser AI, a stealth startup building a frontier-level application ecosystem for the occupancy economy.",
+      "Amit Rathore, author of Return on Occupancy, is cofounder and CTO of Leaser AI and has spent 25 years building systems that turn data into decisions.",
     og: "Author of Return on Occupancy · Cofounder and CTO of Leaser AI"
   },
   changelog: {
@@ -83,6 +83,12 @@ export const SITE_DESCRIPTIONS: Record<string, SitePage> = {
     title: "What's new in Return on Occupancy",
     description: "Every new chapter, tool, metric and methodology revision to Return on Occupancy, dated.",
     og: "New chapters, tools, metrics and methodology revisions",
+  },
+  contact: {
+    eyebrow: "Contact",
+    title: "Get in touch",
+    description: "Contact Return on Occupancy about the book, the methodology, research collaboration, industry contributions, speaking or media.",
+    og: "The book, methodology, research, speaking and media",
   },
   search: {
     eyebrow: "Search",

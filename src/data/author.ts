@@ -9,7 +9,7 @@ export const AUTHOR = {
   portrait: "/amit-rathore.jpg",
   portraitSmall: "/amit-rathore-400.jpg",
   short:
-    "Engineer, entrepreneur and category builder working at the intersection of artificial intelligence, economic systems and occupied assets.",
+    "Technologist and entrepreneur who has spent 25 years building systems that turn data into decisions, now focused on the economics of the Occupancy Economy.",
   background: [
     {
       period: "Today",
