@@ -1,0 +1,41 @@
+---
+import { render } from "astro:content";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { getIncluded } from "@/lib/content/collections";
+import { SITE_DESCRIPTIONS } from "@/data/site";
+
+const ORDER = ["book-pdf", "book-epub", "framework-overview", "occupancy-financial-model"];
+const resources = (await getIncluded("resources")).sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+const items = await Promise.all(resources.map(async (r) => ({ r, Content: (await render(r)).Content })));
+---
+
+<SiteLayout title="Resources and downloads" description={SITE_DESCRIPTIONS["resources"]!.description}>
+  <section class="mx-auto max-w-(--container-wide) px-5 py-16 sm:px-6">
+    <p class="eyebrow">Resources</p>
+    <h1 class="mt-3 text-4xl sm:text-5xl">Resources and downloads</h1>
+    <p class="mt-4 max-w-2xl text-lg text-muted">The book, the framework and a working financial model. Free to download, no sign-up.</p>
+    <ul class="mt-12 grid gap-6 md:grid-cols-2">
+      {
+        items.map(({ r, Content }) => (
+          <li class="flex flex-col rounded-xl border border-rule bg-surface p-7">
+            <p class="eyebrow">
+              {r.data.format} · v{r.data.version} · {r.data.fileSize}
+            </p>
+            <h2 class="mt-2 font-serif text-2xl">{r.data.title}</h2>
+            <p class="mt-2 text-muted">{r.data.description}</p>
+            <div class="prose-roo mt-4 text-base">
+              <Content />
+            </div>
+            <dl class="mt-4 space-y-1 text-sm">
+              <div><dt class="inline text-muted">For: </dt><dd class="inline">{r.data.audience}</dd></div>
+              <div><dt class="inline text-muted">Licence: </dt><dd class="inline">{r.data.license}</dd></div>
+            </dl>
+            <a href={r.data.url} download class="mt-6 inline-block self-start rounded-md bg-inverse px-5 py-3 font-semibold text-on-inverse no-underline hover:opacity-90">
+              Download {r.data.format}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</SiteLayout>

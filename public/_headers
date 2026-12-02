@@ -10,6 +10,10 @@
   Content-Type: application/epub+zip
   Cache-Control: public, max-age=86400
 
+/downloads/*.xlsx
+  Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+  Cache-Control: public, max-age=86400
+
 /downloads/*.pdf
   Cache-Control: public, max-age=86400
 

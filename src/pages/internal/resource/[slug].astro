@@ -1,0 +1,128 @@
+---
+/**
+ * Printable resources, built only when ROO_EDITION=true (scripts/build-resources.mjs).
+ */
+import "@/styles/global.css";
+import "katex/dist/katex.min.css";
+import katex from "katex";
+import { METHODOLOGY_VERSION } from "@/lib/finance";
+import { getIncluded } from "@/lib/content/collections";
+import OccupancyGrid from "@/components/brand/OccupancyGrid.astro";
+import { MARK_GRID } from "@/lib/brand/grid";
+
+export function getStaticPaths() {
+  return process.env["ROO_EDITION"] === "true" ? [{ params: { slug: "framework-overview" } }] : [];
+}
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true, output: "htmlAndMathml", throwOnError: true });
+const dims = (await getIncluded("framework")).filter((e) => e.data.kind === "dimension").sort((a, b) => a.data.order - b.data.order);
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Return on Occupancy: Framework Overview</title>
+    <style is:global>
+      @page { size: Letter; margin: 0.7in 0.75in; }
+      html { background: white; font-size: 10pt; color: #1d2423; }
+      body { margin: 0; font-family: var(--font-sans); line-height: 1.5; }
+      h1 { font-size: 26pt; margin: 0; }
+      h2 { font-size: 14pt; margin: 22pt 0 6pt; break-after: avoid; }
+      p, li { font-size: 10pt; }
+      table { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin: 6pt 0; break-inside: avoid; }
+      th, td { border-bottom: 1px solid #d5ded9; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+      th { color: #102b2b; }
+      .band { background: #102b2b; color: #f5f2e9; padding: 18pt 20pt; border-radius: 6pt; display: flex; gap: 16pt; align-items: center; }
+      .band h1 { color: #f5f2e9; }
+      .band p { color: #b5d8c6; margin: 4pt 0 0; }
+      .eq { background: #eef3f1; border-radius: 6pt; padding: 6pt 10pt; margin: 8pt 0; break-inside: avoid; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt 16pt; }
+      .dim { break-inside: avoid; border-left: 3px solid #4f7f75; padding-left: 8pt; margin: 4pt 0; }
+      .dim b { color: #102b2b; }
+      .foot { margin-top: 18pt; font-size: 8pt; color: #5e6b68; border-top: 1px solid #d5ded9; padding-top: 6pt; }
+      .page-break { break-before: page; }
+      ul { list-style: disc; padding-left: 1.2em; margin: 4pt 0; }
+      li { margin: 2pt 0; }
+    </style>
+  </head>
+  <body>
+    <div class="band">
+      <OccupancyGrid grid={MARK_GRID} cell={10} gap={2.5} class="h-14 w-14 shrink-0" />
+      <div>
+        <h1>Return on Occupancy</h1>
+        <p>Framework overview · Methodology version {METHODOLOGY_VERSION}</p>
+      </div>
+    </div>
+
+    <p style="margin-top:14pt">
+      <strong>Return on Occupancy (ROO)</strong> measures the financial productivity of capacity committed to an
+      occupancy-driven business: the return it generates divided by the capital invested in it. Its value as a management
+      framework comes from its decomposition into three factors, each of which corresponds to decisions managers make every
+      day.
+    </p>
+
+    <h2>The occupancy equation</h2>
+    <div class="eq" set:html={tex(String.raw`\text{ROO} = \frac{R}{IC} = \underbrace{\frac{R}{RR}}_{\text{Margin}} \times \underbrace{\frac{RR}{PR}}_{\text{Economic Occupancy}} \times \underbrace{\frac{PR}{IC}}_{\text{Capacity Yield}}`)} />
+    <table>
+      <thead><tr><th>Factor</th><th>Definition</th><th>Question it answers</th><th>Moved by</th></tr></thead>
+      <tbody>
+        <tr><td>Margin</td><td>Return ÷ realized revenue</td><td>Of every dollar earned, how much do we keep?</td><td>Operating, acquisition and turnover costs</td></tr>
+        <tr><td>Economic Occupancy</td><td>Realized occupancy revenue ÷ potential revenue</td><td>How much of capacity's earning potential do we capture?</td><td>Vacancy, pricing, concessions, collections</td></tr>
+        <tr><td>Capacity Yield</td><td>Potential revenue ÷ invested capital</td><td>How much earning power did our capital buy?</td><td>Purchase price, development cost, capital projects</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Inside Economic Occupancy</h2>
+    <div class="eq" set:html={tex(String.raw`\text{Economic Occupancy} = \text{Physical Occupancy} \times \text{Rate Realization} \times \text{Credit Realization}`)} />
+
+    <h2>Worked example</h2>
+    <p>1,000 apartments, $1,800 monthly asking rent, $180M of capital at cost.</p>
+    <table>
+      <thead><tr><th>Scenario</th><th>Margin</th><th>Economic Occupancy</th><th>Capacity Yield</th><th>Asset ROO</th></tr></thead>
+      <tbody>
+        <tr><td>Baseline: $20.3M revenue, $10.8M NOI</td><td>53.2%</td><td>94.0%</td><td>12.0%</td><td><strong>6.00%</strong></td></tr>
+        <tr><td>Buy occupancy: 99% full via concessions</td><td>51.0%</td><td>95.4%</td><td>12.0%</td><td><strong>5.83%</strong></td></tr>
+        <tr><td>Optimize: pricing and retention</td><td>55.9%</td><td>97.7%</td><td>12.0%</td><td><strong>6.56%</strong></td></tr>
+        <tr><td>Invest: $10M amenity programme, rents +5%</td><td>55.4%</td><td>94.0%</td><td>11.9%</td><td><strong>6.22%</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="page-break">Two lenses</h2>
+    <table>
+      <thead><tr><th></th><th>Asset ROO (default)</th><th>Enterprise ROO</th></tr></thead>
+      <tbody>
+        <tr><td>Return</td><td>Net operating income</td><td>Net operating profit after tax</td></tr>
+        <tr><td>Capital</td><td>Gross undepreciated cost basis, period average</td><td>Net operating invested capital, period average</td></tr>
+        <tr><td>Equivalent</td><td>Yield on cost</td><td>Return on invested capital</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Six dimensions of occupancy intelligence</h2>
+    <div class="grid2">
+      {dims.map((d) => <div class="dim"><b>{d.data.title}</b><br />{d.data.objective}</div>)}
+    </div>
+
+    <h2>Value creation</h2>
+    <p>
+      <strong>ROO spread</strong> = ROO − cost of capital. Economic profit = ROO spread × invested capital. Growth creates
+      value only when the return on new capital exceeds its cost. <strong>Incremental ROO</strong> = Δ return ÷ Δ capital
+      for any project.
+    </p>
+
+    <h2>Conventions</h2>
+    <ul>
+      <li>Capacity is measured in unit-time; potential revenue uses the business's own asking rate, with its source disclosed.</li>
+      <li>Capital is measured at cost; at market value Asset ROO equals the capitalization rate.</li>
+      <li>Ancillary revenue is reported as its own factor, (1 + ancillary ÷ occupancy revenue).</li>
+      <li>Units held offline by choice count as available capacity; self-managed assets carry a market management fee.</li>
+      <li>ROO is annual; seasonal businesses use trailing twelve months. Zero or negative capital makes ROO not meaningful.</li>
+    </ul>
+
+    <p class="foot">
+      returnonoccupancy.com · © 2026 Amit Rathore · Return on Occupancy is a financial management framework, not a GAAP or
+      IFRS accounting standard. The book, metrics library and calculators are free at returnonoccupancy.com.
+    </p>
+  </body>
+</html>

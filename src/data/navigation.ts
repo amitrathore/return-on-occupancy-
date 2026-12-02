@@ -36,6 +36,7 @@ export const FOOTER_GROUPS: { heading: string; items: NavItem[] }[] = [
       { label: "Metrics library", href: "/metrics", live: true },
       { label: "Glossary", href: "/glossary", live: true },
       { label: "Tools and calculators", href: "/tools", live: true },
+      { label: "Resources and downloads", href: "/resources", live: true },
     ],
   },
   {

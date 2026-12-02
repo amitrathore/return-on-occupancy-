@@ -9,7 +9,10 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-02",
     title: "Book edition 0.1: PDF and EPUB",
-    items: ["The complete book is available to download as a 6 × 9 in PDF and an EPUB 3 e-book, generated from the online text."],
+    items: [
+      "The complete book is available to download as a 6 × 9 in PDF and an EPUB 3 e-book, generated from the online text.",
+      "Resources page with the ROO framework overview (PDF) and the occupancy financial model (Excel, live formulas).",
+    ],
   },
   {
     date: "2026-12-02",

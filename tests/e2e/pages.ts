@@ -26,6 +26,7 @@ export const PAGES = [
   "/contact",
   "/search",
   "/changelog",
+  "/resources",
 ];
 
 /** Serve an empty Turnstile script so tests do not depend on Cloudflare's network. */

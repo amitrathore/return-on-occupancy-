@@ -17,7 +17,8 @@
     "test:financial": "vitest run tests/financial",
     "verify": "npm run check && npm run test && npm run build",
     "test:e2e": "playwright test",
-    "editions": "node scripts/build-editions.mjs"
+    "editions": "node scripts/build-editions.mjs",
+    "resources": "node scripts/build-resources.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
@@ -46,6 +47,8 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "exceljs": "^4.4.0",
+    "hyperformula": "^3.5.0",
     "jszip": "^3.10.2",
     "pagefind": "^1.6.0",
     "pdf-lib": "^1.17.1",

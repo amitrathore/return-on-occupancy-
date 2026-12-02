@@ -90,6 +90,12 @@ export const SITE_DESCRIPTIONS: Record<string, SitePage> = {
     description: "Contact Return on Occupancy about the book, the methodology, research collaboration, industry contributions, speaking or media.",
     og: "The book, methodology, research, speaking and media",
   },
+  resources: {
+    eyebrow: "Resources",
+    title: "The book, the framework and a working model",
+    description: "Download the Return on Occupancy book as PDF or EPUB, the framework overview and the occupancy financial model. Free, no sign-up.",
+    og: "Book PDF and EPUB, framework overview and Excel model",
+  },
   search: {
     eyebrow: "Search",
     title: "Search Return on Occupancy",

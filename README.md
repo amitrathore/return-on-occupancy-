@@ -19,6 +19,8 @@ npm run check            # type check
 npm run build            # static build to dist/
 npm run verify           # check + test + build
 npm run test:e2e         # accessibility (axe, WCAG 2.2 AA), layout, JS budgets, key flows (after build)
+npm run editions         # rebuild book PDF and EPUB into public/downloads
+npm run resources        # rebuild framework overview PDF and Excel model (formulas verified)
 ```
 
 ## Layout
