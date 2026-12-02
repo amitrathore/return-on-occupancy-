@@ -1,0 +1,132 @@
+---
+import SiteLayout from "@/layouts/SiteLayout.astro";
+---
+
+<SiteLayout title="Search" description="Search the Return on Occupancy book, framework, glossary and tools.">
+  <section class="mx-auto max-w-(--container-prose) px-5 py-16 sm:px-6">
+    <h1 class="text-4xl">Search</h1>
+    <form role="search" class="mt-8" onsubmit="return false">
+      <label for="search-input" class="sr-only">Search the site</label>
+      <input
+        id="search-input"
+        type="search"
+        autocomplete="off"
+        placeholder="Search chapters, metrics, terms…"
+        class="block w-full rounded-md border border-control bg-surface px-4 py-3 text-lg text-text"
+      />
+    </form>
+    <p id="search-status" class="mt-4 text-sm text-muted" aria-live="polite"></p>
+    <div id="search-results" class="mt-6 space-y-10"></div>
+    <noscript><p class="mt-4 text-muted">Search requires JavaScript. Browse the <a href="/book">book</a>, <a href="/framework">framework</a> or <a href="/glossary">glossary</a>.</p></noscript>
+  </section>
+</SiteLayout>
+
+<script>
+  interface PagefindResult {
+    url: string;
+    excerpt: string;
+    meta: { title?: string };
+    filters: { type?: string[] };
+  }
+  interface Pagefind {
+    init: () => Promise<void>;
+    debouncedSearch: (q: string) => Promise<{ results: { data: () => Promise<PagefindResult> }[] } | null>;
+  }
+
+  const input = document.getElementById("search-input") as HTMLInputElement;
+  const status = document.getElementById("search-status")!;
+  const container = document.getElementById("search-results")!;
+  const ORDER = ["Glossary", "Framework", "Book", "Tools", "About"];
+  const SYNONYMS: Record<string, string> = {
+    roo: "Return on Occupancy",
+    noi: "net operating income NOI",
+    nopat: "NOPAT net operating profit after tax",
+    cpo: "cost per occupancy",
+    cpl: "cost per lease",
+    revpar: "revenue per available unit RevPAR",
+    adr: "average daily rate",
+    "cap rate": "capitalization rate",
+  };
+
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  let pagefind: Pagefind | null = null;
+
+  async function load(): Promise<Pagefind | null> {
+    if (pagefind) return pagefind;
+    try {
+      const path = "/pagefind/pagefind.js";
+      pagefind = (await import(/* @vite-ignore */ path)) as Pagefind;
+      await pagefind.init();
+    } catch {
+      status.textContent = "Search is unavailable in this build.";
+    }
+    return pagefind;
+  }
+
+  async function run(q: string) {
+    const query = q.trim();
+    const url = new URL(location.href);
+    if (query) url.searchParams.set("q", query);
+    else url.searchParams.delete("q");
+    history.replaceState(null, "", url);
+    if (!query) {
+      status.textContent = "";
+      container.innerHTML = "";
+      return;
+    }
+    const pf = await load();
+    if (!pf) return;
+    const expanded = SYNONYMS[query.toLowerCase()] ?? query;
+    const search = await pf.debouncedSearch(expanded);
+    if (!search) return; // superseded by a newer query
+    const data = await Promise.all(search.results.slice(0, 30).map((r) => r.data()));
+    if (data.length === 0) {
+      status.textContent = `No results for “${query}”. Try a broader term, or browse the glossary.`;
+      container.innerHTML = "";
+      return;
+    }
+    status.textContent = `${data.length} result${data.length === 1 ? "" : "s"} for “${query}”`;
+    const groups = new Map<string, PagefindResult[]>();
+    for (const d of data) {
+      const type = d.filters.type?.[0] ?? "Pages";
+      groups.set(type, [...(groups.get(type) ?? []), d]);
+    }
+    const rank = (t: string) => (ORDER.includes(t) ? ORDER.indexOf(t) : ORDER.length);
+    const sorted = [...groups.entries()].sort((a, b) => rank(a[0]) - rank(b[0]));
+    container.innerHTML = sorted
+      .map(
+        ([type, items]) => `
+        <section>
+          <h2 class="eyebrow">${esc(type)}</h2>
+          <ul class="mt-3 space-y-3">
+            ${items
+              .map(
+                (d) => `<li><a href="${esc(d.url.replace(/\.html$/, ""))}" class="block rounded-lg border border-rule bg-surface p-4 no-underline hover:border-control">
+                  <span class="block font-serif text-lg text-heading">${esc(d.meta.title ?? d.url)}</span>
+                  <span class="search-excerpt mt-1 block text-sm text-text">${d.excerpt}</span>
+                </a></li>`,
+              )
+              .join("")}
+          </ul>
+        </section>`,
+      )
+      .join("");
+  }
+
+  input.addEventListener("input", () => void run(input.value));
+  const initial = new URL(location.href).searchParams.get("q");
+  if (initial) {
+    input.value = initial;
+    void run(initial);
+  }
+  input.focus();
+</script>
+
+<style is:global>
+  .search-excerpt mark {
+    background: var(--color-sage);
+    color: var(--color-evergreen-900);
+    border-radius: 2px;
+    padding: 0 0.1em;
+  }
+</style>

@@ -4,6 +4,7 @@ import SiteLayout from "@/layouts/SiteLayout.astro";
 import BookCover from "@/components/book/BookCover.astro";
 import OccupancyGrid from "@/components/brand/OccupancyGrid.astro";
 import RooEquationExplorer from "@/components/tools/RooEquationExplorer";
+import NewsletterSection from "@/components/NewsletterSection.astro";
 import { getIncluded } from "@/lib/content/collections";
 import { getBookToc } from "@/lib/content/book";
 import { PARTS, BOOK } from "@/data/book";
@@ -303,4 +304,5 @@ const centralGrid = transformationGrid({ cols: 12, rows: 4, seed: 42, productive
       </div>
     </div>
   </section>
+  <NewsletterSection source="homepage" />
 </SiteLayout>

@@ -87,4 +87,4 @@ A complete view of vacancy includes, for each period:
 4. **Time to occupancy**, by unit type and cause.
 5. **The cost of filling vacancy**: concessions, discounts and acquisition spending incurred to reduce it.
 
-With these measures, vacancy stops being a single percentage to be driven down and becomes what it really is: one variable in an economic system, to be managed against price, acquisition cost, retention and capital.
+With these measures, vacancy stops being a single percentage to be driven down and becomes what it really is: one variable in an economic system, to be managed against price, acquisition cost, retention and capital. The [Cost of Vacancy calculator](/tools/vacancy-cost) applies this framework to your own figures.

@@ -21,11 +21,11 @@ const d = entry.data;
     description: d.definition,
     inDefinedTermSet: "https://returnonoccupancy.com/glossary",
   })} />
-  <article class="mx-auto max-w-(--container-prose) px-5 py-16 sm:px-6">
-    <nav aria-label="Breadcrumb" class="text-sm text-muted">
+  <article class="mx-auto max-w-(--container-prose) px-5 py-16 sm:px-6" data-pagefind-body data-pagefind-filter="type:Glossary">
+    <nav aria-label="Breadcrumb" class="text-sm text-muted" data-pagefind-ignore>
       <a href="/glossary" class="text-muted">Glossary</a> <span aria-hidden="true">/</span> <span>{d.term}</span>
     </nav>
-    <h1 class="mt-6 text-4xl">{d.term}</h1>
+    <h1 class="mt-6 text-4xl" data-pagefind-weight="10">{d.term}</h1>
     {d.aliases.length > 0 && <p class="mt-2 text-muted">Also: {d.aliases.join(", ")}</p>}
     <p class="mt-8 font-serif text-xl leading-relaxed">{d.definition}</p>
     <Related chapters={d.relatedChapters} framework={d.relatedFramework} glossary={d.relatedGlossary} tools={d.relatedTools} exclude={entry.id} />

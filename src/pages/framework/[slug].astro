@@ -16,8 +16,8 @@ const d = entry.data;
 ---
 
 <SiteLayout title={d.title} description={d.description} draft={!entryIsPublic("framework", d)}>
-  <article class="mx-auto max-w-(--container-wide) px-5 py-16 sm:px-6">
-    <nav aria-label="Breadcrumb" class="text-sm text-muted">
+  <article class="mx-auto max-w-(--container-wide) px-5 py-16 sm:px-6" data-pagefind-body data-pagefind-filter="type:Framework">
+    <nav aria-label="Breadcrumb" class="text-sm text-muted" data-pagefind-ignore>
       <a href="/framework" class="text-muted">Framework</a> <span aria-hidden="true">/</span> <span>{d.title}</span>
     </nav>
     <p class="eyebrow mt-6">{d.kind === "dimension" ? "Dimension of occupancy intelligence" : "Core concept"}</p>

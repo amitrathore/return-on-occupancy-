@@ -1,0 +1,40 @@
+---
+import DocumentLayout from "@/layouts/DocumentLayout.astro";
+---
+
+<DocumentLayout title="Amit Rathore" eyebrow="The author" searchType="About"
+  description="Amit Rathore is an entrepreneur, technologist and author working at the intersection of artificial intelligence, economic systems and business outcomes.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Amit Rathore",
+    jobTitle: "Author",
+    description: "Entrepreneur, technologist and author working at the intersection of artificial intelligence, economic systems and business outcomes.",
+    url: "https://returnonoccupancy.com/author",
+  })} />
+  <p>
+    Amit Rathore is an entrepreneur, technologist and author working at the intersection of artificial intelligence,
+    economic systems and business outcomes. His work explores how organizations can move beyond dashboards, reporting and
+    task automation toward intelligent systems that continuously produce measurable financial outcomes.
+  </p>
+  <p>
+    He is the author of <em>Cost Per Lease</em> and <em>Outcomeering</em>, and a cofounder and CTO of Leaser AI, an agentic
+    intelligence platform focused on the economics of occupancy.
+  </p>
+
+  <h2>Why this book</h2>
+  <p>
+    Occupancy businesses are usually managed through a collection of separate optimizations: marketing minimizes acquisition
+    cost, revenue management maximizes price, operations maximizes utilization, finance controls expenses and asset
+    management pursues returns on capital. Each is sensible on its own, and together they often pull against each other.
+    Return on Occupancy extends the ideas of <em>Cost Per Lease</em> and <em>Outcomeering</em> into a broader financial
+    management framework that gives these decisions a shared economic objective.
+  </p>
+
+  <h2>Related work</h2>
+  <ul>
+    <li><strong>Outcomeering:</strong> the broader discipline of designing systems that produce measurable outcomes.</li>
+    <li><strong>Cost Per Lease:</strong> the economics of lease acquisition in multifamily housing.</li>
+    <li><strong>Leaser AI:</strong> a commercial application of occupancy intelligence.</li>
+  </ul>
+</DocumentLayout>

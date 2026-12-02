@@ -4,6 +4,7 @@ import BookCover from "@/components/book/BookCover.astro";
 import BookToc from "@/components/book/BookToc.astro";
 import { getBookToc } from "@/lib/content/book";
 import { BOOK } from "@/data/book";
+import NewsletterSection from "@/components/NewsletterSection.astro";
 
 const toc = await getBookToc();
 const available = toc.filter((t) => t.available);
@@ -90,6 +91,7 @@ const first = available[0];
       </p>
     </aside>
   </section>
+  <NewsletterSection source="book" />
 </SiteLayout>
 
 <script>

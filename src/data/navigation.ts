@@ -14,10 +14,10 @@ export const PRIMARY_NAV: NavItem[] = [
   { label: "Framework", href: "/framework", live: true },
   { label: "Economy", href: "/economy", live: false },
   { label: "Industries", href: "/industries", live: false },
-  { label: "Tools", href: "/tools", live: false },
+  { label: "Tools", href: "/tools", live: true },
   { label: "Insights", href: "/insights", live: false },
   { label: "Glossary", href: "/glossary", live: true },
-  { label: "About", href: "/about", live: false },
+  { label: "About", href: "/about", live: true },
 ];
 
 export const FOOTER_GROUPS: { heading: string; items: NavItem[] }[] = [
@@ -34,21 +34,22 @@ export const FOOTER_GROUPS: { heading: string; items: NavItem[] }[] = [
       { label: "Framework overview", href: "/framework", live: true },
       { label: "Return on Occupancy", href: "/framework/return-on-occupancy", live: true },
       { label: "Glossary", href: "/glossary", live: true },
+      { label: "Tools and calculators", href: "/tools", live: true },
     ],
   },
   {
     heading: "About",
     items: [
-      { label: "About the project", href: "/about", live: false },
-      { label: "Author", href: "/author", live: false },
+      { label: "About the project", href: "/about", live: true },
+      { label: "Author", href: "/author", live: true },
       { label: "Contact", href: "/contact", live: false },
     ],
   },
   {
     heading: "Legal",
     items: [
-      { label: "Privacy", href: "/privacy", live: false },
-      { label: "Terms", href: "/terms", live: false },
+      { label: "Privacy", href: "/privacy", live: true },
+      { label: "Terms", href: "/terms", live: true },
       { label: "Disclaimer", href: "/disclaimer", live: true },
     ],
   },
