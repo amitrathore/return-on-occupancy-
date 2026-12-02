@@ -1,7 +1,11 @@
-# Biography, titles and links require author review before publication (brief §18).
 name: Amit Rathore
-role: Author
+role: Cofounder and CTO, Leaser AI · Founder, Cost Per Lease
 shortBio: >-
-  Amit Rathore is an entrepreneur, technologist and author working at the intersection of
-  artificial intelligence, economic systems and business outcomes.
-links: []
+  Engineer, entrepreneur and category builder working at the intersection of artificial intelligence,
+  economic systems and occupied assets.
+portrait: /amit-rathore.jpg
+links:
+  - { label: LinkedIn, url: "https://linkedin.com/in/amitrathore" }
+  - { label: Personal site, url: "https://amitrathore.com" }
+  - { label: Cost Per Lease, url: "https://costperlease.com" }
+  - { label: Leaser AI, url: "https://seekeragency.ai/" }

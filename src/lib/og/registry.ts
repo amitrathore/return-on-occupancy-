@@ -7,12 +7,14 @@ import { CHAPTERS, PARTS } from "@/data/book";
 import { TOOLS, toolPath } from "@/data/tools";
 import { TOOL_PAGES } from "@/data/tool-pages";
 import { SITE_DESCRIPTIONS } from "@/data/site";
+import { AUTHOR } from "@/data/author";
 
 export interface OgEntry {
   eyebrow: string;
   title: string;
   subtitle?: string;
   seed: number;
+  portrait?: string;
 }
 
 let cache: Promise<Map<string, OgEntry>> | null = null;
@@ -36,6 +38,7 @@ async function build(): Promise<Map<string, OgEntry>> {
   m.set("default", entry("Return on Occupancy", "From vacant capacity to compounding enterprise value"));
 
   for (const [path, d] of Object.entries(SITE_DESCRIPTIONS)) m.set(path, entry(d.eyebrow, d.title, d.og));
+  m.set("author", { ...m.get("author")!, portrait: AUTHOR.portrait });
 
   for (const e of await getIncluded("book")) {
     const ch = CHAPTERS.find((c) => c.slug === e.id);

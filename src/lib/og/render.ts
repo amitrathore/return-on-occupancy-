@@ -4,6 +4,7 @@
  */
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { join } from "node:path";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import { MARK_GRID, transformationGrid, type CellState, type Grid } from "@/lib/brand/grid";
@@ -56,6 +57,8 @@ export interface OgInput {
   subtitle?: string | undefined;
   /** Seed for the grid so each page's image differs subtly. */
   seed?: number;
+  /** Optional portrait (path under /public) shown in place of the grid. */
+  portrait?: string | undefined;
 }
 
 function titleSize(title: string): number {
@@ -114,8 +117,22 @@ export async function renderOgPng(input: OgInput): Promise<Buffer> {
         h("div", { fontSize: 22, fontWeight: 600, color: C.ivory }, "returnonoccupancy.com"),
       ),
     ),
-    // Right: occupancy grid
-    h(
+    // Right: portrait or occupancy grid
+    input.portrait
+      ? h(
+          "div",
+          { display: "flex", flexGrow: 1, alignItems: "center", justifyContent: "center", borderLeft: `1px solid rgba(181,216,198,0.14)` },
+          {
+            type: "img",
+            props: {
+              src: `data:image/jpeg;base64,${readFileSync(join(process.cwd(), "public", input.portrait)).toString("base64")}`,
+              width: 300,
+              height: 300,
+              style: { width: 300, height: 300, borderRadius: 24, border: `3px solid ${C.sage}`, objectFit: "cover" },
+            },
+          },
+        )
+      : h(
       "div",
       {
         display: "flex",
@@ -125,7 +142,7 @@ export async function renderOgPng(input: OgInput): Promise<Buffer> {
         borderLeft: `1px solid rgba(181,216,198,0.14)`,
       },
       gridNode(grid, 40, 12, 6),
-    ),
+      ),
   );
 
   const svg = await satori(tree as unknown as Parameters<typeof satori>[0], { width: 1200, height: 630, fonts: FONTS });
