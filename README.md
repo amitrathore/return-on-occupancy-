@@ -4,4 +4,4 @@ Source for [returnonoccupancy.com](https://returnonoccupancy.com): the living bo
 
 ## Documentation
 
-- [Financial methodology](docs/financial-methodology.md): definition of ROO, the three-factor identity, conventions and reference tests (draft, awaiting review)
+- [Financial methodology](docs/financial-methodology.md): definition of ROO, the three-factor identity, conventions and reference tests (v1.0.0, approved)

@@ -2,16 +2,16 @@
 
 | | |
 |---|---|
-| **Document status** | Draft for author and financial review |
-| **Methodology version** | 0.1.0 (provisional) |
+| **Document status** | Approved by author |
+| **Methodology version** | 1.0.0 |
 | **Owner** | Amit Rathore (author) |
-| **Reviewers required** | Financial reviewer (accounting / real-estate finance), author approval |
 | **Last updated** | 2026-12-02 |
 
-> Return on Occupancy (ROO) is a **proposed** financial management framework. It is not an
-> established accounting standard, and nothing in this document should be presented publicly as
-> one. Until this methodology is approved, every calculator and page that shows an ROO value must
-> label it **provisional / illustrative**.
+> Return on Occupancy (ROO) is presented as an **authoritative financial management framework**
+> with a fixed, versioned definition (this document). It is not a GAAP or IFRS accounting
+> standard and must never be described as one. Worked examples and calculator defaults remain
+> labelled **hypothetical**, and the site's financial disclaimer (not personalized financial,
+> investment, accounting, tax or legal advice) applies to all tools.
 
 ---
 
@@ -213,8 +213,8 @@ free-floating `R` and `IC`.
 
 ## 6. Methodology defaults
 
-These are the provisional decisions that make ROO well defined. Each needs sign-off from the
-author and the financial reviewer (§14).
+These decisions make ROO well defined. All were approved by the author for version 1.0.0
+(§14).
 
 ### D1 — Reference rate for Potential Revenue
 
@@ -493,20 +493,22 @@ needs independently reviewed reference examples in addition to these.
 
 ---
 
-## 14. Open decisions for author and financial reviewer
+## 14. Decision record
 
-| # | Decision | Provisional default | Status |
-|---|---|---|---|
-| O1 | Adopt the three-factor identity as the definition of ROO | Yes | Awaiting review |
-| O2 | Factor names: Margin, Economic Occupancy, Capacity Yield | As listed | Awaiting author |
-| O3 | Reference rate (D1) | Own asking rate; market rate as secondary | Awaiting review |
-| O4 | Capital basis (D2) | Gross undepreciated cost, period average | Awaiting review |
-| O5 | Asset-light handling (D3), including the `CY > 1` warning threshold | As specified | Awaiting review |
-| O6 | Ancillary revenue (D4) | Separate Ancillary Ratio factor | Awaiting review |
-| O7 | Offline-by-choice inventory included in `AU` (D5) | Included | Awaiting review |
-| O8 | Asset lens as the default public lens | Yes | Awaiting author |
-| O9 | Property management fee imputed at market for self-managed assets | Yes | Awaiting review |
-| O10 | When ROO may drop the "provisional" label | After O1–O9 approved and an external practitioner review | Awaiting author |
+| # | Decision | Outcome (v1.0.0) |
+|---|---|---|
+| O1 | Definition of ROO | The three-factor identity (§4) **is** the definition of Return on Occupancy |
+| O2 | Factor names | Margin, Economic Occupancy, Capacity Yield |
+| O3 | Reference rate (D1) | Business's own asking rate; market rate as optional secondary view; source always disclosed |
+| O4 | Capital basis (D2) | Gross undepreciated cost basis, period average |
+| O5 | Asset-light handling (D3) | `IC ≤ 0` → NM with `R / PR` shown; `CY > 1` → capital-light warning; operator lens deferred |
+| O6 | Ancillary revenue (D4) | Separate Ancillary Ratio factor; EO on occupancy revenue only |
+| O7 | Offline-by-choice inventory (D5) | Counted as available capacity |
+| O8 | Default public lens | Asset ROO; Enterprise ROO as advanced option |
+| O9 | Self-managed assets | Market-rate management fee imputed in NOI |
+| O10 | Public status | Authoritative from launch; no "provisional" label. Not described as a GAAP/IFRS standard; examples labelled hypothetical; financial disclaimer applies |
+
+Future changes to any of these require a methodology version bump and a changelog entry.
 
 ---
 
@@ -514,4 +516,5 @@ needs independently reviewed reference examples in addition to these.
 
 | Version | Date | Change |
 |---|---|---|
+| 1.0.0 | 2026-12-02 | Author approved all methodology decisions (§14); ROO presented as authoritative, not provisional |
 | 0.1.0 | 2026-12-02 | Initial draft: three-factor identity, Asset and Enterprise lenses, defaults D1–D5, worked examples, reference tests |
